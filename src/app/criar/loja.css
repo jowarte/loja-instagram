@@ -1,0 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Public+Sans:wght@400;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --bg:#fff8ec;
+  --surface:#ffffff;
+  --surface2:#fff1d6;
+  --mint:#e2f4e8;
+  --ink:#1d2b23;
+  --muted:#5b6b60;
+  --primary:#0e7a4f;
+  --primary-dark:#095c3b;
+  --accent:#ff6b35;
+  --accent-soft:#ffe4d6;
+  --line:#eadfc8;
+  --gold:#f5b301;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.font-display{font-family:"Fraunces",Georgia,serif}
+::selection{background:var(--gold)}
