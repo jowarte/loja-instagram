@@ -1,0 +1,16 @@
+providers = ["node"]
+
+[variables]
+NODE_ENV = "production"
+PORT = "3001"
+HOSTNAME = "0.0.0.0"
+NEXT_TELEMETRY_DISABLED = "1"
+
+[phases.setup]
+nixPkgs = ["nodejs_20", "openssl"]
+
+[phases.build]
+cmds = ["npm run build"]
+
+[start]
+cmd = "npx prisma db push --accept-data-loss; node scripts/auto-seed.js || true; HOSTNAME=0.0.0.0 PORT=3001 node .next/standalone/server.js"
