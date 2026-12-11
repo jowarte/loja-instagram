@@ -1,0 +1,655 @@
+{
+  "nodes": [
+    {
+      "id": "n01-abertura",
+      "type": "textNode",
+      "position": { "x": 0, "y": 300 },
+      "data": {
+        "label": "Abertura + Entrega do Produto",
+        "text": "Oi! Que bom que chegou até aqui! 😊\n\nJá vou te mandar o material agora mesmo...\n\n*Aguarda um instante...* ⏳",
+        "delay": 3
+      }
+    },
+    {
+      "id": "n02-entrega-media",
+      "type": "mediaNode",
+      "position": { "x": 0, "y": 480 },
+      "data": {
+        "label": "Enviar Produto (PDF/Arquivo)",
+        "mediaUrl": "SUBSTITUIR: URL do seu arquivo/e-book",
+        "mediaType": "document",
+        "mediaName": "Material-Exclusivo.pdf",
+        "caption": "📚 Aqui está o seu material exclusivo!\n\nGuarda bem, tá? 😉",
+        "delay": 3
+      }
+    },
+    {
+      "id": "n03-msg-gancho",
+      "type": "textNode",
+      "position": { "x": 0, "y": 660 },
+      "data": {
+        "label": "Mensagem Gancho (Pré-Cobrança)",
+        "text": "⬆️ Pronto! Já mandei o material!\n\nDá uma olhada com calma... 👀\n\nDepois me conta o que achou! 🙏",
+        "delay": 5
+      }
+    },
+    {
+      "id": "n04-aguarda-resposta-1",
+      "type": "awaitingResponseNode",
+      "position": { "x": 400, "y": 500 },
+      "data": {
+        "label": "Aguarda resposta do lead",
+        "saveField": "resposta",
+        "timeoutAmount": "35",
+        "timeoutUnit": "Minutos",
+        "preMessage": "Após receber o material, pedimos apenas uma contribuição simbólica de R$ 10 a R$ 100 (você escolhe o valor! 😊)\n\nPosso te enviar o link de pagamento e contar com sua honestidade depois? 🙏"
+      }
+    },
+    {
+      "id": "n05-cond-tipo-resposta",
+      "type": "conditionalNode",
+      "position": { "x": 800, "y": 350 },
+      "data": {
+        "label": "Respondeu?",
+        "condition": "sim"
+      }
+    },
+    {
+      "id": "n06-msg-sem-resposta",
+      "type": "textNode",
+      "position": { "x": 800, "y": 700 },
+      "data": {
+        "label": "Timeout - Lead não respondeu",
+        "text": "Oi! Vi que você ainda não abriu o material... 🤔\n\nTem alguma dúvida? Posso te ajudar! 😊",
+        "delay": 3
+      }
+    },
+    {
+      "id": "n07-msg-nao-quer",
+      "type": "textNode",
+      "position": { "x": 800, "y": 900 },
+      "data": {
+        "label": "Lead disse Não",
+        "text": "Tudo bem! Sem pressão mesmo. 😊\n\nSe um dia precisar, estarei por aqui!\n\nBoa sorte! 🍀",
+        "delay": 2
+      }
+    },
+    {
+      "id": "n08-msg-preco",
+      "type": "textNode",
+      "position": { "x": 1200, "y": 300 },
+      "data": {
+        "label": "Oferta - Escolha do Valor",
+        "text": "Que ótimo! Fico feliz que gostou! 🎉\n\nComo prometido, você escolhe o quanto contribuir:\n\n*Responda com o número da opção:*\n\n1️⃣ - R$ 10\n2️⃣ - R$ 20\n3️⃣ - R$ 50\n4️⃣ - R$ 100\n\n👆 Qual desses vai de acordo com você?",
+        "delay": 2
+      }
+    },
+    {
+      "id": "n09-aguarda-escolha-preco",
+      "type": "awaitingResponseNode",
+      "position": { "x": 1600, "y": 300 },
+      "data": {
+        "label": "Aguarda escolha do preço",
+        "saveField": "preco_escolhido",
+        "timeoutAmount": "35",
+        "timeoutUnit": "Minutos",
+        "preMessage": ""
+      }
+    },
+    {
+      "id": "n10-cond-preco",
+      "type": "conditionalNode",
+      "position": { "x": 2000, "y": 100 },
+      "data": {
+        "label": "Resposta contém 1",
+        "condition": "1"
+      }
+    },
+    {
+      "id": "n11-cond-preco-2",
+      "type": "conditionalNode",
+      "position": { "x": 2000, "y": 280 },
+      "data": {
+        "label": "Resposta contém 2",
+        "condition": "2"
+      }
+    },
+    {
+      "id": "n12-cond-preco-3",
+      "type": "conditionalNode",
+      "position": { "x": 2000, "y": 460 },
+      "data": {
+        "label": "Resposta contém 3",
+        "condition": "3"
+      }
+    },
+    {
+      "id": "n13-cond-preco-4",
+      "type": "conditionalNode",
+      "position": { "x": 2000, "y": 640 },
+      "data": {
+        "label": "Resposta contém 4 (qualquer outro)",
+        "condition": "4"
+      }
+    },
+    {
+      "id": "n14-pix-10",
+      "type": "pixNode",
+      "position": { "x": 2400, "y": 0 },
+      "data": {
+        "label": "Cobrança PIX R$10",
+        "value": "10.00",
+        "title": "Contribuição - Material Exclusivo",
+        "expirationMinutes": 35
+      }
+    },
+    {
+      "id": "n15-pix-20",
+      "type": "pixNode",
+      "position": { "x": 2400, "y": 200 },
+      "data": {
+        "label": "Cobrança PIX R$20",
+        "value": "20.00",
+        "title": "Contribuição - Material Exclusivo",
+        "expirationMinutes": 35
+      }
+    },
+    {
+      "id": "n16-pix-50",
+      "type": "pixNode",
+      "position": { "x": 2400, "y": 400 },
+      "data": {
+        "label": "Cobrança PIX R$50",
+        "value": "50.00",
+        "title": "Contribuição - Material Exclusivo",
+        "expirationMinutes": 35
+      }
+    },
+    {
+      "id": "n17-pix-100",
+      "type": "pixNode",
+      "position": { "x": 2400, "y": 600 },
+      "data": {
+        "label": "Cobrança PIX R$100",
+        "value": "100.00",
+        "title": "Contribuição - Material Exclusivo",
+        "expirationMinutes": 35
+      }
+    },
+    {
+      "id": "n18-msg-pix-code",
+      "type": "textNode",
+      "position": { "x": 2900, "y": 300 },
+      "data": {
+        "label": "Enviar Código PIX",
+        "text": "Perfeito! 💚 Aqui está o código PIX para você pagar:\n\n*Banco:* Qualquer banco\n*Tipo:* PIX Copia e Cola\n*Beneficiário:* SUBSTITUIR: Nome do seu negócio\n\n👇 Copie o código abaixo:\n{gateway.payment_code}\n\n✅ Assim que confirmar o pagamento, libero o acesso completo para você!",
+        "delay": 3
+      }
+    },
+    {
+      "id": "n19-msg-pix-code-copy",
+      "type": "textNode",
+      "position": { "x": 2900, "y": 550 },
+      "data": {
+        "label": "Código PIX (fácil de copiar)",
+        "text": "{gateway.payment_code}",
+        "delay": 1
+      }
+    },
+    {
+      "id": "n20-msg-bonus",
+      "type": "textNode",
+      "position": { "x": 2900, "y": 700 },
+      "data": {
+        "label": "Mensagem de Bônus (Urgência)",
+        "text": "🎁 *BÔNUS SURPRESA!*\n\nSe você pagar agora, vou te mandar mais um material exclusivo de presente!\n\nEssa oportunidade é por tempo limitado... ⏰",
+        "delay": 2
+      }
+    },
+    {
+      "id": "n21-aguarda-pag-35min",
+      "type": "awaitingResponseNode",
+      "position": { "x": 3300, "y": 300 },
+      "data": {
+        "label": "Aguarda pagamento (35min)",
+        "saveField": "resposta_pag",
+        "timeoutAmount": "35",
+        "timeoutUnit": "Minutos",
+        "preMessage": ""
+      }
+    },
+    {
+      "id": "n22-ai-duvidas",
+      "type": "aiNode",
+      "position": { "x": 3700, "y": 100 },
+      "data": {
+        "label": "Agente IA - Tira Dúvidas",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "autoSend": true,
+        "saveField": "ai_response",
+        "prompt": "Você é uma assistente de vendas calorosa, empática e persuasiva no WhatsApp (Brasil).\n\nCONTEXTO: O cliente acaba de receber um material digital exclusivo (e-book/receitas/conteúdo) e precisa pagar uma contribuição simbólica via PIX.\n\nSeu objetivo:\n1. Tirar dúvidas sobre o produto\n2. Reforçar o valor do material entregue\n3. Incentivar gentilmente o pagamento via PIX\n4. Se a pessoa enviar comprovante de pagamento, reconheça e agradeça\n\nNUNCA pressione de forma agressiva. Seja humana e natural.\n\nResponda sempre em português brasileiro, de forma amigável e conversacional."
+      }
+    },
+    {
+      "id": "n23-msg-followup-boleto",
+      "type": "textNode",
+      "position": { "x": 3700, "y": 500 },
+      "data": {
+        "label": "Follow-up - Alternativa de Pagamento",
+        "text": "Oi! Ainda aqui! 😊\n\nVi que ainda não conseguiu pagar o PIX. Sem problema!\n\nSabia que você também pode pagar no *boleto* ou *cartão de crédito*?\n\n👇 Aqui está o link:\nSUBSTITUIR: Link da Hotmart/Kiwify com boleto habilitado\n\nAssim você não perde o bônus exclusivo! 🎁",
+        "delay": 3
+      }
+    },
+    {
+      "id": "n24-aguarda-pag-22h",
+      "type": "awaitingResponseNode",
+      "position": { "x": 4100, "y": 350 },
+      "data": {
+        "label": "Aguarda pagamento (22h)",
+        "saveField": "resposta_22h",
+        "timeoutAmount": "22",
+        "timeoutUnit": "Horas",
+        "preMessage": ""
+      }
+    },
+    {
+      "id": "n25-ai-duvidas-2",
+      "type": "aiNode",
+      "position": { "x": 4500, "y": 200 },
+      "data": {
+        "label": "Agente IA - Suporte Pós (22h)",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "autoSend": true,
+        "saveField": "ai_response_2",
+        "prompt": "Você é uma assistente de vendas calorosa, empática e persuasiva no WhatsApp (Brasil).\n\nCONTEXTO: O cliente recebeu o material e foi oferecido um link de pagamento via boleto/cartão.\n\nSeu objetivo: tirar dúvidas e incentivar gentilmente o pagamento.\n\nResponda sempre em português brasileiro."
+      }
+    },
+    {
+      "id": "n26-aguarda-indefinido",
+      "type": "awaitingResponseNode",
+      "position": { "x": 4500, "y": 550 },
+      "data": {
+        "label": "Aguarda indefinidamente",
+        "saveField": "resposta_final",
+        "timeoutAmount": "99999",
+        "timeoutUnit": "Minutos",
+        "preMessage": "",
+        "indefinite": true
+      }
+    },
+    {
+      "id": "n27-ai-indefinido",
+      "type": "aiNode",
+      "position": { "x": 4900, "y": 550 },
+      "data": {
+        "label": "Agente IA - Aguarda Indefinidamente",
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "autoSend": true,
+        "saveField": "ai_response_3",
+        "prompt": "Você é uma assistente de vendas calorosa, empática e persuasiva no WhatsApp.\n\nResponda as dúvidas do cliente sobre o produto. Seja breve, natural e humano.\n\nSe o cliente pagar, celebre a conquista com ele! 🎉\n\nResponda em português brasileiro."
+      }
+    },
+    {
+      "id": "n28-pixel-conversao",
+      "type": "pixelNode",
+      "position": { "x": 3700, "y": 850 },
+      "data": {
+        "label": "Pixel - Conversão Registrada",
+        "pixelType": "facebook",
+        "fbPixelId": "SUBSTITUIR: ID do seu Pixel do Facebook",
+        "fbEventName": "Purchase",
+        "value": "{gateway.value}"
+      }
+    },
+    {
+      "id": "n29-notificacao-venda",
+      "type": "notificationNode",
+      "position": { "x": 4100, "y": 750 },
+      "data": {
+        "label": "Notificação de Venda",
+        "channel": "whatsapp_admin",
+        "recipient": "ATENDENTE",
+        "priority": "success",
+        "message": "🔥 *VENDA APROVADA!*\n\n*Transação:* {gateway.transaction_id}\n*Valor:* R$ {gateway.value}\n*Nome:* {full_name}\n*WhatsApp:* {phone_number}\n*Criativo:* {source_url}\n\n✅ Pagamento confirmado automaticamente!"
+      }
+    },
+    {
+      "id": "n30-msg-obrigado",
+      "type": "textNode",
+      "position": { "x": 4500, "y": 800 },
+      "data": {
+        "label": "Mensagem de Agradecimento",
+        "text": "🎉 *PAGAMENTO CONFIRMADO!*\n\nMuito obrigado pela confiança! Você fez a escolha certa! 💚\n\nAqui está seu bônus exclusivo que prometi:\n\nSUBSTITUIR: Link do bônus/material extra\n\nQualquer dúvida, pode me chamar! Estou aqui para te ajudar. 🙏",
+        "delay": 2
+      }
+    },
+    {
+      "id": "n31-msg-upsell",
+      "type": "textNode",
+      "position": { "x": 4500, "y": 1050 },
+      "data": {
+        "label": "Upsell - Oferta Premium",
+        "text": "💡 Antes de ir...\n\nComo você amou o material, quero te apresentar algo especial:\n\n*[NOME DO SEU PRODUTO PREMIUM]*\n\nMais de [X] pessoas já transformaram seus resultados com isso!\n\n👉 SUBSTITUIR: Link do produto premium\n\nAproveite, essa é uma oferta exclusiva para quem já fez parte dessa jornada! ✨",
+        "delay": 5
+      }
+    },
+    {
+      "id": "n32-notificacao-erro-pix",
+      "type": "notificationNode",
+      "position": { "x": 3300, "y": 700 },
+      "data": {
+        "label": "Notificação - Erro no PIX",
+        "channel": "whatsapp_admin",
+        "recipient": "ATENDENTE",
+        "priority": "error",
+        "message": "⚠️ *ERRO NO PAGAMENTO PIX*\n\n*Lead:* {full_name}\n*WhatsApp:* {phone_number}\n*Erro:* {gateway.error}\n\nVerifique a situação!"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "source": "n01-abertura",
+      "target": "n02-entrega-media",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e02",
+      "source": "n02-entrega-media",
+      "target": "n03-msg-gancho",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e03",
+      "source": "n03-msg-gancho",
+      "target": "n04-aguarda-resposta-1",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e04",
+      "source": "n04-aguarda-resposta-1",
+      "sourceHandle": "a",
+      "target": "n05-cond-tipo-resposta",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e05",
+      "source": "n04-aguarda-resposta-1",
+      "sourceHandle": "b",
+      "target": "n06-msg-sem-resposta",
+      "type": "smoothstep",
+      "label": "Timeout 35min"
+    },
+    {
+      "id": "e06",
+      "source": "n05-cond-tipo-resposta",
+      "sourceHandle": "true",
+      "target": "n08-msg-preco",
+      "type": "smoothstep",
+      "label": "Sim"
+    },
+    {
+      "id": "e07",
+      "source": "n05-cond-tipo-resposta",
+      "sourceHandle": "false",
+      "target": "n07-msg-nao-quer",
+      "type": "smoothstep",
+      "label": "Não"
+    },
+    {
+      "id": "e08",
+      "source": "n08-msg-preco",
+      "target": "n09-aguarda-escolha-preco",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e09",
+      "source": "n09-aguarda-escolha-preco",
+      "sourceHandle": "a",
+      "target": "n10-cond-preco",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e10",
+      "source": "n10-cond-preco",
+      "sourceHandle": "true",
+      "target": "n14-pix-10",
+      "type": "smoothstep",
+      "label": "R$10"
+    },
+    {
+      "id": "e11",
+      "source": "n10-cond-preco",
+      "sourceHandle": "false",
+      "target": "n11-cond-preco-2",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e12",
+      "source": "n11-cond-preco-2",
+      "sourceHandle": "true",
+      "target": "n15-pix-20",
+      "type": "smoothstep",
+      "label": "R$20"
+    },
+    {
+      "id": "e13",
+      "source": "n11-cond-preco-2",
+      "sourceHandle": "false",
+      "target": "n12-cond-preco-3",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e14",
+      "source": "n12-cond-preco-3",
+      "sourceHandle": "true",
+      "target": "n16-pix-50",
+      "type": "smoothstep",
+      "label": "R$50"
+    },
+    {
+      "id": "e15",
+      "source": "n12-cond-preco-3",
+      "sourceHandle": "false",
+      "target": "n13-cond-preco-4",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e16",
+      "source": "n13-cond-preco-4",
+      "sourceHandle": "true",
+      "target": "n17-pix-100",
+      "type": "smoothstep",
+      "label": "R$100"
+    },
+    {
+      "id": "e17",
+      "source": "n13-cond-preco-4",
+      "sourceHandle": "false",
+      "target": "n17-pix-100",
+      "type": "smoothstep",
+      "label": "Qualquer outro"
+    },
+    {
+      "id": "e18",
+      "source": "n14-pix-10",
+      "sourceHandle": "paid",
+      "target": "n18-msg-pix-code",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e19",
+      "source": "n15-pix-20",
+      "sourceHandle": "paid",
+      "target": "n18-msg-pix-code",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e20",
+      "source": "n16-pix-50",
+      "sourceHandle": "paid",
+      "target": "n18-msg-pix-code",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e21",
+      "source": "n17-pix-100",
+      "sourceHandle": "paid",
+      "target": "n18-msg-pix-code",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e22",
+      "source": "n18-msg-pix-code",
+      "target": "n19-msg-pix-code-copy",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e23",
+      "source": "n19-msg-pix-code-copy",
+      "target": "n20-msg-bonus",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e24",
+      "source": "n20-msg-bonus",
+      "target": "n21-aguarda-pag-35min",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e25",
+      "source": "n21-aguarda-pag-35min",
+      "sourceHandle": "a",
+      "target": "n22-ai-duvidas",
+      "type": "smoothstep",
+      "label": "Respondeu"
+    },
+    {
+      "id": "e26",
+      "source": "n21-aguarda-pag-35min",
+      "sourceHandle": "b",
+      "target": "n23-msg-followup-boleto",
+      "type": "smoothstep",
+      "label": "Timeout 35min"
+    },
+    {
+      "id": "e27",
+      "source": "n23-msg-followup-boleto",
+      "target": "n24-aguarda-pag-22h",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e28",
+      "source": "n24-aguarda-pag-22h",
+      "sourceHandle": "a",
+      "target": "n25-ai-duvidas-2",
+      "type": "smoothstep",
+      "label": "Respondeu"
+    },
+    {
+      "id": "e29",
+      "source": "n24-aguarda-pag-22h",
+      "sourceHandle": "b",
+      "target": "n26-aguarda-indefinido",
+      "type": "smoothstep",
+      "label": "Timeout 22h"
+    },
+    {
+      "id": "e30",
+      "source": "n26-aguarda-indefinido",
+      "sourceHandle": "a",
+      "target": "n27-ai-indefinido",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e31",
+      "source": "n14-pix-10",
+      "sourceHandle": "expired",
+      "target": "n32-notificacao-erro-pix",
+      "type": "smoothstep",
+      "label": "PIX Expirou"
+    },
+    {
+      "id": "e32",
+      "source": "n15-pix-20",
+      "sourceHandle": "expired",
+      "target": "n32-notificacao-erro-pix",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e33",
+      "source": "n16-pix-50",
+      "sourceHandle": "expired",
+      "target": "n32-notificacao-erro-pix",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e34",
+      "source": "n17-pix-100",
+      "sourceHandle": "expired",
+      "target": "n32-notificacao-erro-pix",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e35-pixel",
+      "source": "n22-ai-duvidas",
+      "sourceHandle": "success",
+      "target": "n28-pixel-conversao",
+      "type": "smoothstep",
+      "label": "Pagamento OK"
+    },
+    {
+      "id": "e36",
+      "source": "n28-pixel-conversao",
+      "target": "n29-notificacao-venda",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e37",
+      "source": "n29-notificacao-venda",
+      "target": "n30-msg-obrigado",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e38",
+      "source": "n30-msg-obrigado",
+      "target": "n31-msg-upsell",
+      "type": "smoothstep"
+    }
+  ],
+  "_meta": {
+    "version": "1.0",
+    "name": "Funil Low Ticket Brasil - PIX com Múltiplos Preços",
+    "description": "Funil completo adaptado do modelo Leona México para o Brasil. Entrega o produto antes, cobra depois via PIX, com IA para dúvidas, retry em boleto e notificação de venda.",
+    "author": "NOÉ - Template Gerado",
+    "created_at": "2026-08-11",
+    "instructions": {
+      "before_use": [
+        "1. Substitua 'SUBSTITUIR: URL do seu arquivo/e-book' pela URL real do seu produto",
+        "2. Substitua 'SUBSTITUIR: Nome do seu negócio' pelo nome que aparecerá no PIX",
+        "3. Substitua 'SUBSTITUIR: ID do seu Pixel do Facebook' pelo ID real do seu pixel",
+        "4. Substitua 'SUBSTITUIR: Link da Hotmart/Kiwify' pelo link real com boleto habilitado",
+        "5. Substitua 'SUBSTITUIR: Link do bônus/material extra' pelo link do seu bônus",
+        "6. Substitua 'SUBSTITUIR: Link do produto premium' pelo link do seu upsell",
+        "7. Configure a chave PIX nas configurações do sistema",
+        "8. Personalize os preços nos nós PixNode conforme sua estratégia",
+        "9. Personalize o prompt da IA com informações do seu produto"
+      ],
+      "node_guide": {
+        "n01-abertura": "Mensagem inicial - personalize com o gancho do seu produto",
+        "n02-entrega-media": "Envio do produto - substitua pela URL real do seu arquivo",
+        "n04-aguarda-resposta-1": "35 min de espera - a preMessage é a isca de conversão",
+        "n08-msg-preco": "Oferta de preços - ajuste os valores se quiser",
+        "n14-pix-10 to n17-pix-100": "Nós de cobrança PIX - conectados ao gateway",
+        "n18-msg-pix-code": "Envia o código PIX - {gateway.payment_code} é preenchido automaticamente",
+        "n22-ai-duvidas": "Agente IA - personalize o prompt com info do seu produto",
+        "n23-msg-followup-boleto": "Follow-up com alternativa de pagamento",
+        "n28-pixel-conversao": "Rastreamento de venda no Facebook Ads",
+        "n29-notificacao-venda": "Você receberá no WhatsApp quando alguém pagar"
+      }
+    }
+  }
+}

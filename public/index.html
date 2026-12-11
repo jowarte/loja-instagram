@@ -1,0 +1,3036 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noé I.A | Sistema Operacional Comercial com Inteligência Artificial</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+/* ==========================================================================
+   Noé I.A - Global CSS Stylesheet (Premium Dark Theme)
+   ========================================================================== */
+
+/* Variables & Design System */
+:root {
+    --bg-primary: #050508;
+    --bg-secondary: #0b0b14;
+    --bg-tertiary: #121222;
+    --border-color: rgba(99, 102, 241, 0.15);
+    --border-focus: rgba(139, 92, 246, 0.4);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --accent-purple: #8b5cf6;
+    --accent-purple-glow: rgba(139, 92, 246, 0.35);
+    --accent-blue: #6366f1;
+    --accent-blue-glow: rgba(99, 102, 241, 0.35);
+    --accent-teal: #14b8a6;
+    --accent-teal-glow: rgba(20, 184, 166, 0.35);
+    --accent-red: #ef4444;
+    --accent-red-glow: rgba(239, 68, 68, 0.25);
+    --accent-green: #22c55e;
+    --accent-green-glow: rgba(34, 197, 94, 0.25);
+    
+    --font-primary: 'Plus Jakarta Sans', sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+    
+    --card-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.7);
+    --glass-bg: rgba(15, 15, 30, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Core Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Selection */
+::selection {
+    background-color: var(--accent-purple);
+    color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-tertiary);
+    border-radius: 5px;
+    border: 2px solid var(--bg-primary);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-blue);
+}
+
+/* Typography & Layout Containers */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #a78bfa 0%, #6366f1 50%, #14b8a6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.accent-text {
+    color: var(--accent-purple);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.btn-sm {
+    padding: 8px 18px;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 16px 36px;
+    font-size: 1.05rem;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-blue) 100%);
+    color: #ffffff;
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--accent-purple-glow);
+    filter: brightness(1.1);
+}
+
+.glowing-btn {
+    position: relative;
+    overflow: hidden;
+}
+.glowing-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+    transform: scale(0);
+    transition: transform 0.5s ease-out;
+    pointer-events: none;
+}
+.glowing-btn:hover::after {
+    transform: scale(1.2);
+}
+
+.btn-secondary {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+.btn-secondary:hover {
+    background-color: rgba(99, 102, 241, 0.1);
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+/* Badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    color: #c084fc;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badge-success {
+    background-color: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #4ade80;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(5, 5, 8, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: var(--transition-smooth);
+}
+
+.header-container {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-blue) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 12px var(--accent-purple-glow);
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+.nav-link:hover {
+    color: var(--text-primary);
+}
+
+.header-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    padding-top: 160px;
+    padding-bottom: 80px;
+    overflow: hidden;
+}
+
+.glow-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    max-width: 1400px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.45;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-purple);
+    top: -50px;
+    left: 15%;
+}
+
+.orb-2 {
+    width: 450px;
+    height: 450px;
+    background: var(--accent-blue);
+    top: 50px;
+    right: 15%;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-tag {
+    margin-bottom: 24px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.15;
+    max-width: 900px;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.9s ease-out;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 64px;
+    animation: fadeInUp 1.1s ease-out;
+}
+
+/* Interactive Dashboard Window Mock */
+.hero-visual-wrapper {
+    width: 100%;
+    background-color: var(--glass-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow), 0 0 40px rgba(99, 102, 241, 0.1);
+    overflow: hidden;
+    animation: scaleIn 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.window-header {
+    background-color: rgba(5, 5, 8, 0.8);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.window-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.window-dots .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.dot.red { background-color: var(--accent-red); }
+.dot.yellow { background-color: #f59e0b; }
+.dot.green { background-color: var(--accent-green); }
+
+.window-title {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.window-actions {
+    color: var(--text-muted);
+}
+
+/* Dashboard Mock Content */
+.dashboard-mock {
+    display: flex;
+    height: 420px;
+    background-color: var(--bg-secondary);
+}
+
+.sidebar-mock {
+    width: 60px;
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0;
+    gap: 20px;
+}
+
+.sb-item {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+.sb-item.active, .sb-item:hover {
+    background-color: rgba(99, 102, 241, 0.15);
+    color: var(--accent-blue);
+}
+
+.main-mock {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+}
+
+.mock-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.stat-change {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.stat-change.positive { color: var(--accent-green); }
+
+.text-purple { color: var(--accent-purple); }
+.text-blue { color: var(--accent-blue); }
+.text-green { color: var(--accent-teal); }
+
+.mock-content-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    flex: 1;
+}
+
+.mock-chart-container {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.chart-header h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.mock-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 120px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+}
+
+.bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 25%;
+}
+
+.bar {
+    width: 32px;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(to top, var(--accent-blue), var(--accent-purple));
+    transition: height 1s ease;
+}
+.bar.bar-2 {
+    background: linear-gradient(to top, var(--accent-purple), var(--accent-teal));
+}
+.bar.bar-3 {
+    background: linear-gradient(to top, var(--accent-blue), var(--accent-teal));
+}
+
+.bar-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.mock-activity {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+}
+.mock-activity h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.activity-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activity-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.8rem;
+}
+
+.bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+.bullet.purple { background-color: var(--accent-purple); }
+.bullet.blue { background-color: var(--accent-blue); }
+.bullet.green { background-color: var(--accent-teal); }
+
+.act-text {
+    display: flex;
+    flex-direction: column;
+}
+.act-text span {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+}
+
+/* Pain & Contrast Section */
+.pain-section {
+    padding: 100px 0;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-subtitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-purple);
+    margin-bottom: 12px;
+    display: block;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+.section-desc {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.pain-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 40px;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.pain-card.old-way {
+    border-left: 4px solid var(--accent-red);
+}
+.pain-card.new-way {
+    border-left: 4px solid var(--accent-green);
+    box-shadow: 0 10px 30px rgba(34, 197, 94, 0.05);
+}
+
+.pain-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow);
+}
+
+.card-icon-wrapper {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+}
+.red-glow {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+.green-glow {
+    background-color: rgba(34, 197, 94, 0.1);
+}
+.text-red { color: var(--accent-red); }
+.text-green { color: var(--accent-green); }
+
+.pain-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 20px;
+}
+
+.pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.pain-list li i {
+    font-size: 1.2rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+.old-way .pain-list li i {
+    color: var(--text-muted);
+}
+
+/* Features Grid Section */
+.features-section {
+    padding: 100px 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.feature-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 32px 24px;
+    transition: var(--transition-smooth);
+    text-align: left;
+}
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent-blue);
+    box-shadow: var(--card-shadow), 0 0 25px rgba(99, 102, 241, 0.08);
+}
+
+.feat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: rgba(99, 102, 241, 0.1);
+    color: var(--accent-blue);
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    transition: var(--transition-smooth);
+}
+.feature-card:hover .feat-icon {
+    background-color: var(--accent-blue);
+    color: #fff;
+    box-shadow: 0 4px 15px var(--accent-blue-glow);
+}
+
+.feature-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Interactive Demos Section */
+.demo-section {
+    padding: 100px 0;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.demo-tabs-wrapper {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.tabs-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    background-color: var(--bg-primary);
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    align-self: center;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-smooth);
+}
+
+.tab-btn i {
+    font-size: 1.2rem;
+}
+
+.tab-btn.active {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tab-content-container {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--card-shadow);
+}
+
+.tab-content {
+    display: none;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+    align-items: center;
+}
+.tab-content.active {
+    display: grid;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.demo-description {
+    text-align: left;
+}
+.demo-description h4 {
+    font-size: 1.75rem;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+.demo-description p {
+    font-size: 1.05rem;
+    margin-bottom: 24px;
+}
+
+.quick-hints {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.quick-hints span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+.hint-btn {
+    background-color: var(--bg-secondary);
+    color: var(--accent-blue);
+    border: 1px solid var(--border-color);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    text-align: left;
+    transition: var(--transition-smooth);
+}
+.hint-btn:hover {
+    background-color: var(--accent-blue);
+    color: white;
+    border-color: var(--accent-blue);
+}
+
+.action-alert {
+    display: block;
+    background-color: rgba(99, 102, 241, 0.08);
+    border-left: 3px solid var(--accent-blue);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 16px;
+    font-weight: 500;
+}
+
+/* WhatsApp Simulator Widget */
+.phone-mockup {
+    width: 100%;
+    max-width: 360px;
+    height: 520px;
+    background-color: #0b141a; /* WhatsApp dark bg */
+    border: 10px solid #1f2c34;
+    border-radius: 36px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.phone-header {
+    background-color: #1f2c34;
+    padding: 28px 16px 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #e9edef;
+    position: relative;
+}
+
+.phone-camera {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 12px;
+    background-color: #000;
+    border-radius: 10px;
+}
+
+.phone-user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.phone-avatar {
+    font-size: 2.2rem;
+    color: #8696a0;
+    display: flex;
+    align-items: center;
+}
+
+.phone-user-meta {
+    display: flex;
+    flex-direction: column;
+}
+.phone-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+.phone-status {
+    font-size: 0.7rem;
+    color: #8696a0;
+}
+
+.phone-header-icons {
+    display: flex;
+    gap: 16px;
+    font-size: 1.1rem;
+    color: #aebac1;
+}
+
+.phone-chat-body {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.15) 15%, transparent 16%);
+    background-size: 12px 12px;
+    background-color: #0b141a;
+}
+
+.chat-day-indicator {
+    align-self: center;
+    background-color: #182229;
+    color: #8696a0;
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.message {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    position: relative;
+}
+
+.message.incoming {
+    align-self: flex-start;
+    background-color: #202c33;
+    color: #e9edef;
+    border-top-left-radius: 0;
+}
+
+.message.outgoing {
+    align-self: flex-end;
+    background-color: #005c4b;
+    color: #e9edef;
+    border-top-right-radius: 0;
+}
+
+.message-text {
+    word-break: break-word;
+}
+
+.message-time {
+    display: block;
+    text-align: right;
+    font-size: 0.6rem;
+    color: #8696a0;
+    margin-top: 4px;
+}
+.outgoing .message-time {
+    color: #86a29f;
+}
+
+.phone-input-bar {
+    background-color: #1f2c34;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.phone-input-bar i {
+    color: #8696a0;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.phone-input-bar input {
+    flex: 1;
+    background-color: #2a3942;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #e9edef;
+    font-family: var(--font-primary);
+    font-size: 0.8rem;
+}
+.phone-input-bar input::placeholder {
+    color: #8696a0;
+}
+.phone-input-bar input:focus {
+    outline: none;
+}
+
+.chat-send-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.chat-send-btn i {
+    color: var(--accent-teal);
+    font-size: 1.3rem;
+}
+
+/* CRM Kanban Simulator Widget */
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 16px;
+    min-height: 380px;
+}
+
+.kanban-column {
+    background-color: rgba(5, 5, 8, 0.4);
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding: 0 4px;
+}
+
+.card-count {
+    background-color: var(--bg-tertiary);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-height: 280px;
+}
+
+.kanban-card {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: grab;
+    transition: var(--transition-smooth);
+}
+.kanban-card:active {
+    cursor: grabbing;
+}
+.kanban-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.card-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+.tag-purple { background-color: rgba(139, 92, 246, 0.15); color: #c084fc; }
+.tag-blue { background-color: rgba(99, 102, 241, 0.15); color: #818cf8; }
+.tag-yellow { background-color: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+
+.kanban-card h5 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.kanban-card p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Quiz Funnel Simulator Widget */
+.quiz-container {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 32px;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.quiz-progress-bar {
+    width: 100%;
+    height: 6px;
+    background-color: var(--bg-primary);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.quiz-step {
+    display: none;
+}
+.quiz-step.active {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.quiz-step h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-opt-btn {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition-smooth);
+}
+.quiz-opt-btn:hover {
+    border-color: var(--accent-purple);
+    background-color: rgba(139, 92, 246, 0.05);
+    transform: translateX(4px);
+}
+
+.quiz-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-input {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+}
+.form-input:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+}
+
+.quiz-success-icon {
+    font-size: 3rem;
+    color: var(--accent-teal);
+    margin-bottom: 16px;
+}
+
+.lead-class-badge {
+    display: inline-block;
+    background-color: rgba(20, 184, 166, 0.15);
+    color: var(--accent-teal);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-radius: 6px;
+    margin-top: 16px;
+}
+
+/* Trainable Intelligence Section */
+.ai-deepdive-section {
+    padding: 100px 0;
+}
+
+.ai-flex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.ai-text-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    text-align: left;
+}
+
+.ai-text-side h2 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.ai-feature-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.ai-feature-row .ai-feat-icon {
+    width: 44px;
+    height: 44px;
+    background-color: rgba(139, 92, 246, 0.1);
+    color: var(--accent-purple);
+    font-size: 1.4rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ai-feature-row h4 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.ai-feature-row p {
+    font-size: 0.95rem;
+}
+
+/* Orbiting Animation Visual */
+.ai-visual-side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+    position: relative;
+}
+
+.ai-cube-wrapper {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-core-sphere {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-purple) 0%, var(--accent-blue) 100%);
+    box-shadow: 0 0 40px var(--accent-purple-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: white;
+    z-index: 10;
+    animation: pulseCore 3s infinite ease-in-out;
+}
+
+.orbiting-ring {
+    position: absolute;
+    border: 1.5px dashed rgba(99, 102, 241, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ring-1 {
+    width: 220px;
+    height: 220px;
+    transform: rotateX(65deg) rotateY(-15deg);
+    animation: rotateRing 12s infinite linear;
+}
+
+.ring-2 {
+    width: 320px;
+    height: 320px;
+    transform: rotateX(65deg) rotateY(15deg);
+    animation: rotateRingBack 18s infinite linear;
+}
+
+.orbit-data {
+    position: absolute;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    white-space: nowrap;
+}
+
+.node-1 {
+    animation: orbitNode1 12s infinite linear;
+}
+.node-2 {
+    animation: orbitNode2 18s infinite linear;
+}
+.node-3 {
+    animation: orbitNode3 15s infinite linear;
+}
+
+/* Pricing Section & Toggles */
+.pricing-section {
+    padding: 100px 0;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.billing-toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.toggle-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+.toggle-label.active {
+    color: var(--text-primary);
+}
+
+.discount-badge {
+    background-color: rgba(20, 184, 166, 0.15);
+    color: var(--accent-teal);
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+/* Switch styling */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--glass-border);
+    transition: .3s;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: var(--text-secondary);
+    transition: .3s;
+}
+input:checked + .slider {
+    background-color: var(--accent-purple);
+}
+input:checked + .slider:before {
+    transform: translateX(24px);
+    background-color: #fff;
+}
+.slider.round {
+    border-radius: 34px;
+}
+.slider.round:before {
+    border-radius: 50%;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 56px;
+}
+
+.pricing-card {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px 32px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-smooth);
+}
+.pricing-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--card-shadow);
+}
+
+.pricing-card.recommended {
+    border: 2px solid var(--accent-purple);
+    box-shadow: 0 20px 40px rgba(139, 92, 246, 0.1);
+    transform: scale(1.03);
+}
+.pricing-card.recommended:hover {
+    transform: scale(1.03) translateY(-8px);
+    box-shadow: 0 25px 50px rgba(139, 92, 246, 0.15);
+}
+
+.badge-recommended {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-purple);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow: 0 4px 15px var(--accent-purple-glow);
+}
+
+.plan-header {
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.plan-header h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.plan-header p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    min-height: 48px;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    margin-top: 16px;
+}
+
+.plan-price .currency {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.plan-price .price-val {
+    font-size: 3rem;
+    font-weight: 800;
+    font-family: var(--font-heading);
+    line-height: 1;
+}
+
+.plan-price .period {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+.plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+    margin-bottom: 40px;
+    flex: 1;
+}
+
+.plan-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.plan-features li i {
+    font-size: 1.1rem;
+}
+.plan-features li i.ph-check {
+    color: var(--accent-teal);
+}
+
+/* FAQ Section */
+.faq-section {
+    padding: 100px 0;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: 48px auto 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-item {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.faq-question {
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.faq-question h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.faq-question i {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    transition: transform 0.3s ease;
+}
+
+.faq-answer {
+    padding: 0 24px;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0, 1, 0, 1);
+}
+
+.faq-answer p {
+    padding-bottom: 24px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Active FAQ Item */
+.faq-item.active {
+    border-color: var(--border-focus);
+}
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+    color: var(--accent-purple);
+}
+.faq-item.active .faq-answer {
+    max-height: 300px;
+    transition: all 0.3s cubic-bezier(1, 0, 1, 0);
+}
+
+/* Final CTA Section */
+.cta-final-section {
+    padding: 80px 0;
+}
+
+.cta-final-container {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(99, 102, 241, 0.15) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 80px 40px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-title {
+    font-size: 2.8rem;
+    margin-bottom: 16px;
+}
+
+.cta-desc {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto 40px auto;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* Footer */
+.footer {
+    padding: 48px 0;
+    border-top: 1px solid var(--glass-border);
+    background-color: rgba(5,5,8,0.9);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.footer-copy {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-socials a {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    transition: var(--transition-smooth);
+}
+.footer-socials a:hover {
+    color: var(--accent-purple);
+}
+
+/* ==========================================================================
+   Animations & Keyframes
+   ========================================================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulseCore {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 40px var(--accent-purple-glow);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 60px rgba(139, 92, 246, 0.5), 0 0 20px rgba(99, 102, 241, 0.4);
+    }
+}
+
+@keyframes rotateRing {
+    from { transform: rotateX(65deg) rotateY(-15deg) rotateZ(0deg); }
+    to { transform: rotateX(65deg) rotateY(-15deg) rotateZ(360deg); }
+}
+
+@keyframes rotateRingBack {
+    from { transform: rotateX(65deg) rotateY(15deg) rotateZ(360deg); }
+    to { transform: rotateX(65deg) rotateY(15deg) rotateZ(0deg); }
+}
+
+@keyframes orbitNode1 {
+    0% { transform: translate(110px, 0px) rotate(0deg); }
+    100% { transform: translate(110px, 0px) rotate(-360deg); }
+}
+/* Nodes can have custom positioning along orbit using basic coordinate animations */
+@keyframes orbitNode1 {
+    0% { transform: rotate(0deg) translate(110px) rotate(0deg); }
+    100% { transform: rotate(360deg) translate(110px) rotate(-360deg); }
+}
+@keyframes orbitNode2 {
+    0% { transform: rotate(120deg) translate(160px) rotate(-120deg); }
+    100% { transform: rotate(480deg) translate(160px) rotate(-480deg); }
+}
+@keyframes orbitNode3 {
+    0% { transform: rotate(240deg) translate(160px) rotate(-240deg); }
+    100% { transform: rotate(-120deg) translate(160px) rotate(120deg); }
+}
+
+/* ==========================================================================
+   Responsive Media Queries
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin: 56px auto 0 auto;
+    }
+    .pricing-card.recommended {
+        transform: none;
+    }
+    .pricing-card.recommended:hover {
+        transform: translateY(-8px);
+    }
+    .ai-flex {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .ai-visual-side {
+        height: 300px;
+    }
+    .hero-title {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+    .header-container {
+        height: 70px;
+    }
+    .nav {
+        display: none; /* Mobile menu can be expanded or toggleable, for landing simple navigation is fine */
+    }
+    .hero-section {
+        padding-top: 120px;
+    }
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+    .hero-actions .btn {
+        width: 100%;
+    }
+    .pain-grid {
+        grid-template-columns: 1fr;
+    }
+    .tab-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .kanban-board {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    .kanban-column {
+        min-height: 150px;
+    }
+    .footer-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="ph-bold ph-brain"></i>
+                </div>
+                <span class="logo-text">Noé <span class="accent-text">I.A</span></span>
+            </div>
+            <nav class="nav">
+                <a href="#features" class="nav-link">Recursos</a>
+                <a href="#demos" class="nav-link">Demonstração</a>
+                <a href="#noe-details" class="nav-link">A Inteligência</a>
+                <a href="#pricing" class="nav-link">Planos</a>
+            </nav>
+            <div class="header-cta">
+                <a href="/auth/login" class="btn btn-secondary btn-sm">Acessar Painel</a>
+                <a href="/auth/login?signup=true" class="btn btn-primary btn-sm glowing-btn">Começar Grátis</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="glow-container">
+            <div class="glow-orb orb-1"></div>
+            <div class="glow-orb orb-2"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-tag">
+                <span class="badge"><i class="ph ph-sparkle"></i> Agentes de IA Trabalhando 24h</span>
+            </div>
+            <h1 class="hero-title">
+                Transforme sua operação comercial em uma <span class="gradient-text">máquina de vendas inteligente</span>.
+            </h1>
+            <p class="hero-subtitle">
+                Centralize atendimento, CRM, WhatsApp, funis interativos e agentes de IA que aprendem sobre seu negócio em uma única plataforma que trabalha 24 horas por dia.
+            </p>
+            <div class="hero-actions">
+                <a href="#pricing" class="btn btn-primary btn-lg glowing-btn">Começar Agora</a>
+                <a href="#demos" class="btn btn-outline btn-lg"><i class="ph ph-play-circle"></i> Ver Demonstração</a>
+            </div>
+
+            <!-- Hero Interactive Dashboard Visual -->
+            <div class="hero-visual-wrapper">
+                <div class="window-header">
+                    <div class="window-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="window-title">Noé I.A - Painel Comercial Inteligente</div>
+                    <div class="window-actions">
+                        <i class="ph ph-arrows-out"></i>
+                    </div>
+                </div>
+                <div class="window-body">
+                    <!-- Dashboard Mock -->
+                    <div class="dashboard-mock">
+                        <aside class="sidebar-mock">
+                            <div class="sb-item active"><i class="ph ph-squares-four"></i></div>
+                            <div class="sb-item"><i class="ph ph-chats-teardrop"></i></div>
+                            <div class="sb-item"><i class="ph ph-funnel"></i></div>
+                            <div class="sb-item"><i class="ph ph-users"></i></div>
+                            <div class="sb-item"><i class="ph ph-calendar"></i></div>
+                            <div class="sb-item"><i class="ph ph-gear"></i></div>
+                        </aside>
+                        <main class="main-mock">
+                            <div class="mock-stats">
+                                <div class="stat-card">
+                                    <div class="stat-header">
+                                        <span>Total de Leads</span>
+                                        <i class="ph ph-users-three text-purple"></i>
+                                    </div>
+                                    <div class="stat-value">1,482</div>
+                                    <div class="stat-change positive"><i class="ph ph-arrow-up-right"></i> +28% esta semana</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-header">
+                                        <span>Automações Ativas</span>
+                                        <i class="ph ph-cpu text-blue"></i>
+                                    </div>
+                                    <div class="stat-value">84.3%</div>
+                                    <div class="stat-change positive"><i class="ph ph-arrow-up-right"></i> +12% de eficiência</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-header">
+                                        <span>Vendas via Noé I.A</span>
+                                        <i class="ph ph-currency-dollar text-green"></i>
+                                    </div>
+                                    <div class="stat-value">R$ 48.900</div>
+                                    <div class="stat-change positive"><i class="ph ph-arrow-up-right"></i> +41% ROI</div>
+                                </div>
+                            </div>
+                            <div class="mock-content-row">
+                                <div class="mock-chart-container">
+                                    <div class="chart-header">
+                                        <h4>Jornada de Atendimento - Conversão por Canal</h4>
+                                        <span class="badge-success">Atendimento Automatizado</span>
+                                    </div>
+                                    <!-- Simple styled chart using divs -->
+                                    <div class="mock-chart">
+                                        <div class="bar-group">
+                                            <div class="bar bar-1" style="height: 45%;"></div>
+                                            <span class="bar-label">Quiz Funnel</span>
+                                        </div>
+                                        <div class="bar-group">
+                                            <div class="bar bar-2" style="height: 85%;"></div>
+                                            <span class="bar-label">WhatsApp IA</span>
+                                        </div>
+                                        <div class="bar-group">
+                                            <div class="bar bar-3" style="height: 60%;"></div>
+                                            <span class="bar-label">CRM Triggers</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mock-activity">
+                                    <h4>Fluxos Criados por I.A (Recente)</h4>
+                                    <ul class="activity-list">
+                                        <li>
+                                            <span class="bullet purple"></span>
+                                            <div class="act-text">
+                                                <strong>Noé</strong> gerou fluxo <em>"Qualificação Imobiliária"</em>
+                                                <span>Há 2 min</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <span class="bullet blue"></span>
+                                            <div class="act-text">
+                                                <strong>WhatsApp Sim.</strong> validou 45 mensagens
+                                                <span>Há 15 min</span>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <span class="bullet green"></span>
+                                            <div class="act-text">
+                                                <strong>Lead "Rodrigo"</strong> avançou para <em>"Proposta"</em>
+                                                <span>Há 24 min</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Comparison Section (Dor e Contraste) -->
+    <section class="pain-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Realidade Comercial</span>
+                <h2 class="section-title">Sua empresa ainda perde vendas no manual?</h2>
+                <p class="section-desc">Enquanto sua concorrência automatiza tudo, sua equipe tenta dar conta do caos.</p>
+            </div>
+            <div class="pain-grid">
+                <!-- Old Way -->
+                <div class="pain-card old-way">
+                    <div class="card-icon-wrapper red-glow">
+                        <i class="ph ph-x-circle text-red"></i>
+                    </div>
+                    <h3>O Caos Comercial Tradicional</h3>
+                    <ul class="pain-list">
+                        <li><i class="ph ph-minus-circle"></i> Leads quentes esquecidos e sem retorno no WhatsApp</li>
+                        <li><i class="ph ph-minus-circle"></i> Equipe sobrecarregada respondendo dúvidas repetitivas</li>
+                        <li><i class="ph ph-minus-circle"></i> CRM desatualizado e falta de previsibilidade de vendas</li>
+                        <li><i class="ph ph-minus-circle"></i> Processo de qualificação lento e ineficiente</li>
+                        <li><i class="ph ph-minus-circle"></i> Vários sistemas desconectados que geram gargalos</li>
+                    </ul>
+                </div>
+                <!-- New Way with Noé -->
+                <div class="pain-card new-way">
+                    <div class="card-icon-wrapper green-glow">
+                        <i class="ph ph-check-circle text-green"></i>
+                    </div>
+                    <h3>A Eficiência com Noé I.A</h3>
+                    <ul class="pain-list">
+                        <li><i class="ph ph-circle-wavy-check text-green"></i> Atendimento instantâneo 24/7 com inteligência treinada</li>
+                        <li><i class="ph ph-circle-wavy-check text-green"></i> Agentes de IA que sabem tudo sobre seus produtos e serviços</li>
+                        <li><i class="ph ph-circle-wavy-check text-green"></i> CRM integrado que atualiza o status de leads automaticamente</li>
+                        <li><i class="ph ph-circle-wavy-check text-green"></i> Funis interativos (Quizzes) que filtram apenas os melhores clientes</li>
+                        <li><i class="ph ph-circle-wavy-check text-green"></i> Tudo centralizado em uma única plataforma automatizada</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Infraestrutura Completa</span>
+                <h2 class="section-title">Muito mais que um robô de mensagens.</h2>
+                <p class="section-desc">Uma plataforma de crescimento integrada desenvolvida para escalar sua operação.</p>
+            </div>
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="ph ph-brain"></i></div>
+                    <h3>Agente de IA Treinável</h3>
+                    <p>O Noé aprende com os manuais, site e histórico da sua empresa. Responde leads com precisão de vendedor especialista.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="ph ph-layout"></i></div>
+                    <h3>CRM Comercial Integrado</h3>
+                    <p>Monitore a jornada do lead visualmente em colunas, envie mensagens de follow-up e registre históricos sem esforço.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="ph ph-git-fork"></i></div>
+                    <h3>Visual Flow Builder</h3>
+                    <p>Desenhe e otimize funis e respostas automáticas em segundos através de um criador visual simples de arrastar e soltar.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="ph ph-clipboard-text"></i></div>
+                    <h3>Funis de Quiz Interativos</h3>
+                    <p>Qualifique o cliente fazendo perguntas estratégicas em formato de quiz dinâmico antes de levá-lo ao fechamento.</p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="ph ph-users-three"></i></div>
+                    <h3>Gestão de Grupos & Disparos</h3>
+                    <p>Gerencie comunidades inteiras, agende comunicados e administre múltiplos grupos de WhatsApp de forma centralizada.</p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="ph ph-device-mobile-camera"></i></div>
+                    <h3>Simulador de WhatsApp</h3>
+                    <p>Valide fluxos, scripts de vendas e respostas do seu agente de IA em um simulador idêntico ao WhatsApp real.</p>
+                </div>
+                <!-- Feature 7 -->
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="ph ph-calendar-blank"></i></div>
+                    <h3>Agenda Inteligente</h3>
+                    <p>Agendamento integrado de reuniões. O robô negocia horários diretamente e cria o link da videoconferência.</p>
+                </div>
+                <!-- Feature 8 -->
+                <div class="feature-card">
+                    <div class="feat-icon"><i class="ph ph-chalkboard-teacher"></i></div>
+                    <h3>Webinários para Usuários</h3>
+                    <p>Tenha acesso a mentorias mensais e webinários exclusivos com profissionais para implementar estratégias que vendem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demos Section -->
+    <section id="demos" class="demo-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Interatividade</span>
+                <h2 class="section-title">Experimente a tecnologia em tempo real</h2>
+                <p class="section-desc">Clique nas abas abaixo para testar as principais ferramentas do ecossistema do Noé.</p>
+            </div>
+
+            <!-- Interactive Widget Tabs -->
+            <div class="demo-tabs-wrapper">
+                <div class="tabs-buttons">
+                    <button class="tab-btn active" data-tab="whatsapp-sim">
+                        <i class="ph ph-whatsapp-logo"></i> Simulador de WhatsApp
+                    </button>
+                    <button class="tab-btn" data-tab="crm-sim">
+                        <i class="ph ph-layout"></i> CRM Kanban Dinâmico
+                    </button>
+                    <button class="tab-btn" data-tab="quiz-sim">
+                        <i class="ph ph-clipboard-text"></i> Funil de Quiz Interativo
+                    </button>
+                </div>
+
+                <div class="tab-content-container">
+                    <!-- WhatsApp Simulator -->
+                    <div class="tab-content active" id="whatsapp-sim">
+                        <div class="demo-description">
+                            <h4>Simulador de Agente Conversacional</h4>
+                            <p>Envie uma mensagem abaixo e veja como a Inteligência do Noé responde se passando por um vendedor especialista da empresa fictícia "TechCorp".</p>
+                            <div class="quick-hints">
+                                <span>Perguntas recomendadas:</span>
+                                <button class="hint-btn" onclick="sendQuickMessage('Qual o valor da mensalidade da TechCorp?')">Qual o preço?</button>
+                                <button class="hint-btn" onclick="sendQuickMessage('Vocês dão garantia no serviço?')">Tem garantia?</button>
+                                <button class="hint-btn" onclick="sendQuickMessage('Como faço para contratar agora?')">Quero contratar!</button>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp Widget Mock -->
+                        <div class="phone-mockup">
+                            <div class="phone-header">
+                                <div class="phone-camera"></div>
+                                <div class="phone-user-info">
+                                    <div class="phone-avatar"><i class="ph-fill ph-user-circle-plus"></i></div>
+                                    <div class="phone-user-meta">
+                                        <span class="phone-name">Noé I.A (TechCorp Vendedor)</span>
+                                        <span class="phone-status">Online • digitando...</span>
+                                    </div>
+                                </div>
+                                <div class="phone-header-icons">
+                                    <i class="ph ph-video-camera"></i>
+                                    <i class="ph ph-phone"></i>
+                                    <i class="ph ph-dots-three-vertical"></i>
+                                </div>
+                            </div>
+                            <div class="phone-chat-body" id="chat-body">
+                                <div class="chat-day-indicator">HOJE</div>
+                                <div class="message incoming">
+                                    <div class="message-text">Olá! Eu sou o Noé, o Agente de IA da TechCorp. Como posso te ajudar hoje a estruturar suas vendas?</div>
+                                    <span class="message-time">14:02</span>
+                                </div>
+                            </div>
+                            <div class="phone-input-bar">
+                                <i class="ph ph-smiley"></i>
+                                <input type="text" id="chat-input" placeholder="Escreva uma mensagem..." onkeydown="handleChatSubmit(event)">
+                                <button class="chat-send-btn" onclick="sendMessage()"><i class="ph-fill ph-paper-plane-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CRM Kanban Simulator -->
+                    <div class="tab-content" id="crm-sim">
+                        <div class="demo-description">
+                            <h4>CRM de Vendas com Drag & Drop</h4>
+                            <p>Arraste e solte os cartões de leads entre as etapas para simular os gatilhos automáticos do sistema. Ao mover para "Contratado", a IA envia a mensagem de boas-vindas!</p>
+                            <span class="action-alert" id="crm-log">Mova um lead para ver o gatilho acontecer.</span>
+                        </div>
+
+                        <div class="kanban-board">
+                            <!-- Column 1 -->
+                            <div class="kanban-column" id="col-new" ondragover="allowDrop(event)" ondrop="drop(event, 'col-new')">
+                                <div class="column-header">
+                                    <span>Novos Leads</span>
+                                    <span class="card-count" id="count-new">2</span>
+                                </div>
+                                <div class="kanban-cards">
+                                    <div class="kanban-card" draggable="true" ondragstart="drag(event)" id="lead-1">
+                                        <div class="card-tag tag-purple">Quiz Lead</div>
+                                        <h5>Mateus Silveira</h5>
+                                        <p>Orçamento Imobiliário</p>
+                                        <div class="card-footer">
+                                            <span>R$ 5.400</span>
+                                            <i class="ph ph-whatsapp-logo text-green"></i>
+                                        </div>
+                                    </div>
+                                    <div class="kanban-card" draggable="true" ondragstart="drag(event)" id="lead-2">
+                                        <div class="card-tag tag-blue">Tráfego Pago</div>
+                                        <h5>Juliana Barbosa</h5>
+                                        <p>Consultoria Pro</p>
+                                        <div class="card-footer">
+                                            <span>R$ 2.900</span>
+                                            <i class="ph ph-whatsapp-logo text-green"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Column 2 -->
+                            <div class="kanban-column" id="col-contact" ondragover="allowDrop(event)" ondrop="drop(event, 'col-contact')">
+                                <div class="column-header">
+                                    <span>Em Contato</span>
+                                    <span class="card-count" id="count-contact">1</span>
+                                </div>
+                                <div class="kanban-cards">
+                                    <div class="kanban-card" draggable="true" ondragstart="drag(event)" id="lead-3">
+                                        <div class="card-tag tag-yellow">IA Conversa</div>
+                                        <h5>Ricardo Mendes</h5>
+                                        <p>Serviço SaaS</p>
+                                        <div class="card-footer">
+                                            <span>R$ 8.900</span>
+                                            <i class="ph ph-whatsapp-logo text-green"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Column 3 -->
+                            <div class="kanban-column" id="col-won" ondragover="allowDrop(event)" ondrop="drop(event, 'col-won')">
+                                <div class="column-header">
+                                    <span>Contratado (Ganha)</span>
+                                    <span class="card-count" id="count-won">0</span>
+                                </div>
+                                <div class="kanban-cards">
+                                    <!-- Drops here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Funnel Simulator -->
+                    <div class="tab-content" id="quiz-sim">
+                        <div class="demo-description">
+                            <h4>Funil de Quiz Interativo</h4>
+                            <p>Responda o quiz de exemplo abaixo e veja como a plataforma coleta dados e classifica o lead de forma assertiva antes do atendimento humano.</p>
+                        </div>
+
+                        <div class="quiz-container" id="quiz-box">
+                            <div class="quiz-progress-bar">
+                                <div class="quiz-progress-fill" id="quiz-progress" style="width: 25%;"></div>
+                            </div>
+                            <!-- Step 1 -->
+                            <div class="quiz-step active" id="step-1">
+                                <h3>1. Qual o faturamento mensal atual da sua empresa?</h3>
+                                <div class="quiz-options">
+                                    <button class="quiz-opt-btn" onclick="nextQuizStep(1, 'Até R$ 10 mil')">Até R$ 10 mil</button>
+                                    <button class="quiz-opt-btn" onclick="nextQuizStep(1, 'R$ 10 mil a R$ 50 mil')">R$ 10 mil a R$ 50 mil</button>
+                                    <button class="quiz-opt-btn" onclick="nextQuizStep(1, 'Mais de R$ 50 mil')">Mais de R$ 50 mil</button>
+                                </div>
+                            </div>
+                            <!-- Step 2 -->
+                            <div class="quiz-step" id="step-2">
+                                <h3>2. Qual o seu principal gargalo comercial hoje?</h3>
+                                <div class="quiz-options">
+                                    <button class="quiz-opt-btn" onclick="nextQuizStep(2, 'Poucos leads qualificados')">Poucos leads qualificados</button>
+                                    <button class="quiz-opt-btn" onclick="nextQuizStep(2, 'Falta de tempo para responder no WhatsApp')">Falta de tempo para responder no WhatsApp</button>
+                                    <button class="quiz-opt-btn" onclick="nextQuizStep(2, 'Dificuldade de controle com CRM')">Dificuldade de controle com CRM</button>
+                                </div>
+                            </div>
+                            <!-- Step 3 (Lead Form) -->
+                            <div class="quiz-step" id="step-3">
+                                <h3>Ótimo! Para onde enviamos seu diagnóstico personalizado?</h3>
+                                <div class="quiz-form">
+                                    <input type="text" id="quiz-name" placeholder="Seu nome" class="form-input">
+                                    <input type="email" id="quiz-email" placeholder="Seu e-mail" class="form-input">
+                                    <input type="tel" id="quiz-phone" placeholder="Seu WhatsApp" class="form-input">
+                                    <button class="btn btn-primary btn-full" onclick="finishQuiz()">Receber Diagnóstico Grátis</button>
+                                </div>
+                            </div>
+                            <!-- Result -->
+                            <div class="quiz-step" id="step-result">
+                                <div class="quiz-success-icon"><i class="ph ph-check-circle"></i></div>
+                                <h3>Perfil Qualificado com Sucesso!</h3>
+                                <p id="quiz-feedback-text">Análise gerada para nosso CRM...</p>
+                                <div class="lead-class-badge" id="lead-badge">CLASSIFICAÇÃO: LEADS PREMIUM</div>
+                                <button class="btn btn-secondary mt-3" onclick="resetQuiz()">Refazer Quiz</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainable Intelligence Section (O Noé I.A) -->
+    <section id="noe-details" class="ai-deepdive-section">
+        <div class="container">
+            <div class="ai-flex">
+                <div class="ai-text-side">
+                    <span class="badge"><i class="ph ph-brain"></i> A Verdadeira Inteligência</span>
+                    <h2>Conheça o Noé I.A: O cérebro da sua empresa</h2>
+                    <p>Enquanto chatbots comuns funcionam apenas com árvores de decisão simples baseadas em números (aperte 1 para X, 2 para Y), o <strong>Noé I.A aprende de verdade</strong>.</p>
+                    
+                    <div class="ai-feature-row">
+                        <div class="ai-feat-icon"><i class="ph ph-read-cv-logo"></i></div>
+                        <div>
+                            <h4>Aprendizado Autônomo</h4>
+                            <p>Faça upload de PDFs de treinamento, copie e cole o site institucional ou envie o manual de vendas. O Noé lê, interpreta e responde de acordo com as diretrizes da sua marca.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ai-feature-row">
+                        <div class="ai-feat-icon"><i class="ph ph-git-merge"></i></div>
+                        <div>
+                            <h4>Criação Dinâmica de Fluxos</h4>
+                            <p>Diga o que você quer fazer e a IA desenha os fluxos lógicos e condicionais no builder automaticamente, economizando horas de configuração manual.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-visual-side">
+                    <div class="ai-cube-wrapper">
+                        <!-- Hologram style dynamic visual representation of Noé AI -->
+                        <div class="ai-core-sphere">
+                            <i class="ph-bold ph-sparkle"></i>
+                        </div>
+                        <div class="orbiting-ring ring-1"></div>
+                        <div class="orbiting-ring ring-2"></div>
+                        <div class="orbit-data node-1">Site.pdf</div>
+                        <div class="orbit-data node-2">CRM Fechados</div>
+                        <div class="orbit-data node-3">Script de Vendas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Preços Justos</span>
+                <h2 class="section-title">Escolha o plano ideal para a sua escala</h2>
+                <p class="section-desc">Sem pegadinhas. Comece pequeno e expanda conforme sua empresa cresce.</p>
+
+                <!-- Billing Toggle -->
+                <div class="billing-toggle-container">
+                    <span class="toggle-label" id="billing-monthly">Mensal</span>
+                    <label class="switch">
+                        <input type="checkbox" id="billing-checkbox" onchange="toggleBilling()">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label" id="billing-yearly">Anual <span class="discount-badge">Salvar 20%</span></span>
+                </div>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Plan 1: Iniciante -->
+                <div class="pricing-card">
+                    <div class="plan-header">
+                        <h3>Plano Iniciante</h3>
+                        <p>Para profissionais e pequenas empresas que querem começar no automático.</p>
+                        <div class="plan-price">
+                            <span class="currency">R$</span>
+                            <span class="price-val" id="price-iniciante">97</span>
+                            <span class="period">/mês</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="ph ph-check"></i> 1 Agente de IA Treinável</li>
+                        <li><i class="ph ph-check"></i> Integração com 1 Número WhatsApp</li>
+                        <li><i class="ph ph-check"></i> CRM Simplificado (até 500 Leads)</li>
+                        <li><i class="ph ph-check"></i> Construtor de Fluxos Clássico</li>
+                        <li><i class="ph ph-x text-red"></i> Funil de Quiz Interativo</li>
+                        <li><i class="ph ph-x text-red"></i> Simulador de WhatsApp Avançado</li>
+                        <li><i class="ph ph-x text-red"></i> Gerenciador de Grupos Avançado</li>
+                    </ul>
+                    <div class="plan-action">
+                        <a href="#" class="btn btn-outline btn-full">Começar Agora</a>
+                    </div>
+                </div>
+
+                <!-- Plan 2: Growth (Recomendado) -->
+                <div class="pricing-card recommended">
+                    <div class="badge-recommended">MAIS VENDIDO</div>
+                    <div class="plan-header">
+                        <h3>Plano Growth</h3>
+                        <p>Acelere sua tração com CRM robusto, funis de quiz e agentes inteligentes.</p>
+                        <div class="plan-price">
+                            <span class="currency">R$</span>
+                            <span class="price-val" id="price-growth">197</span>
+                            <span class="period">/mês</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="ph ph-check"></i> 3 Agentes de IA Treináveis</li>
+                        <li><i class="ph ph-check"></i> Integração com 3 Números WhatsApp</li>
+                        <li><i class="ph ph-check"></i> CRM Completo (Leads ilimitados)</li>
+                        <li><i class="ph ph-check"></i> Construtor de Fluxos com IA</li>
+                        <li><i class="ph ph-check"></i> Funis de Quiz Interativos</li>
+                        <li><i class="ph ph-check"></i> Simulador de WhatsApp</li>
+                        <li><i class="ph ph-check"></i> Gerenciador de Grupos</li>
+                        <li><i class="ph ph-check"></i> Suporte Prioritário</li>
+                    </ul>
+                    <div class="plan-action">
+                        <a href="#" class="btn btn-primary btn-full glowing-btn">Começar Meu Teste</a>
+                    </div>
+                </div>
+
+                <!-- Plan 3: Scale (Alavancagem) -->
+                <div class="pricing-card">
+                    <div class="plan-header">
+                        <h3>Plano Scale</h3>
+                        <p>Infraestrutura ilimitada e robusta para operações comerciais em escala de tração.</p>
+                        <div class="plan-price">
+                            <span class="currency">R$</span>
+                            <span class="price-val" id="price-scale">397</span>
+                            <span class="period">/mês</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="ph ph-check"></i> Agentes de IA Ilimitados</li>
+                        <li><i class="ph ph-check"></i> Números de WhatsApp Ilimitados</li>
+                        <li><i class="ph ph-check"></i> CRM Completo com Funções Customizadas</li>
+                        <li><i class="ph ph-check"></i> APIs de Integração Aberta (Webhooks)</li>
+                        <li><i class="ph ph-check"></i> Simulador de WhatsApp & Quiz Ilimitado</li>
+                        <li><i class="ph ph-check"></i> Gerenciamento de Grupos Premium</li>
+                        <li><i class="ph ph-check"></i> Webinários & Consultoria Comercial Trimestral</li>
+                        <li><i class="ph ph-check"></i> Gerente de Contas Dedicado</li>
+                    </ul>
+                    <div class="plan-action">
+                        <a href="#" class="btn btn-outline btn-full">Falar com Consultor</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Dúvidas Frequentes</span>
+                <h2 class="section-title">Respostas para suas perguntas</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Como o Noé I.A aprende sobre minha empresa?</h4>
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Você pode carregar documentos de texto (como manuais de produto, scripts de vendas, PDFs de atendimento) ou simplesmente inserir a URL do seu site corporativo. Nosso sistema de IA processa essas informações e treina o agente para que ele responda de forma alinhada ao seu tom de voz e regras de negócios.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>Eu corro risco de ter meu número de WhatsApp bloqueado?</h4>
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nossa plataforma conta com tecnologia de simulação humana inteligente, que insere atrasos de digitação e variações de palavras de forma orgânica. Além disso, fornecemos um Simulador de WhatsApp integrado para você testar seus fluxos de mensagens de forma segura antes de colocá-los no ar, reduzindo significativamente as taxas de denúncia.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>O CRM funciona integrado a outros sistemas (como ActiveCampaign, Hubspot, etc.)?</h4>
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sim! Além do nosso CRM nativo (onde você pode organizar leads por colunas Kanban com facilidade), o plano Scale conta com integrações avançadas via Webhooks e API aberta, permitindo disparar dados de leads qualificados automaticamente para qualquer plataforma comercial do mercado.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>O que são os webinars para usuários citados?</h4>
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>São treinamentos e workshops mensais ao vivo realizados por nossa equipe de especialistas em marketing, CRO e vendas. Ensinamos como construir funis de quiz altamente conversores, como treinar seus agentes de IA da melhor forma e as últimas estratégias de escala comercial no mercado digital.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section class="cta-final-section">
+        <div class="container cta-final-container">
+            <h2 class="cta-title">Empresas que automatizam crescem mais rápido.</h2>
+            <p class="cta-desc">Sua operação comercial pode continuar manual e perdendo oportunidades... Ou começar a escalar hoje com inteligência artificial.</p>
+            <div class="cta-buttons">
+                <a href="#pricing" class="btn btn-primary btn-lg glowing-btn">Iniciar Teste Grátis</a>
+                <a href="https://wa.me/seu-numero" class="btn btn-outline btn-lg" target="_blank"><i class="ph-bold ph-whatsapp-logo"></i> Falar com um Especialista</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <i class="ph-bold ph-brain text-purple"></i>
+                <span>Noé <span class="accent-text">I.A</span></span>
+            </div>
+            <p class="footer-copy">&copy; 2026 Noé I.A. Todos os direitos reservados. Plataforma Operacional de Crescimento.</p>
+            <div class="footer-socials">
+                <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+                <a href="#"><i class="ph ph-youtube-logo"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+/* ==========================================================================
+   Noé I.A - Interactive Scripts
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+    initTabs();
+    initFAQ();
+    initKanbanClickFallback();
+    loadDynamicPlans();
+});
+
+/* ==========================================================================
+   1. Interactive Tabs System
+   ========================================================================== */
+function initTabs() {
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+
+            // Remove active states
+            tabButtons.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+
+            // Add active states to current tab
+            btn.classList.add('active');
+            const targetContent = document.getElementById(tabId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+        });
+    });
+}
+
+/* ==========================================================================
+   2. WhatsApp Simulator Widget Logic
+   ========================================================================== */
+const chatBody = document.getElementById('chat-body');
+const chatInput = document.getElementById('chat-input');
+const phoneStatus = document.querySelector('.phone-status');
+
+// Predefined answers from the AI representing TechCorp
+const botAnswers = {
+    "Qual o valor da mensalidade da TechCorp?": "Nossa mensalidade para a TechCorp começa em R$ 97 no Plano Iniciante, mas o Plano Growth (nosso mais vendido) custa R$ 197 e inclui 3 agentes de IA e CRM completo! Qual o tamanho da sua equipe?",
+    "Vocês dão garantia no serviço?": "Com certeza! Oferecemos 7 dias de garantia incondicional no Noé I.A. Se você não notar uma melhora nítida na velocidade de atendimento e organização, devolvemos 100% do seu dinheiro. Quer começar um teste?",
+    "Como faço para contratar agora?": "Perfeito! Você pode escolher um plano logo abaixo na seção de Preços e terá acesso imediato ao painel. Deseja que eu te envie o link direto para o Plano Growth?"
+};
+
+function formatTime() {
+    const now = new Date();
+    return now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+}
+
+function handleChatSubmit(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+
+function sendQuickMessage(text) {
+    chatInput.value = text;
+    sendMessage();
+}
+
+function sendMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    // Add user message (Outgoing)
+    appendMessage(text, 'outgoing');
+    chatInput.value = '';
+
+    // Simulate Typing Status
+    phoneStatus.textContent = 'digitando...';
+
+    // Scroll to bottom
+    scrollToBottom();
+
+    // Determine Response
+    let responseText = "Excelente pergunta! Como sou o Noé I.A, eu aprendo sobre a empresa com base nos manuais de treinamento carregados. Qualquer dúvida que tiver sobre nossos serviços, funis ou automações, estou aqui para responder 24h por dia!";
+    
+    // Check if user message matches any key exactly or partially
+    for (const key in botAnswers) {
+        if (text.toLowerCase().includes(key.toLowerCase()) || key.toLowerCase().includes(text.toLowerCase())) {
+            responseText = botAnswers[key];
+            break;
+        }
+    }
+
+    // Delay response to feel natural
+    setTimeout(() => {
+        appendMessage(responseText, 'incoming');
+        phoneStatus.textContent = 'Online';
+        scrollToBottom();
+    }, 1500);
+}
+
+function appendMessage(text, type) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `message ${type}`;
+    
+    const textDiv = document.createElement('div');
+    textDiv.className = 'message-text';
+    textDiv.textContent = text;
+    
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'message-time';
+    timeSpan.textContent = formatTime();
+    
+    msgDiv.appendChild(textDiv);
+    msgDiv.appendChild(timeSpan);
+    chatBody.appendChild(msgDiv);
+}
+
+function scrollToBottom() {
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+/* ==========================================================================
+   3. CRM Kanban Widget Logic (Drag & Drop + Click Fallback)
+   ========================================================================== */
+function allowDrop(ev) {
+    ev.preventDefault();
+}
+
+function drag(ev) {
+    ev.dataTransfer.setData("text", ev.target.id);
+}
+
+function drop(ev, columnId) {
+    ev.preventDefault();
+    const data = ev.dataTransfer.getData("text");
+    const card = document.getElementById(data);
+    moveCard(card, columnId);
+}
+
+function moveCard(card, columnId) {
+    const targetColumn = document.getElementById(columnId);
+    if (card && targetColumn) {
+        const cardsContainer = targetColumn.querySelector('.kanban-cards');
+        cardsContainer.appendChild(card);
+        
+        // Update column counts
+        updateKanbanCounts();
+        
+        // Trigger specific events based on destination
+        const crmLog = document.getElementById('crm-log');
+        const leadName = card.querySelector('h5').textContent;
+        
+        if (columnId === 'col-won') {
+            crmLog.innerHTML = `🎉 <strong>Sucesso:</strong> Lead <strong>${leadName}</strong> movido para <strong>Contratado</strong>! <br><span style="color: var(--accent-teal)">Gatilho Disparado: Mensagem de Boas-vindas e dados de acesso enviados via WhatsApp!</span>`;
+            crmLog.style.borderLeftColor = 'var(--accent-teal)';
+            crmLog.style.backgroundColor = 'rgba(20, 184, 166, 0.08)';
+        } else if (columnId === 'col-contact') {
+            crmLog.innerHTML = `💬 Lead <strong>${leadName}</strong> movido para <strong>Em Contato</strong>. <br>Gatilho: Iniciado sequência de mensagens de nutrição pela IA.`;
+            crmLog.style.borderLeftColor = 'var(--accent-blue)';
+            crmLog.style.backgroundColor = 'rgba(99, 102, 241, 0.08)';
+        } else {
+            crmLog.innerHTML = `Leads organizados no CRM. Mova um cartão para "Contratado" para testar o gatilho automático.`;
+            crmLog.style.borderLeftColor = 'var(--accent-blue)';
+            crmLog.style.backgroundColor = 'rgba(99, 102, 241, 0.08)';
+        }
+    }
+}
+
+function initKanbanClickFallback() {
+    const cards = document.querySelectorAll('.kanban-card');
+    const columns = document.querySelectorAll('.kanban-column');
+
+    cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            e.stopPropagation(); // Evita clique na coluna
+            
+            const wasSelected = card.classList.contains('selected');
+            
+            // Limpa seleções anteriores
+            cards.forEach(c => {
+                c.classList.remove('selected');
+                c.style.borderColor = '';
+            });
+            
+            if (!wasSelected) {
+                card.classList.add('selected');
+                card.style.borderColor = 'var(--accent-purple)'; // visual feedback
+            }
+        });
+    });
+
+    columns.forEach(col => {
+        col.addEventListener('click', () => {
+            const selectedCard = document.querySelector('.kanban-card.selected');
+            if (selectedCard) {
+                moveCard(selectedCard, col.id);
+                selectedCard.classList.remove('selected');
+                selectedCard.style.borderColor = '';
+            }
+        });
+    });
+}
+
+function updateKanbanCounts() {
+    const cols = ['col-new', 'col-contact', 'col-won'];
+    cols.forEach(colId => {
+        const col = document.getElementById(colId);
+        const countSpan = document.getElementById(`count-${colId.split('-')[1]}`);
+        if (col && countSpan) {
+            const cards = col.querySelectorAll('.kanban-card');
+            countSpan.textContent = cards.length;
+        }
+    });
+}
+
+/* ==========================================================================
+   4. Quiz Funnel Widget Logic
+   ========================================================================== */
+let quizData = {
+    faturamento: '',
+    gargalo: '',
+    nome: '',
+    email: '',
+    whatsapp: ''
+};
+
+function nextQuizStep(step, val) {
+    if (step === 1) {
+        quizData.faturamento = val;
+        document.getElementById('step-1').classList.remove('active');
+        document.getElementById('step-2').classList.add('active');
+        document.getElementById('quiz-progress').style.width = '60%';
+    } else if (step === 2) {
+        quizData.gargalo = val;
+        document.getElementById('step-2').classList.remove('active');
+        document.getElementById('step-3').classList.add('active');
+        document.getElementById('quiz-progress').style.width = '90%';
+    }
+}
+
+function finishQuiz() {
+    const nameInput = document.getElementById('quiz-name').value.trim();
+    const emailInput = document.getElementById('quiz-email').value.trim();
+    const phoneInput = document.getElementById('quiz-phone').value.trim();
+    
+    if (!nameInput || !emailInput || !phoneInput) {
+        alert('Por favor, preencha todos os campos para receber o diagnóstico.');
+        return;
+    }
+    
+    quizData.nome = nameInput;
+    quizData.email = emailInput;
+    quizData.whatsapp = phoneInput;
+    
+    // Classify lead based on billing
+    const badge = document.getElementById('lead-badge');
+    const feedbackText = document.getElementById('quiz-feedback-text');
+    
+    if (quizData.faturamento === 'Mais de R$ 50 mil') {
+        badge.textContent = 'CLASSIFICAÇÃO: LEADS PREMIUM (Alta Prioridade)';
+        badge.className = 'lead-class-badge';
+        badge.style.backgroundColor = 'rgba(20, 184, 166, 0.15)';
+        badge.style.color = 'var(--accent-teal)';
+        feedbackText.innerHTML = `Olá, <strong>${quizData.nome}</strong>. Seu diagnóstico aponta que sua empresa perde em média <strong>R$ 15.000/mês</strong> por falta de automação. <br>Um especialista da nossa equipe entrará em contato em menos de 5 minutos!`;
+    } else {
+        badge.textContent = 'CLASSIFICAÇÃO: LEADS EM ESCALA';
+        badge.className = 'lead-class-badge';
+        badge.style.backgroundColor = 'rgba(99, 102, 241, 0.15)';
+        badge.style.color = 'var(--accent-blue)';
+        feedbackText.innerHTML = `Olá, <strong>${quizData.nome}</strong>. Obrigado por responder! Identificamos gargalos em <strong>"${quizData.gargalo}"</strong>. Acabamos de disparar os materiais de apoio e o link de teste para seu WhatsApp.`;
+    }
+    
+    document.getElementById('step-3').classList.remove('active');
+    document.getElementById('step-result').classList.add('active');
+    document.getElementById('quiz-progress').style.width = '100%';
+}
+
+function resetQuiz() {
+    // Clear inputs
+    document.getElementById('quiz-name').value = '';
+    document.getElementById('quiz-email').value = '';
+    document.getElementById('quiz-phone').value = '';
+    
+    // Reset state
+    document.getElementById('step-result').classList.remove('active');
+    document.getElementById('step-1').classList.add('active');
+    document.getElementById('quiz-progress').style.width = '25%';
+}
+
+/* ==========================================================================
+   5. Pricing Toggle (Monthly vs Yearly)
+   ========================================================================== */
+function toggleBilling() {
+    const isYearly = document.getElementById('billing-checkbox').checked;
+    
+    const priceIniciante = document.getElementById('price-iniciante');
+    const priceGrowth = document.getElementById('price-growth');
+    const priceScale = document.getElementById('price-scale');
+    
+    const labelMonthly = document.getElementById('billing-monthly');
+    const labelYearly = document.getElementById('billing-yearly');
+    
+    if (isYearly) {
+        // 20% discount applied to annual billing
+        priceIniciante.textContent = '78';
+        priceGrowth.textContent = '158';
+        priceScale.textContent = '318';
+        
+        labelYearly.classList.add('active');
+        labelMonthly.classList.remove('active');
+    } else {
+        priceIniciante.textContent = '97';
+        priceGrowth.textContent = '197';
+        priceScale.textContent = '397';
+        
+        labelMonthly.classList.add('active');
+        labelYearly.classList.remove('active');
+    }
+}
+
+/* ==========================================================================
+   6. FAQ Accordion Logic
+   ========================================================================== */
+function initFAQ() {
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(q => {
+        q.addEventListener('click', () => {
+            const faqItem = q.parentElement;
+            
+            // Toggle current item
+            faqItem.classList.toggle('active');
+            
+            // Close others
+            const allItems = document.querySelectorAll('.faq-item');
+            allItems.forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                }
+            });
+        });
+    });
+}
+
+/* ==========================================================================
+   Load Dynamic Plans
+   ========================================================================== */
+async function loadDynamicPlans() {
+    try {
+        const response = await fetch('/api/public/plans');
+        const data = await response.json();
+        
+        if (data.success && data.plans && data.plans.length > 0) {
+            const pricingGrid = document.querySelector('.pricing-grid');
+            if (!pricingGrid) return;
+            
+            pricingGrid.innerHTML = '';
+            
+            data.plans.forEach(plan => {
+                const isRecommended = plan.popular ? 'recommended' : '';
+                const badge = plan.popular ? '<div class="badge-recommended">MAIS VENDIDO</div>' : '';
+                const btnClass = plan.popular ? 'btn-primary glowing-btn' : 'btn-outline';
+                
+                let featuresHtml = '';
+                
+                let hiddenList = [];
+                try {
+                    hiddenList = JSON.parse(plan.hiddenFeatures || "[]");
+                } catch(e) {}
+
+                const addFeature = (condition, icon, colorHex, text) => {
+                    if (!condition && hiddenList.includes(text)) {
+                        return; // Oculta a feature se ela não estiver ativa e estiver na lista de hiddenFeatures
+                    }
+
+                    const checkIcon = condition 
+                        ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>'
+                        : '<div style="width: 16px; height: 16px; border-radius: 50%; border: 1px solid #27272a; flex-shrink: 0;"></div>';
+                    
+                    const textStyle = condition ? 'color: #d4d4d8; font-weight: 700;' : 'color: #3f3f46; text-decoration: line-through; font-weight: 700;';
+                    const iconColor = condition ? colorHex : '#3f3f46';
+                    const bgClass = condition ? 'background-color: #27272a;' : 'background-color: rgba(24, 24, 27, 0.3);';
+
+                    featuresHtml += `
+                        <li style="display: flex; align-items: center; justify-content: space-between; padding: 4px 0; margin-bottom: 8px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div style="width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; ${bgClass}">
+                                    <i class="ph ${icon}" style="color: ${iconColor}; font-size: 14px;"></i>
+                                </div>
+                                <span style="${textStyle} font-size: 11px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">${text}</span>
+                            </div>
+                            ${checkIcon}
+                        </li>
+                    `;
+                };
+
+                // Add limits as text first
+                const leadsLimit = plan.maxContacts >= 999999 ? '∞ ILIMITADO' : plan.maxContacts.toLocaleString();
+                const agentsLimit = plan.maxAgents >= 999 ? '∞ ILIMITADO' : plan.maxAgents;
+                featuresHtml += `
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.05); border-top: 1px solid rgba(255,255,255,0.05); margin-bottom: 16px;">
+                        <div style="display: flex; flex-direction: column;">
+                            <span style="font-size: 9px; font-weight: 900; color: #52525b; text-transform: uppercase; letter-spacing: 0.1em; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Leads</span>
+                            <span style="font-size: 12px; font-weight: 700; color: #fff; margin-top: 2px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">${leadsLimit}</span>
+                        </div>
+                        <div style="display: flex; flex-direction: column;">
+                            <span style="font-size: 9px; font-weight: 900; color: #52525b; text-transform: uppercase; letter-spacing: 0.1em; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">Agentes</span>
+                            <span style="font-size: 12px; font-weight: 700; color: #fff; margin-top: 2px; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">${agentsLimit}</span>
+                        </div>
+                    </div>
+                `;
+
+                addFeature(plan.hasRotation, 'ph-arrows-clockwise', '#fbbf24', 'Rodízio de Números');
+                addFeature(plan.hasCRM, 'ph-target', '#34d399', 'CRM Inteligente');
+                addFeature(plan.hasFunnelAndCRM, 'ph-git-merge', '#fb7185', 'Funil de Vendas + CRM');
+                addFeature(plan.hasMassCampaigns, 'ph-megaphone', '#60a5fa', 'Campanhas em Massa');
+                addFeature(plan.hasAutoTags, 'ph-tag', '#c084fc', 'Etiquetas Automáticas');
+                addFeature(plan.hasNoeFlow, 'ph-magic-wand', '#e879f9', 'Fluxo NOÉ');
+                addFeature(plan.hasAIFlow, 'ph-sparkle', '#818cf8', 'Fluxo IA');
+                addFeature(plan.hasManagedAI, 'ph-brain', '#f472b6', 'IA Integrada');
+                addFeature(plan.hasSpintaxAI, 'ph-chat-circle', '#22d3ee', 'Spintax com IA');
+                addFeature(plan.hasWhitelabel, 'ph-shield-check', '#34d399', 'Whitelabel');
+                addFeature(plan.hasWpFake, 'ph-device-mobile', '#9ca3af', 'Simulador Wpp');
+                addFeature(plan.hasWpFakeAI, 'ph-sparkle', '#facc15', 'IA no Simulador');
+                addFeature(plan.hasWpFakeFlow, 'ph-magic-wand', '#fb923c', 'Fluxo no Simulador');
+                addFeature(plan.hasGamifiedQuizzes, 'ph-target', '#f87171', 'Gameficado Interativo');
+                addFeature(plan.hasNoeIa, 'ph-brain', '#3b82f6', 'Noé IA');
+                addFeature(plan.hasLaudoIa, 'ph-file-text', '#818cf8', 'Laudo IA');
+                addFeature(plan.hasAppCatalog, 'ph-package', '#10b981', 'Catálogo / Produtos');
+                
+                const card = `
+                    <div class="pricing-card ${isRecommended}">
+                        ${badge}
+                        <div class="plan-header">
+                            <h3>${plan.title}</h3>
+                            <p>${plan.description || 'Impulsione sua operação.'}</p>
+                            <div class="plan-price">
+                                <span class="currency">R$</span>
+                                <span class="price-val">${plan.priceMonthly || 0}</span>
+                                <span class="period">/mês</span>
+                            </div>
+                        </div>
+                        <ul class="plan-features">
+                            ${featuresHtml}
+                        </ul>
+                        <div class="plan-action">
+                            <a href="/auth/login?signup=true&plan=${plan.id}" class="btn ${btnClass} btn-full">Começar Agora</a>
+                        </div>
+                    </div>
+                `;
+                pricingGrid.innerHTML += card;
+            });
+        }
+    } catch (error) {
+        console.error('Erro ao carregar planos:', error);
+    }
+}
+
+</script>
+</body>
+</html>

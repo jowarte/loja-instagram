@@ -1,0 +1,1813 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+
+model Vendor {
+  id                  String               @id @default(cuid())
+  name                String
+  email               String               @unique
+  uid                 String               @unique
+  status              Int                  @default(1)
+  bioPlanId           String?
+  trialExpiresAt      DateTime?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  botFlows            BotFlow[]
+  botFolders          BotFolder[]
+  botReplies          BotReply[]
+  campaigns           Campaign[]
+  contacts            Contact[]
+  customFields        ContactCustomField[]
+  botMedias           Media[]
+  templates           MessageTemplate[]
+  subscription        Subscription?
+  tags                Tag[]
+  users               User[]
+  settings            VendorSetting[]
+  webhooks            Webhook[]
+  whatsappConnections WhatsAppConnection[]
+  waGroups            WhatsAppGroup[]
+  aiSkills            AISkill[]
+  scheduledMessages   ScheduledMessage[]
+  contactLists        ContactList[]
+  contactListFolders  ContactListFolder[]
+  appointments        Appointment[]
+  departments         Department[]
+  noeMemories         NoeMemory[]
+  noeLearnings        NoeLearning[]
+  webinars            Webinar[]
+  trainings           Training[]
+  items               Item[]
+  transactions        Transaction[]
+  quotes              Quote[]
+  pipelines           Pipeline[]
+  quizzes             Quiz[]
+  wpFakePages         WpFakePage[]
+  blocklist           Blocklist[]
+  groupCampaigns      GroupCampaign[]
+  supportTickets      SupportTicket[]
+  bioSites            BioSite[]
+}
+
+model AISkill {
+  id        String   @id @default(cuid())
+  name      String
+  prompt    String
+  vendorId  String
+  createdAt DateTime @default(now())
+  vendor    Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  waGroups  WhatsAppGroup[]
+
+  @@unique([vendorId, name])
+}
+
+model User {
+  id        String   @id @default(cuid())
+  firstName String
+  lastName  String
+  email     String   @unique
+  password  String
+  role      String   @default("staff")
+  vendorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  permissions String? @default("[]") // PermissÃƒÂµes do painel Admin
+  vendor    Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  assignedContacts Contact[] @relation("ContactToAssignedUser")
+  departments Department[] @relation("UserToDepartment")
+  phone        String?
+  status       String?  @default("ACTIVE")
+  lastActiveAt DateTime?
+}
+
+model ImpersonateToken {
+  id           String   @id @default(cuid())
+  adminId      String
+  targetUserId String
+  token        String   @unique
+  expiresAt    DateTime
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@unique([email, token])
+}
+
+model VendorSetting {
+  id       String @id @default(cuid())
+  key      String
+  value    String
+  vendorId String
+  vendor   Vendor @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@unique([vendorId, key])
+}
+
+model Contact {
+  id                   String               @id @default(cuid())
+  phoneNumber          String
+  waId                 String               @unique
+  firstName            String?
+  lastName             String?
+  email                String?
+  status               Int                  @default(1)
+  optOut               Boolean              @default(false)
+  vendorId             String
+  currentFlowId        String?
+  currentNodeId        String?
+  leadScore            Int                  @default(0)
+  lastHumanInteraction DateTime?
+  cartStatus           String?
+  assignedUserId       String?
+  assignedUser         User?                @relation("ContactToAssignedUser", fields: [assignedUserId], references: [id], onDelete: SetNull)
+  departmentId         String?
+  department           Department?          @relation("ContactToDepartment", fields: [departmentId], references: [id], onDelete: SetNull)
+  // CRM Fields
+  birthDate            DateTime?
+  totalSpent           Float                @default(0.0)
+  isVip                Boolean              @default(false)
+  crmNotes             String?
+  // Tracking / UTM Fields
+  utmSource            String?
+  utmMedium            String?
+  utmCampaign          String?
+  utmContent           String?
+  utmTerm              String?
+  src                  String?
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+  campaignLogs         CampaignLog[]
+  messages             ChatMessage[]
+  vendor               Vendor               @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  customFields         ContactCustomValue[]
+  journeys             LeadJourney[]
+  scheduledSteps       ScheduledFlowStep[]
+  scheduledMessages    ScheduledMessage[]
+  tags                 Tag[]                @relation("ContactToTag")
+  lists                ContactList[]
+  appointments         Appointment[]
+  transactions         Transaction[]
+  quotes               Quote[]
+  pipelineStageId      String?
+  pipelineStage        PipelineStage?       @relation(fields: [pipelineStageId], references: [id], onDelete: SetNull)
+}
+
+model LeadJourney {
+  id              String   @id @default(cuid())
+  contactId       String
+  flowId          String
+  blockId         String
+  status          String   @default("active")
+  interactionType String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  flow            BotFlow  @relation(fields: [flowId], references: [id], onDelete: Cascade)
+  contact         Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  contactId String
+  body      String
+  type      String   @default("text")
+  fromMe    Boolean  @default(false)
+  mediaUrl  String?
+  ack       Int      @default(1)
+  createdAt DateTime @default(now())
+  contact   Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+}
+
+model ScheduledMessage {
+  id        String   @id @default(cuid())
+  contactId String
+  body      String
+  type      String   @default("text")
+  mediaUrl  String?
+  vendorId  String
+  executeAt DateTime
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  contact   Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  vendor    Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([status, executeAt])
+}
+
+model Tag {
+  id          String     @id @default(cuid())
+  name        String
+  description String?    @default("")
+  color       String     @default("#71717a")
+  order       Int        @default(0)
+  vendorId    String
+  folderId    String?
+  folder      BotFolder? @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  vendor      Vendor     @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  contacts    Contact[]  @relation("ContactToTag")
+
+  @@unique([vendorId, name])
+}
+
+model ContactCustomField {
+  id        String   @id @default(cuid())
+  name      String
+  fieldKey  String
+  type      String   @default("text")
+  vendorId  String
+  createdAt DateTime @default(now())
+  vendor    Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@unique([vendorId, fieldKey])
+}
+
+model NoeMemory {
+  id        String   @id @default(cuid())
+  vendorId  String
+  question  String
+  answer    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  vendor    Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([vendorId])
+}
+
+model ContactCustomValue {
+  id        String  @id @default(cuid())
+  contactId String
+  fieldKey  String
+  value     String
+  contact   Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@unique([contactId, fieldKey])
+}
+
+model BotFlow {
+  id              String              @id @default(cuid())
+  title           String
+  data            Json
+  status          Int                 @default(1)
+  triggerType     String              @default("keywords")
+  triggerKeywords String?
+  vendorId        String
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  adSpend         Float               @default(0)
+  revenue         Float               @default(0)
+  vendor          Vendor              @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  campaigns       Campaign[]
+  journeys        LeadJourney[]
+  webhooks        Webhook[]
+  scheduledSteps  ScheduledFlowStep[]
+}
+
+model ScheduledFlowStep {
+  id           String   @id @default(cuid())
+  contactId    String
+  flowId       String
+  nodeId       String
+  connectionId String?
+  vendorId     String
+  executeAt    DateTime
+  status       String   @default("pending")
+  createdAt    DateTime @default(now())
+  contact      Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  flow         BotFlow  @relation(fields: [flowId], references: [id], onDelete: Cascade)
+
+  @@index([status, executeAt])
+}
+
+model BotReply {
+  id          String @id @default(cuid())
+  triggerName String
+  replyType   String
+  data        Json
+  vendorId    String
+  vendor      Vendor @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+}
+
+model BotFolder {
+  id        String   @id @default(cuid())
+  name      String
+  color     String   @default("bg-blue-500")
+  category  String   @default("GENERAL")
+  vendorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  vendor    Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  webhooks  Webhook[]
+  whatsappConnections WhatsAppConnection[]
+  tags      Tag[]
+  medias    Media[]
+
+  @@unique([vendorId, name, category])
+}
+
+model WhatsAppConnection {
+  id                 String               @id @default(cuid())
+  name               String
+  number             String?
+  apiUrl             String
+  apiKey             String
+  instanceName       String
+  status             String               @default("disconnected")
+  role               String               @default("atendimento")
+  signature          String?
+  vendorId           String
+  dailyLimit         Int                  @default(500)
+  backupConnectionId String?
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  webhooks           Webhook[]
+  folderId           String?
+  folder             BotFolder?           @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  backupConnection   WhatsAppConnection?  @relation("BackupRelation", fields: [backupConnectionId], references: [id], onDelete: Cascade)
+  backedUpBy         WhatsAppConnection[] @relation("BackupRelation")
+  vendor             Vendor               @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  campaignLogs       CampaignLog[]
+  campaigns          Campaign[]
+}
+
+model Webhook {
+  id            String              @id @default(cuid())
+  name          String
+  slug          String              @unique
+  connectionId  String?
+  botFlowId     String?
+  fieldMapping  Json?
+  triggerTags   String?
+  kanbanStageId String?
+  targetUrl     String?
+  vendorId      String
+  folderId      String?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  botFlow       BotFlow?            @relation(fields: [botFlowId], references: [id], onDelete: Cascade)
+  connection    WhatsAppConnection? @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  vendor        Vendor              @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  folder        BotFolder?          @relation(fields: [folderId], references: [id], onDelete: Cascade)
+}
+
+model Subscription {
+  id               String    @id @default(cuid())
+  planId           String
+  status           String
+  vendorId         String    @unique
+  expiresAt        DateTime?
+  notes            String?
+  extraConnections Int       @default(0)
+  vendor           Vendor    @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+}
+
+model WebhookLog {
+  id        String   @id @default(cuid())
+  event     String
+  payload   Json
+  status    String   @default("processed")
+  error     String?
+  vendorId  String?
+  createdAt DateTime @default(now())
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  name      String
+  url       String
+  type      String
+  size      Int
+  extension String
+  fileData  Bytes?
+  vendorId  String
+  folderId  String?
+  folder    BotFolder? @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  vendor    Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+}
+
+model Campaign {
+  id                 String        @id @default(cuid())
+  title              String
+  status             String        @default("draft")
+  
+  // Relações Essenciais
+  connectionId       String?
+  botFlowId          String
+  vendorId           String
+  
+  // Segurança e Velocidade
+  speed              String?       @default("NORMAL")
+  minDelay           Int?          @default(30)
+  maxDelay           Int?          @default(120)
+  
+  // Agenda e Limites
+  businessHoursOnly  Boolean       @default(false)
+  startTime          String?       @default("08:00")
+  endTime            String?       @default("18:00")
+  allowedDays        String?       @default("[\"1\",\"2\",\"3\",\"4\",\"5\"]")
+  maxSendsPerDay     Int?
+  
+  // Filtros de Público Avançados
+  targetTags         String?
+  targetKanbanStages String?
+  targetCustomFields String?
+  targetCreationStart DateTime?
+  targetCreationEnd   DateTime?
+  
+  // Sistema Legado (Listas)
+  targetListId       String?
+  
+  // Timestamps de Execução
+  batchRate          Int?
+  scheduledFor       DateTime?
+  startedAt          DateTime?
+  completedAt        DateTime?
+  
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  
+  vendor             Vendor        @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  botFlow            BotFlow       @relation(fields: [botFlowId], references: [id], onDelete: Cascade)
+  targetList         ContactList?  @relation(fields: [targetListId], references: [id], onDelete: SetNull)
+  connection         WhatsAppConnection? @relation(fields: [connectionId], references: [id], onDelete: SetNull)
+  logs               CampaignLog[]
+}
+
+model CampaignLog {
+  id         String   @id @default(cuid())
+  campaignId String
+  contactId  String
+  status     String   @default("sent")
+  error      String?
+  connectionId String?
+  createdAt  DateTime @default(now())
+  contact    Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  connection WhatsAppConnection? @relation(fields: [connectionId], references: [id], onDelete: SetNull)
+}
+
+model ContactList {
+  id        String             @id @default(cuid())
+  name      String
+  vendorId  String
+  vendor    Vendor             @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  folderId  String?
+  folder    ContactListFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  contacts  Contact[]
+  campaigns Campaign[]
+
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+}
+
+model ContactListFolder {
+  id        String        @id @default(cuid())
+  name      String
+  vendorId  String
+  vendor    Vendor        @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  lists     ContactList[]
+
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model MessageTemplate {
+  id        String   @id @default(cuid())
+  name      String
+  body      String
+  type      String   @default("quick_reply")
+  category  String?
+  status    String   @default("active")
+  vendorId  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  vendor    Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+}
+
+model WhatsAppGroup {
+  id              String   @id @default(cuid())
+  waGroupId       String
+  name            String
+  participants    Int      @default(0)
+  autoReplyStatus Boolean  @default(false)
+  prompt          String?
+  skillId         String?
+  skill           AISkill?         @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  vendorId        String
+  createdAt       DateTime @default(now())
+  vendor          Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@unique([vendorId, waGroupId])
+}
+
+model GlobalSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Poll {
+  id        String     @id @default(cuid())
+  question  String
+  options   Json
+  status    String     @default("active")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  votes     PollVote[]
+}
+
+model PollVote {
+  id        String   @id @default(cuid())
+  pollId    String
+  userId    String
+  option    String
+  createdAt DateTime @default(now())
+  poll      Poll     @relation(fields: [pollId], references: [id], onDelete: Cascade)
+}
+
+model Suggestion {
+  id        String   @id @default(cuid())
+  name      String
+  content   String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Instruction {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  videoUrl  String?
+  fileUrl   String?
+  fileName  String?
+  location  String
+  order     Int      @default(0)
+  adminOnly Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Plan {
+  id                String   @id @default(cuid())
+  title             String
+  price             String
+  priceMonthly      Float    @default(0)
+  description       String?
+  color             String   @default("border-zinc-800")
+  popular           Boolean  @default(false)
+  category          String   @default("NOE") // NOE, WPFAKE, QUIZ, etc.
+  
+  // Limites
+  maxContacts       Int      @default(100)
+  maxCampaigns      Int      @default(10)
+  maxFlows          Int      @default(5)
+  maxReplies        Int      @default(10)
+  maxAgents         Int      @default(1)
+  
+  // Funcionalidades
+  hasWhitelabel     Boolean  @default(false)
+  hasVipSupport     Boolean  @default(false)
+  hasAIChat         Boolean  @default(true)
+  hasManagedAI      Boolean  @default(false) // IA Integrada (Admin paga)
+  hasRotation       Boolean  @default(false) // RodÃƒÂ­zio de NÃƒÂºmeros
+  hasCRM            Boolean  @default(true)  // CRM Inteligente
+  hasFunnelAndCRM   Boolean  @default(false) // Funil de vendas Integrado + CRM
+  hasMassCampaigns  Boolean  @default(false) // Campanhas em Massa
+  hasAntiBlock      Boolean  @default(false) // Sistema Anti Bloqueio
+  hasAutoTags       Boolean  @default(false) // Etiquetas Automáticas
+  hasWebhooks       Boolean  @default(false) // Integração Webhook
+  hasInboxSocial    Boolean  @default(false) // Inbox Social
+  hasNoeFlow        Boolean  @default(true)  // Fluxo Inteligente NOÃƒâ€°
+  hasAIFlow         Boolean  @default(false) // Fluxo AutomÃƒÂ¡tico IA
+  hasSpintaxAI      Boolean  @default(false) // Spintax com IA
+  hasGamifiedQuizzes Boolean @default(false) // Quiz Gamificados (Funil)
+  hasWpFake          Boolean @default(false) // Simulador WhatsApp
+  hasWpFakeAI        Boolean @default(false) // IA no Simulador WhatsApp
+  hasWpFakeFlow      Boolean @default(false) // Fluxo Visual no Simulador
+  hasNoeIa           Boolean @default(false) // NOÃƒâ€° IA
+  hasLaudoIa         Boolean @default(false) // Laudo IA
+  
+  // MÃƒÂ³dulo APP de Nicho
+  hasAppCatalog      Boolean @default(false) // CatÃƒÂ¡logo de Produtos/ServiÃƒÂ§os
+  hasAppAgenda       Boolean @default(false) // Agenda / Agendamentos
+  hasAppVendeMais    Boolean @default(false) // MÃƒÂ³dulo Vende Mais
+  hasWebinars        Boolean @default(false) // Construtor de WebinÃ¡rios
+  hasTopoMap         Boolean @default(false) // TopoMap SEO (Geo-Sentinel)
+  hasGroupExtraction Boolean @default(false) // ExtraÃ§Ã£o de Grupos
+  
+  hiddenFeatures     String  @default("[]")  // JSON Array de IDs das ferramentas para ocultar o 'fantasma'
+  templateFolderId   String?                 // ID of the BotFolder containing templates to clone
+
+  paymentUrl        String?                  // Link de Pagamento (Ex: Cakto)
+  webhookProductId  String?                  // ID do produto na plataforma de vendas (Kiwify, PerfectPay) para webhooks
+
+  // OpÃƒÂ§ÃƒÂµes de Teste e GrÃƒÂ¡tis
+  isTrial7Days      Boolean  @default(false) // Plano teste de 7 dias
+  isTrial15Days     Boolean  @default(false) // Plano teste de 15 dias
+  isFree            Boolean  @default(false) // Plano gratuito vitalÃƒÂ­cio
+  
+  isVisible         Boolean  @default(true)  // VisÃƒÂ­vel na pÃƒÂ¡gina de vendas / assinaturas
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Catalog {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  name            String
+  whatsapp        String?  @default("")
+  backgroundColor String   @default("#ffffff")
+  textColor       String   @default("#0f172a")
+  primaryColor    String   @default("#10b981")
+  showPrices      Boolean  @default(true)
+  showServices    Boolean  @default(true)
+  servicesJson    String   @default("[]")
+  customDomain    String?  @default("")
+  address         String?  @default("")
+  openingHours    String?  @default("")
+  googleMapsLink  String?  @default("")
+  seoMetadataJson String?  @default("{}")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Appointment {
+  id          String   @id @default(cuid())
+  contactId   String
+  vendorId    String
+  title       String
+  dateTime    DateTime
+  price       Float    @default(0.0)
+  status      String   @default("PENDING")
+  notes       String?
+  staffName   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  contact     Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  vendor      Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  items       AppointmentItem[]
+  transactionId String?
+  transaction   Transaction? @relation(fields: [transactionId], references: [id], onDelete: SetNull)
+
+  @@index([vendorId, status])
+  @@index([vendorId, dateTime])
+}
+
+model Item {
+  id          String   @id @default(cuid())
+  vendorId    String
+  name        String
+  description String?
+  type        String   @default("SERVICE") // "PRODUCT" ou "SERVICE"
+  price       Float    @default(0.0)
+  duration    Int?     // DuraÃƒÂ§ÃƒÂ£o em minutos
+  isActive    Boolean  @default(true)
+  trackStock  Boolean  @default(false)
+  stockQuantity Int    @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  vendor      Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  appointmentItems AppointmentItem[]
+  quoteItems       QuoteItem[]
+
+  @@index([vendorId])
+}
+
+model AppointmentItem {
+  id            String   @id @default(cuid())
+  appointmentId String
+  itemId        String
+  quantity      Int      @default(1)
+  priceAtTime   Float    // PreÃƒÂ§o no momento do agendamento
+  
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  item          Item        @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  @@index([appointmentId])
+  @@index([itemId])
+}
+
+model Department {
+  id        String    @id @default(cuid())
+  name      String
+  color     String    @default("#3b82f6")
+  vendorId  String
+  vendor    Vendor    @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  users     User[]    @relation("UserToDepartment")
+  contacts  Contact[] @relation("ContactToDepartment")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([vendorId, name])
+}
+
+model NoeLearning {
+  id          String   @id @default(cuid())
+  phrase      String   @unique
+  tagAssigned String
+  confidence  Float    @default(1.0)
+  hits        Int      @default(1)
+  vendorId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  vendor      Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([phrase, vendorId])
+}
+
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ WEBINAR SYSTEM Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+
+model Webinar {
+  id                  String                @id @default(cuid())
+  name                String
+  type                String                @default("LIVE_CHAT_LOGIN") // "LIVE_CHAT_LOGIN" | "EVERGREEN_SCHEDULED"
+  passwordProtected   Boolean               @default(false)
+  password            String?
+  language            String                @default("en")
+
+  // Video Content
+  videoSource         String                @default("youtube") // youtube | vimeo | panda | mp4
+  videoUrl            String?
+  redirectUrl         String?
+  hideYoutubeControls Boolean               @default(false)
+
+  // Schedule
+  date                DateTime?
+  startTime           String?
+  durationMinutes     Int                   @default(60)
+  repeatEnabled       Boolean               @default(false)
+
+  // Chat
+  chatEnabled         Boolean               @default(true)
+
+  // Email Integration
+  emailListId         String?
+  emailSequenceId     String?
+  emailSender         String?
+
+  // Appearance
+  primaryColor        String                @default("#3b82f6")
+  accentColor         String                @default("#8b5cf6")
+  backgroundImage     String?
+  logoUrl             String?
+  roomTitle           String?
+  roomSubtitle        String?
+
+  // Stats
+  totalViews          Int                   @default(0)
+  totalRegistrations  Int                   @default(0)
+  totalConversions    Int                   @default(0)
+
+  vendorId            String
+  vendor              Vendor                @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+
+  events              WebinarEvent[]
+  banners             WebinarBanner[]
+  ghostMessages       WebinarGhostMessage[]
+  registrations       WebinarRegistration[]
+  chatMessages        WebinarChatMessage[]
+  formFields          WebinarFormField[]
+
+  @@index([vendorId])
+}
+
+model WebinarEvent {
+  id        String   @id @default(cuid())
+  webinarId String
+  webinar   Webinar  @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+  date      DateTime
+  time      String
+  createdAt DateTime @default(now())
+
+  @@index([webinarId])
+}
+
+model WebinarBanner {
+  id           String   @id @default(cuid())
+  webinarId    String
+  webinar      Webinar  @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+  title        String
+  description  String?
+  imageUrl     String?
+  linkUrl      String?
+  buttonText   String?
+  displayAtSec Int      @default(0)
+  durationSec  Int      @default(30)
+  createdAt    DateTime @default(now())
+
+  @@index([webinarId])
+}
+
+model WebinarGhostMessage {
+  id           String   @id @default(cuid())
+  webinarId    String
+  webinar      Webinar  @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+  authorName   String
+  authorAvatar String?
+  message      String
+  delaySeconds Int      @default(60)
+  createdAt    DateTime @default(now())
+
+  @@index([webinarId])
+}
+
+model WebinarRegistration {
+  id        String   @id @default(cuid())
+  webinarId String
+  webinar   Webinar  @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+  name      String
+  email     String
+  phone     String?
+  utmSource String?
+  utmMedium String?
+  utmCampaign String?
+  watched   Boolean  @default(false)
+  watchedSeconds Int @default(0)
+  converted Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([webinarId])
+}
+
+model WebinarChatMessage {
+  id        String   @id @default(cuid())
+  webinarId String
+  webinar   Webinar  @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+  authorId  String?
+  authorName String
+  message   String
+  isGhost   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([webinarId])
+}
+
+model WebinarFormField {
+  id          String   @id @default(cuid())
+  webinarId   String
+  webinar     Webinar  @relation(fields: [webinarId], references: [id], onDelete: Cascade)
+  label       String
+  fieldType   String   @default("text") // text | email | phone | select | checkbox
+  required    Boolean  @default(false)
+  order       Int      @default(0)
+  options     String?  // JSON array for select fields
+  createdAt   DateTime @default(now())
+
+  @@index([webinarId])
+}
+
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ TRAININGS SYSTEM Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+
+model Training {
+  id                  String             @id @default(cuid())
+  title               String
+  niche               String?
+  status              String             @default("Rascunho") // Ativo, Rascunho
+  color               String             @default("pink")
+  vendorId            String
+  planId              String?
+  
+  releaseType         String             @default("IMMEDIATE") // IMMEDIATE, AFTER_DAYS, DATE, SPECIFIC_CLIENT
+  releaseDays         Int?
+  releaseDate         DateTime?
+  releaseClient       String?
+  hidden              Boolean            @default(false) // Ocultar curso do catÃƒÂ¡logo geral
+
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  vendor              Vendor             @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  modules             TrainingModule[]
+
+  @@index([vendorId])
+}
+
+model TrainingModule {
+  id          String           @id @default(cuid())
+  trainingId  String
+  title       String
+  order       Int              @default(0)
+  status      String           @default("Ativo")
+  
+  releaseType   String         @default("IMMEDIATE") // IMMEDIATE, AFTER_DAYS, DATE, SPECIFIC_CLIENT
+  releaseDays   Int?
+  releaseDate   DateTime?
+  releaseClient String?
+
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  training    Training         @relation(fields: [trainingId], references: [id], onDelete: Cascade)
+  lessons     TrainingLesson[]
+
+  @@index([trainingId])
+}
+
+model TrainingLesson {
+  id          String         @id @default(cuid())
+  moduleId    String
+  title       String
+  videoUrl    String?
+  content     String?
+  documentUrls String?
+  order       Int            @default(0)
+  status      String         @default("Ativo")
+  
+  releaseType   String         @default("IMMEDIATE") // IMMEDIATE, AFTER_DAYS, DATE, SPECIFIC_CLIENT
+  releaseDays   Int?
+  releaseDate   DateTime?
+  releaseClient String?
+
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  module      TrainingModule @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@index([moduleId])
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  vendorId    String
+  contactId   String?
+  type        String   // INCOME, EXPENSE
+  amount      Float
+  status      String   // PENDING, PAID, OVERDUE
+  dueDate     DateTime?
+  paidAt      DateTime?
+  method      String?  // PIX, CREDIT, CASH
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  vendor      Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  contact     Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  appointments Appointment[]
+}
+
+model Quote {
+  id          String   @id @default(cuid())
+  vendorId    String
+  contactId   String
+  totalAmount Float    @default(0)
+  status      String   @default("DRAFT") // DRAFT, SENT, APPROVED, REJECTED
+  validUntil  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  vendor      Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  contact     Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  items       QuoteItem[]
+}
+
+model QuoteItem {
+  id          String   @id @default(cuid())
+  quoteId     String
+  itemId      String
+  quantity    Int      @default(1)
+  priceAtTime Float
+
+  quote       Quote    @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  item        Item     @relation(fields: [itemId], references: [id], onDelete: Restrict)
+}
+
+model Pipeline {
+  id          String   @id @default(cuid())
+  name        String
+  vendorId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  vendor      Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  stages      PipelineStage[]
+}
+
+model PipelineStage {
+  id          String   @id @default(cuid())
+  pipelineId  String
+  name        String
+  order       Int      @default(0)
+  color       String   @default("#3b82f6")
+
+  pipeline    Pipeline @relation(fields: [pipelineId], references: [id], onDelete: Cascade)
+  contacts    Contact[]
+}
+
+model TutorialVideo {
+  id          String   @id @default(cuid())
+  title       String
+  segment     String
+  url         String
+  sourceType  String
+  isVertical  Boolean  @default(false)
+  isVisible   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SystemWebhook {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  niche       String?
+  planId      String?
+  tokenAuth   String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ QUIZ SYSTEM Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+
+model Quiz {
+  id              String         @id @default(cuid())
+  vendorId        String
+  title           String
+  slug            String         @unique
+  description     String?
+  niche           String?
+  status          String         @default("DRAFT")
+
+  // Appearance
+  primaryColor    String         @default("#a855f7")
+  accentColor     String         @default("#ec4899")
+  backgroundImage String?
+  logoUrl         String?
+
+  // Settings
+  timePerQuestion Int?
+  showScore       Boolean        @default(true)
+  adaptiveMode    Boolean        @default(false)
+  shuffleQuestions Boolean       @default(false)
+  requireLead     Boolean        @default(true)
+    customAiProvider String?
+    customAiKey      String?
+
+  // Result Config
+  resultLevels    String         @default("[]")
+  ctaTitle        String?
+  ctaUrl          String?
+  ctaButtonText   String?
+  flowData        String?        // JSON array of FlowConnection objects
+
+  // Gamification Config
+  globalAudioUrl  String?
+  enableBalance   Boolean        @default(false)
+  balanceCurrency String         @default("R$")
+
+  // Stats
+  totalPlays      Int            @default(0)
+  totalLeads      Int            @default(0)
+  avgScore        Float          @default(0)
+
+  // Advanced Config
+  domain          String?
+  customScripts   String?        // JSON containing head/body scripts
+  fbPixelId       String?
+  metaTitle       String?
+  metaDescription String?
+  webhookUrl      String?
+
+  // VSL Abandonment Trigger (CRM)
+  abandonmentDelayMins Int?
+  abandonmentMessage   String?
+
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  vendor          Vendor         @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  questions       QuizQuestion[]
+  responses       QuizResponse[]
+
+  @@index([vendorId])
+  @@index([slug])
+}
+
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ WP FAKE SYSTEM Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
+
+model WpFakePage {
+  id              String         @id @default(cuid())
+  vendorId        String
+  title           String
+  slug            String         @unique
+  status          String         @default("DRAFT")
+
+  // Appearance (WhatsApp Profile)
+  profileName     String         @default("Atendente")
+  profileAvatar   String?
+  statusText      String         @default("online")
+  themeColor      String         @default("#075E54") // Classic WA Green
+
+  // Logic Engine
+  mode            String         @default("FLOW") // "FLOW" or "AI"
+  flowNodes       String?        // JSON string of conversation steps
+  
+  // AI Config
+  aiProvider      String         @default("openai") // "openai" or "gemini"
+  aiApiKey        String?
+  aiPrompt        String?        // Persona/Context for the AI
+
+  // Multimedia & Effects
+  soundEnabled    Boolean        @default(true)
+  typingDelayMin  Int            @default(1000)
+  typingDelayMax  Int            @default(3000)
+
+  // Stats
+  totalViews      Int            @default(0)
+  totalLeads      Int            @default(0)
+
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  vendor          Vendor         @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([vendorId])
+  @@index([slug])
+}
+
+model QuizQuestion {
+  id              String         @id @default(cuid())
+  quizId          String
+  title           String         @default("Nova Etapa")
+  blocks          String         @default("[]") // JSON format
+  order           Int            @default(0)
+  createdAt       DateTime       @default(now())
+
+  quiz            Quiz           @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@index([quizId])
+}
+
+model QuizResponse {
+  id              String         @id @default(cuid())
+  quizId          String
+  leadName        String?
+  leadEmail       String?
+  leadPhone       String?
+  score           Int            @default(0)
+  totalQuestions  Int            @default(0)
+  correctAnswers  Int            @default(0)
+  timeSpentSecs   Int            @default(0)
+  answersJson     String         @default("[]")
+  resultLevel     String?
+  completedAt     DateTime       @default(now())
+
+  quiz            Quiz           @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@index([quizId])
+}
+// Tabela temporÃ¡ria para guardar compras via Webhook antes do usuÃ¡rio se cadastrar
+model PendingPurchase {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  planId    String
+  createdAt DateTime @default(now())
+}
+
+// â”€â”€â”€ User Activity Tracking â”€â”€â”€
+model UserActivityLog {
+  id         String   @id @default(cuid())
+  vendorId   String
+  userId     String?
+  email      String
+  action     String   // "LOGIN", "PAGE_VIEW", "FEATURE_USE"
+  feature    String?  // "chat", "crm", "bot-flows", "quiz", "wpfak", "catalogo", etc.
+  metadata   String?  // JSON extra (IP, user-agent, etc.)
+  createdAt  DateTime @default(now())
+
+  @@index([vendorId])
+  @@index([email])
+  @@index([createdAt])
+  @@index([action])
+}
+
+model VendorClassification {
+  id             String   @id @default(cuid())
+  vendorId       String   @unique
+  classification String   @default("FRIO") // IDEAL, QUENTE, MORNO, FRIO, INATIVO
+  loginCount30d  Int      @default(0)
+  featuresUsed   String   @default("[]") // JSON array das features usadas
+  lastLoginAt    DateTime?
+  updatedAt      DateTime @updatedAt
+
+  @@index([classification])
+}
+
+model Blocklist {
+  id          String   @id @default(cuid())
+  phoneNumber String
+  vendorId    String
+  createdAt   DateTime @default(now())
+
+  vendor      Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@unique([vendorId, phoneNumber])
+}
+
+
+model GroupCampaign {
+  id          String   @id @default(cuid())
+  name        String
+  vendorId    String
+  message     String?  // A mensagem texto ou id do fluxo
+  flowId      String?  // Se usar um fluxo especifico do Noé
+  targetGroups String  // JSON array de waGroupIds
+  status      String   @default("PENDING") // PENDING, RUNNING, COMPLETED, FAILED, SCHEDULED
+  successCount Int     @default(0)
+  failCount    Int     @default(0)
+  scheduledAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  vendor      Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+}
+
+model SupportTicket {
+  id             String   @id @default(cuid())
+  vendorId       String
+  subject        String
+  message        String
+  status         String   @default("open")
+  priority       String   @default("medium")
+  whatsappNumber String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  vendor         Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+
+  @@index([vendorId])
+  @@index([status])
+}
+
+// ═══════════════ BioFlow — Link na Bio Builder ═══════════════
+
+model BioSite {
+  id             String   @id @default(cuid())
+  vendorId       String
+  name           String
+  slug           String   @unique
+  customDomain   String?  @unique
+  published      Boolean  @default(false)
+  primaryColor   String   @default("#7c3aed")
+  textColor      String   @default("#ffffff")
+  bgColor        String   @default("#0f0f13")
+  font           String   @default("Inter")
+  fontSize       String   @default("16px")
+  logoUrl        String?
+  logoShape      String   @default("circle") // circle | square
+  coverImageUrl  String?
+  coverVideoUrl  String?
+  businessName   String?
+  description    String?
+  address        String?
+  addressBtnText      String?
+  addressBgColor      String?
+  addressTextColor    String?
+  addressBtnColor     String?
+  addressBtnTextColor String?
+  pixBtnColor         String?
+  pixBtnTextColor     String?
+  wifiBtnColor        String?
+  wifiBtnTextColor    String?
+  loyaltyBtnColor     String?
+  loyaltyBtnTextColor String?
+  agendaBtnColor      String?
+  agendaBtnTextColor  String?
+  agendaVisible       Boolean  @default(true)
+  agendaTitleVisible  Boolean  @default(true)
+  agendaTitle         String?  @default("Agendamento Online")
+  agendaBtnText       String?  @default("Agendar Horário")
+  buttons        String   @default("[]")  // JSON array
+  catalogGroups  String   @default("[]")  // JSON array
+  pixType        String?  // CPF, CNPJ, EMAIL, TELEFONE, ALEATORIA
+  pixKey         String?
+  pixVisible     Boolean  @default(true)
+  wifiName       String?
+  wifiPassword   String?
+  wifiVisible    Boolean  @default(true)
+  agencyName     String?
+  agencyLogo     String?
+  agencyLink     String?
+  whatsappInstanceName      String?
+  whatsappInstanceStatus    String?  @default("disconnected")
+  whatsappAutomationEnabled Boolean  @default(false)
+  whatsappEnabled           Boolean  @default(true)
+  whatsappConfirmationMsg   String?
+  whatsappReminder24hEnabled Boolean @default(true)
+  whatsappReminder24hMsg     String?
+  whatsappReminder2hEnabled  Boolean @default(false)
+  whatsappReminder2hMsg      String?
+  whatsappManualBookingEnabled Boolean @default(true)
+  whatsappManualBookingMsg   String?
+  whatsappReviewEnabled      Boolean @default(false)
+  whatsappReviewMsg          String?
+  storeSettings  String   @default("{}") // JSON: brinde, frete CEP, PIX desconto, parcelamento, MP, InfinitePay, idioma, SEO
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  vendor         Vendor              @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  services       BioService[]
+  professionals  BioProfessional[]
+  bookings       BioBooking[]
+  accesses       BioSiteAccess[]
+  views          BioSiteView[]
+  leads          BioLead[]
+  loyaltyProgram BioLoyaltyProgram?
+  referralProgram BioReferralProgram?
+  webhooks       BioSiteWebhook[]
+  storeOrders    BioStoreOrder[]
+  storeCoupons   BioStoreCoupon[]
+  storeSuppliers BioStoreSupplier[]
+  storeTransactions BioStoreTransaction[]
+  storeQuotes    BioStoreQuote[]
+
+  @@index([vendorId])
+  @@index([slug])
+}
+
+model BioService {
+  id         String   @id @default(cuid())
+  bioSiteId  String
+  name       String
+  duration   Int      @default(60)  // minutos
+  price      Float    @default(0)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  bioSite    BioSite  @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+
+  @@index([bioSiteId])
+}
+
+model BioProfessional {
+  id         String   @id @default(cuid())
+  bioSiteId  String
+  name       String
+  photoUrl   String?
+  services   String   @default("[]")  // JSON array de serviceIds
+  schedule   String   @default("{}")  // JSON {mon: [{start, end}], ...}
+  createdAt  DateTime @default(now())
+
+  bioSite    BioSite  @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+  bookings   BioBooking[]
+
+  @@index([bioSiteId])
+}
+
+model BioBooking {
+  id             String   @id @default(cuid())
+  bioSiteId      String
+  professionalId String?
+  serviceId      String?
+  date           String   // YYYY-MM-DD
+  time           String   // HH:MM
+  clientName     String
+  clientPhone    String
+  observations   String?
+  status         String   @default("PENDING")  // PENDING, CONFIRMED, CANCELLED
+  createdAt      DateTime @default(now())
+
+  bioSite        BioSite         @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+  professional   BioProfessional? @relation(fields: [professionalId], references: [id])
+
+  @@index([bioSiteId])
+  @@index([date])
+}
+
+model BioLead {
+  id        String   @id @default(cuid())
+  bioSiteId String
+  name      String
+  whatsapp  String
+  origin    String   @default("Agendamento")
+  createdAt DateTime @default(now())
+
+  bioSite   BioSite  @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+
+  @@index([bioSiteId])
+}
+
+model BioSiteAccess {
+  id          String   @id @default(cuid())
+  bioSiteId   String
+  email       String
+  permissions String   @default("{}")  // JSON de permissoes
+  createdAt   DateTime @default(now())
+
+  bioSite     BioSite  @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+
+  @@unique([bioSiteId, email])
+}
+
+model BioSiteView {
+  id        String   @id @default(cuid())
+  bioSiteId String
+  device    String?  // mobile | desktop
+  referer   String?
+  createdAt DateTime @default(now())
+
+  bioSite   BioSite  @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+
+  @@index([bioSiteId])
+  @@index([createdAt])
+}
+
+model BioLoyaltyProgram {
+  id             String   @id @default(cuid())
+  bioSiteId      String   @unique
+  isActive       Boolean  @default(false)
+  type           String   @default("STAMPS") // STAMPS | CASHBACK | POINTS
+  stampsRequired Int      @default(5)
+  rewardText     String   @default("1 Serviço Grátis")
+  btnText        String   @default("Clube Fidelidade")
+  cashbackPercent Float   @default(5.0)
+  minRedeemAmount Float   @default(0.0)
+  pointsPerReal   Float   @default(1.0)
+  pointsRewardThreshold Int @default(100)
+  validationPin  String   @default("1234") // PIN do funcionário
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  bioSite        BioSite  @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+  customers      BioLoyaltyCustomer[]
+  webhooks       BioLoyaltyWebhook[]
+}
+
+model BioLoyaltyCustomer {
+  id               String   @id @default(cuid())
+  loyaltyProgramId String
+  name             String
+  whatsapp         String
+  stampsCount      Int      @default(0)
+  cashbackBalance  Float    @default(0.0)
+  pointsBalance    Int      @default(0)
+  totalRedeemed    Int      @default(0)
+  
+  // CRM Fields
+  totalSpent       Float    @default(0.0)
+  birthDate        String?
+  isVip            Boolean  @default(false)
+  crmNotes         String?
+  
+  lastStampAt      DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  program          BioLoyaltyProgram @relation(fields: [loyaltyProgramId], references: [id], onDelete: Cascade)
+  stamps           BioLoyaltyStamp[]
+  transactions     BioLoyaltyTransaction[]
+
+  @@unique([loyaltyProgramId, whatsapp])
+}
+
+model BioLoyaltyStamp {
+  id               String   @id @default(cuid())
+  customerId       String
+  createdAt        DateTime @default(now())
+
+  customer         BioLoyaltyCustomer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  
+  @@index([customerId])
+}
+
+model BioLoyaltyTransaction {
+  id               String   @id @default(cuid())
+  customerId       String
+  type             String   // CREDIT_STAMP | REDEEM_STAMP | CREDIT_CASHBACK | DEBIT_CASHBACK | CREDIT_POINTS | REDEEM_POINTS
+  valueAmount      Float    @default(0.0)
+  pointsAmount     Int      @default(0)
+  description      String?
+  createdAt        DateTime @default(now())
+
+  customer         BioLoyaltyCustomer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+}
+
+model BioLoyaltyWebhook {
+  id               String            @id @default(cuid())
+  loyaltyProgramId String
+  url              String
+  events           String            @default("[\"NEW_CUSTOMER\", \"STAMP_ADDED\", \"REWARD_REDEEMED\"]")
+  isActive         Boolean           @default(true)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  loyaltyProgram   BioLoyaltyProgram @relation(fields: [loyaltyProgramId], references: [id], onDelete: Cascade)
+}
+
+
+model BioSiteWebhook {
+  id               String            @id @default(cuid())
+  bioSiteId        String
+  url              String
+  events           String            @default("[\"NEW_VISIT\", \"NEW_APPOINTMENT\"]")
+  isActive         Boolean           @default(true)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  bioSite          BioSite           @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+}
+
+model BioPlan {
+  id              String   @id @default(cuid())
+  name            String
+  description     String?
+  priceMonthly    Float    @default(0)
+  priceYearly     Float?
+  isVisible       Boolean  @default(true)
+  isPopular       Boolean  @default(false)
+  color           String   @default("#7c3aed")
+  order           Int      @default(0)
+  paymentUrl      String?
+  buttonText      String?  @default("Começar Grátis")
+  buttonColor     String?
+  buttonUrl       String?
+  buttonUrlYearly String?
+
+  // Modo de Teste / Degustação
+  hasTrial        Boolean  @default(false)
+  trialDays       Int      @default(7)
+  canPublish      Boolean  @default(true)
+  billingPeriod   String?  @default("monthly")
+
+  // Ferramentas incluídas no plano
+  hasLinkNaBio    Boolean  @default(true)
+  hasCatalog      Boolean  @default(false)
+  hasAgenda       Boolean  @default(false)
+  hasFidelidade   Boolean  @default(false)
+  hasCRM          Boolean  @default(false)
+  hasWebhooks     Boolean  @default(false)
+  hasQRCode       Boolean  @default(false)
+  hasForms        Boolean  @default(false)
+  hasAnalytics    Boolean  @default(false)
+  hasCustomDomain Boolean  @default(false)
+
+  // Limites
+  maxBioSites     Int      @default(1)
+
+  // Integração com Checkout / Webhooks de Vendas (Superadmin)
+  webhookProductId       String?
+  webhookProductIdYearly String?
+  webhookToken           String?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model BioLandingPage {
+  id        String   @id @default("default")
+  title     String?  @default("Bio Flow — Sua Presença Digital")
+  blocks    String   @default("[]") // JSON string array of LandingBlock
+  customCss String?  @default("")
+  customJs  String?  @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─── Sistema de Indicação com Carteira Anti-Fraude ────────────────────────────
+
+model BioReferralProgram {
+  id              String   @id @default(cuid())
+  bioSiteId       String   @unique
+  isActive        Boolean  @default(false)
+
+  // Tipo de recompensa para o indicador
+  rewardType      String   @default("CASHBACK") // CASHBACK | PERCENTAGE | DISCOUNT
+  rewardValue     Float    @default(10.0)        // Valor fixo em R$ ou % dependendo do tipo
+
+  // Requisito mínimo para confirmar (valor mínimo do serviço contratado)
+  minServiceValue Float    @default(0.0)
+
+  // Anti-fraude: recompensa liberada apenas após confirmação do serviço
+  requireConfirmation Boolean @default(true)
+  confirmationPin     String  @default("1234") // PIN do autônomo para confirmar
+
+  // Limite de indicações por pessoa (0 = ilimitado)
+  maxReferralsPerCustomer Int @default(0)
+
+  // Texto customizável para compartilhamento
+  shareMessage    String?  @default("Olá! Estou te indicando um serviço incrível. Use meu link exclusivo e você tem desconto especial 🎁")
+  landingTitle    String?  @default("Você foi indicado(a)!")
+  landingSubtitle String?  @default("Clique no botão abaixo para agendar seu serviço")
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  bioSite         BioSite  @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+  referralLinks   BioReferralLink[]
+  transactions    BioReferralTransaction[]
+}
+
+model BioReferralLink {
+  id              String   @id @default(cuid())
+  programId       String
+  code            String   @unique  // Código único de indicação (ex: "ref-abc123")
+  referrerName    String            // Nome do indicador
+  referrerPhone   String            // WhatsApp do indicador
+  referrerEmail   String?
+
+  // Estatísticas
+  clickCount      Int      @default(0)
+  convertedCount  Int      @default(0)
+
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  program         BioReferralProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  transactions    BioReferralTransaction[]
+  wallet          BioReferralWallet?
+}
+
+model BioReferralWallet {
+  id              String   @id @default(cuid())
+  linkId          String   @unique
+
+  // Saldos separados para controle anti-fraude
+  pendingBalance  Float    @default(0.0)    // Aguardando confirmação do serviço
+  availableBalance Float   @default(0.0)   // Confirmado e disponível para saque
+  totalEarned     Float    @default(0.0)   // Total histórico ganho
+  totalWithdrawn  Float    @default(0.0)   // Total já sacado
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  referralLink    BioReferralLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  withdrawals     BioReferralWithdrawal[]
+}
+
+model BioReferralTransaction {
+  id              String   @id @default(cuid())
+  programId       String
+  linkId          String            // Quem indicou
+
+  // Dados do indicado
+  refereeName     String            // Nome de quem foi indicado
+  refereePhone    String            // WhatsApp de quem foi indicado
+  refereeEmail    String?
+
+  // Valor e recompensa
+  serviceValue    Float    @default(0.0)  // Valor do serviço realizado
+  rewardAmount    Float    @default(0.0)  // Valor da recompensa calculada
+
+  // Status anti-fraude
+  status          String   @default("PENDING")
+  // PENDING: aguardando confirmação do serviço
+  // CONFIRMED: serviço confirmado, recompensa liberada
+  // CANCELLED: cancelado (fraude detectada, serviço não realizado)
+
+  confirmedAt     DateTime?
+  confirmedByPin  Boolean  @default(false)  // Se foi confirmado via PIN do autônomo
+  notes           String?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  program         BioReferralProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+  referralLink    BioReferralLink    @relation(fields: [linkId], references: [id], onDelete: Cascade)
+}
+
+model BioReferralWithdrawal {
+  id              String   @id @default(cuid())
+  walletId        String
+  amount          Float
+  status          String   @default("PENDING") // PENDING | PAID | REJECTED
+  pixKey          String?  // Chave pix para saque
+  notes           String?
+  paidAt          DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  wallet          BioReferralWallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
+}
+
+// ==================== LOJA COMPLETA (BIO SITE STORE) ====================
+
+model BioStoreOrder {
+  id             String   @id @default(cuid())
+  bioSiteId      String
+  orderNumber    String
+  customerName   String
+  customerPhone  String
+  customerEmail  String?
+  customerCep    String?
+  customerAddress String?
+  deliveryType   String   @default("Entrega") // Entrega | Retirada
+  shippingMethod String?
+  shippingCost   Float    @default(0)
+  paymentMethod  String   @default("PIX") // PIX | MERCADO_PAGO | INFINITEPAY | CARTAO | DINHEIRO
+  paymentStatus  String   @default("PENDING") // PENDING | PAID | CANCELLED
+  status         String   @default("NEW") // NEW | PRODUCTION | SHIPPED | DELIVERED | CANCELLED
+  items          String   @default("[]") // JSON [{itemId, title, price, qty, variation, notes, mediaUrl}]
+  subtotal       Float    @default(0)
+  discountAmount Float    @default(0)
+  couponCode     String?
+  giftName       String?
+  total          Float    @default(0)
+  depositAmount  Float    @default(0)
+  trackingCode   String?
+  notes          String?
+  externalPayUrl String?
+  externalPayId  String?
+  orderSource    String?  @default("Direto") // Instagram | WhatsApp | Google | Facebook | Direto
+  deliveryDate   DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  bioSite        BioSite  @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+
+  @@index([bioSiteId, status])
+  @@index([bioSiteId, customerPhone])
+}
+
+model BioStoreCoupon {
+  id            String    @id @default(cuid())
+  bioSiteId     String
+  code          String
+  discountType  String    @default("PERCENT") // PERCENT | FIXED
+  discountValue Float     @default(10)
+  minOrderValue Float     @default(0)
+  maxUses       Int?
+  usedCount     Int       @default(0)
+  expiresAt     DateTime?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  bioSite       BioSite   @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+
+  @@unique([bioSiteId, code])
+  @@index([bioSiteId])
+}
+
+model BioStoreSupplier {
+  id           String   @id @default(cuid())
+  bioSiteId    String
+  name         String
+  whatsapp     String?
+  category     String?
+  deliveryDays Int?
+  paymentTerms String?
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  bioSite      BioSite  @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+
+  @@index([bioSiteId])
+}
+
+model BioStoreTransaction {
+  id          String   @id @default(cuid())
+  bioSiteId   String
+  type        String   // INCOME | EXPENSE
+  category    String   @default("Vendas")
+  description String
+  amount      Float
+  orderId     String?
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bioSite     BioSite  @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+
+  @@index([bioSiteId, date])
+}
+
+model BioStoreQuote {
+  id            String    @id @default(cuid())
+  bioSiteId     String
+  customerName  String
+  customerPhone String?
+  items         String    @default("[]") // JSON [{title, qty, unitPrice}]
+  discount      Float     @default(0)
+  total         Float     @default(0)
+  validUntil    DateTime?
+  status        String    @default("DRAFT") // DRAFT | SENT | APPROVED
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  bioSite       BioSite   @relation(fields: [bioSiteId], references: [id], onDelete: Cascade)
+
+  @@index([bioSiteId])
+}
+
+

@@ -1,0 +1,38 @@
+{
+  "id": "flow_master_pos_venda_vip",
+  "title": "🏆 Pós-Venda VIP & Ativação de Pagamento (#compra_aprovada)",
+  "data": {
+    "onboardingTarget": "VIP_PURCHASE",
+    "nodes": [
+      {
+        "id": "node_vip_welcome_1",
+        "type": "textNode",
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "data": {
+          "label": "Ativação de Conta VIP",
+          "items": [
+            {
+              "id": "item_vip_1",
+              "type": "text",
+              "content": "🏆 *{PAGAMENTO CONFIRMADO|COMPRA APROVADA}! Seja muito bem-vindo(a) ao Noé Flow VIP, {lead_nome}!* 🎉\n\n{Sua Máquina de Vendas está 100% liberada|Sua conta oficial e seu mini-site já foram ativados com sucesso} e sua agenda online está pronta para receber agendamentos reais!\n\n🔑 *Seus Dados de Acesso ao Painel:*\n🌐 *Link do Painel:* https://noeflow.com/login\n📧 *Seu E-mail:* {lead_email}\n\n🚀 *Primeiro passo agora:* Acesse o painel para cadastrar seus serviços e horários de atendimento. Vamos juntos lotar a sua agenda!",
+              "minDelay": 2,
+              "maxDelay": 5
+            }
+          ]
+        }
+      }
+    ],
+    "edges": []
+  },
+  "status": 1,
+  "triggerType": "keywords",
+  "triggerKeywords": "#compra_aprovada, liberacao, compra aprovada, vip, aprovado",
+  "vendorId": "cmo89l2qr0000v7mstzeap2ue",
+  "createdAt": "2026-11-12T11:45:25.544Z",
+  "updatedAt": "2026-11-12T11:45:25.544Z",
+  "adSpend": 0,
+  "revenue": 0
+}

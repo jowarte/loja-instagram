@@ -1,0 +1,1623 @@
+[
+  {
+    "path": "App.tsx",
+    "file": {
+      "file_name": "/mnt/data/src/App.tsx",
+      "storage_handle": "",
+      "storage_type": "BASE64"
+    }
+  },
+  {
+    "path": "assets/082ded5b6b860eff-image_20261210_230330.webp",
+    "file": {
+      "file_name": "resource/image_20261210_230330.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543605082162291,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/935520356_1439808154807129_5575493181938805225_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=101&_nc_ohc=xF5oiBhCw0sQ7kNvwGh-3tV&sdl=0&ccb=14-4&oh=00_AQUANZkM8bDplaLYEVg3SwvUXwDcPKBkGJpgbpxskQkPxg&oe=6B213612&_nc_sid=a21977",
+      "width": 1120,
+      "height": 2240,
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/226f85171259c4c8-image_20261210_225353.webp",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_455170129276/640dd69b0eed/assets/226f85171259c4c8-image_20261210_225353.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543592495496883,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/935564303_1144157831950315_935211926307782661_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=107&_nc_ohc=CWYTe2WOCGsQ7kNvwE9XSvS&sdl=0&ccb=14-4&oh=00_AQVGrxrzTuvCHjg3JxAXrJzir8BjCHQnVTLlVVTNbrpCqg&oe=6B2130DB&_nc_sid=a21977",
+      "width": 2736,
+      "height": 912,
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/2665adfd7a83150d-image_20261210_224803.webp",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_455170129276/640dd69b0eed/assets/2665adfd7a83150d-image_20261210_224803.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543584542164345,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/938831744_2305966053594480_4975811836629143563_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=100&_nc_ohc=GpheaGMikpAQ7kNvwGxAsIX&sdl=0&ccb=14-4&oh=00_AQWsbBZu9qUTJHXeYrjyNlLuJEeQuvWT7qFLFO-Rx96c9w&oe=6B214038&_nc_sid=a21977",
+      "width": 1920,
+      "height": 1280,
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/3dc19247e014da09-image_20261210_224803_1.webp",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_455170129276/640dd69b0eed/assets/3dc19247e014da09-image_20261210_224803_1.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543584562164343,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/937446221_2465748043974856_4293177685904329841_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=104&_nc_ohc=fuj6mMcn0gkQ7kNvwGQ4G83&sdl=0&ccb=14-4&oh=00_AQUpK1pHBj2CO1E2kJJAFOSYugzNaxCd1FJjNp57q7KgXg&oe=6B21309E&_nc_sid=a21977",
+      "width": 1920,
+      "height": 1280,
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/46f2b8501e4a5203-image_20261210_224805.webp",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_455170129276/640dd69b0eed/assets/46f2b8501e4a5203-image_20261210_224805.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543584645497668,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/935754465_2499445573877221_6256467904187416497_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=101&_nc_ohc=nkwAuVaqS84Q7kNvwFZXUgL&sdl=0&ccb=14-4&oh=00_AQVByhjibWJMqzwdOaricuyWBYK_PDmoPMzCJgGohOIS7w&oe=6B21279F&_nc_sid=a21977",
+      "width": 1920,
+      "height": 1280,
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/50fdd39ca43a3db5-image_20261210_225353_1.webp",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_455170129276/640dd69b0eed/assets/50fdd39ca43a3db5-image_20261210_225353_1.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543592515496881,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/935672595_1535197005117849_5662701781951967685_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=109&_nc_ohc=iM1DLI9SAUYQ7kNvwFrar39&sdl=0&ccb=14-4&oh=00_AQXOSRhQRd8HTF3m_fqRL3LMx4TjWY4vDnVlZVKIBuiNqQ&oe=6B213A46&_nc_sid=a21977",
+      "width": 2736,
+      "height": 912,
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/52bdc6ea169ec471-image_20261210_232149.webp",
+    "file": {
+      "file_name": "resource/image_20261210_232149.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543628258826640,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/938633842_1207097165330814_2374935116387802013_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=106&_nc_ohc=rCL-p6UhqNwQ7kNvwFLg5to&sdl=0&ccb=14-4&oh=00_AQVQ-JZiYFos9tEy_In0bTnoMv4hhRawPRFdgVy0FCCiNg&oe=6B2139E0&_nc_sid=a21977",
+      "width": 1920,
+      "height": 1280,
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/69c79ffe55d66ab9-image_20261210_221444.webp",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_455170129276/640dd69b0eed/assets/69c79ffe55d66ab9-image_20261210_221444.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543542832168516,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/936734767_2366020290904263_8433361708013328093_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=103&_nc_ohc=Y_nSvDhoomUQ7kNvwGQtOmc&sdl=0&ccb=14-4&oh=00_AQU45IudQ00KyQYdqxvGelJK4Sqm3DmdfgG8KQ1fBz2e1Q&oe=6B21406A&_nc_sid=a21977",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/ae1d426e5671f88b-image_20261210_224803_2.webp",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_455170129276/640dd69b0eed/assets/ae1d426e5671f88b-image_20261210_224803_2.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543584578831008,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/937795464_2630823540728700_848115558295243575_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=100&_nc_ohc=gxdX201041MQ7kNvwFMx1UD&sdl=0&ccb=14-4&oh=00_AQXB3HZLwaHzO-ik7-TaF7hDHPQ_xB54gKlMF_J7lls1sg&oe=6B2132D0&_nc_sid=a21977",
+      "width": 1920,
+      "height": 1280,
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/ba10789251ba68ae-image_20261210_231810.webp",
+    "file": {
+      "file_name": "resource/image_20261210_231810.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543623745493758,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/936273711_1657690239426984_2746146921705917754_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=100&_nc_ohc=tYHzar04oZ4Q7kNvwGqO3Ym&sdl=0&ccb=14-4&oh=00_AQULJ0moVAXO2Qr3CXaSxervJSEfwGfmgBofNPexXIK1FA&oe=6B2153C8&_nc_sid=a21977",
+      "width": 1920,
+      "height": 1280,
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/f998176a47de540f-image_20261210_224809.webp",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_455170129276/640dd69b0eed/assets/f998176a47de540f-image_20261210_224809.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1543584728830993,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/938241032_3376482829229458_6974863593737449372_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=110&_nc_ohc=eSlLIQgZdgMQ7kNvwFB8eCw&sdl=0&ccb=14-4&oh=00_AQWi_MemBL3-GLdRXlJxMCC6RIA73f_FwciDjAWf1Unbyg&oe=6B215282&_nc_sid=a21977",
+      "width": 1920,
+      "height": 1280,
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "index.css",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_455170129276/640dd69b0eed/index.css",
+      "storage_handle": "",
+      "storage_type": "BASE64",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542615501871,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543542832168516,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584542164345,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584562164343,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584578831008,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584645497668,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543584728830993,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592495496883,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543592515496881,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543605082162291,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543623745493758,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1543628258826640,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://instagram.com/vitrineprooficial"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/hczzdwh"
+        },
+        {
+          "type": "url",
+          "value": "https://pay.cakto.com.br/jpd3jkq_886892"
+        },
+        {
+          "type": "url",
+          "value": "https://vitrineartesao.online/"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-6166c127021e0ed77be3e22773a723842a032d2595ab4a9b/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-dc23558323637c6553d954506df2f45f5df3fb1a7be1864c/actions"
+        }
+      ],
+      "source_tools": [
+        "browser.open",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.video_gen",
+        "container.view",
+        "media.generate_image"
+      ]
+    }
+  }
+]
