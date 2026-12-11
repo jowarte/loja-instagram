@@ -91,7 +91,7 @@ export function AppLayout({
     "/webinar/", "/webinars", "/venda-mais", "/vendemais",
     "/crm/pipelines", "/onboarding", "/quiz-funnel", "/quiz/", "/wpfak",
     "/simulador-pro", "/niche-sales", "/agendar", "/noe-agenda", "/painel-noe",
-    "/corretores", "/linknabio", "/fidelidade", "/appfidelidade", "/biosite",
+    "/corretores", "/linknabio", "/fidelidade", "/appfidelidade", "/biosite", "/criar",
     "/jogos-gamificados", "/iahibrida", "/nail-art", "/planos",
     "/parceiro/login", "/parceiro/cadastro", "/parceiro/convite",
     "/noepage",
