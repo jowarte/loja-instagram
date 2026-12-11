@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "node scripts/toggle-db.js sqlite && next dev --turbo -p 3001",
-    "build": "npx prisma generate && next build",
+    "build": "npx prisma generate && next build && cp -r public .next/standalone/public && cp -r .next/static .next/standalone/.next/static",
     "start": "npx prisma db push --accept-data-loss; node scripts/auto-seed.js || true; HOSTNAME=0.0.0.0 node .next/standalone/server.js",
     "lint": "eslint"
   },
