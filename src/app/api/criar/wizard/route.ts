@@ -43,6 +43,14 @@ export async function POST(req: Request) {
       },
     });
 
+    const templateThemes: Record<string, { primaryColor: string; bgColor: string; textColor: string }> = {
+      "modern-store": { primaryColor: "#16a34a", bgColor: "#f8fafc", textColor: "#0f172a" },
+      "dark-luxury": { primaryColor: "#d97706", bgColor: "#09090b", textColor: "#fafafa" },
+      "rose-boutique": { primaryColor: "#db2777", bgColor: "#fdf2f8", textColor: "#1f2937" },
+      "vibrant-delivery": { primaryColor: "#ea580c", bgColor: "#fff7ed", textColor: "#18181b" },
+    };
+    const chosenTheme = templateThemes[templateId] || templateThemes["modern-store"];
+
     const bioSite = await prisma.bioSite.create({
       data: {
         vendorId: vendor.id,
@@ -50,6 +58,9 @@ export async function POST(req: Request) {
         name: businessName,
         businessName,
         description: `${businessType} • WhatsApp: ${cleanPhone}`,
+        primaryColor: chosenTheme.primaryColor,
+        bgColor: chosenTheme.bgColor,
+        textColor: chosenTheme.textColor,
         published: false,
       },
     });
