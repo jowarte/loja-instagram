@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     turbopackFileSystemCacheForDev: false,
     serverActions: {
       bodySizeLimit: '10mb',
-      allowedOrigins: ['noeflow.com', '*.noeflow.com', 'localhost:3000', 'localhost:3001'],
+      allowedOrigins: ['lojanabio.online', '*.lojanabio.online', 'noeflow.com', '*.noeflow.com', 'localhost:3000', 'localhost:3001'],
     },
   },
   typescript: {
