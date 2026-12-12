@@ -267,7 +267,7 @@ export function BioSitePreview({ site, services = [], professionals = [], onElem
           className="cursor-pointer hover:opacity-90 transition-all"
         >
           <a
-            href={`/biosite/${site.slug}/fidelidade`}
+            href={`/${site.slug}/fidelidade`}
             target="_blank"
             rel="noopener noreferrer"
             style={{

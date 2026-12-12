@@ -1,3 +1,10 @@
-import PublicBioSitePage from "@/app/linknabio/[slug]/page";
+import { redirect } from "next/navigation";
 
-export default PublicBioSitePage;
+export default async function BiositeSlugRedirect({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  redirect(`/${slug}`);
+}

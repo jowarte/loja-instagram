@@ -385,7 +385,7 @@ export function CatalogTab({ site, onUpdate }: CatalogTabProps) {
                         <button
                           type="button"
                           onClick={() => {
-                            const url = `${window.location.origin}/biosite/${site.slug}`;
+                            const url = `${window.location.origin}/${site.slug}`;
                             const msg = `🛍️ Confira a loja *${site.businessName || site.name}*! Veja nossos produtos e peça pelo WhatsApp:\n${url}`;
                             window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
                           }}

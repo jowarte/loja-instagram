@@ -438,7 +438,7 @@ export async function createInstantBioSiteAction(input: CreateInstantSiteInput) 
 
       const currentConfig = await getBioOnboardingConfig();
       const baseUrl = process.env.NEXTAUTH_URL || "https://noeflow.com";
-      const siteUrl = `${baseUrl.replace(/\/$/, "")}/biosite/${bioSite.slug}`;
+      const siteUrl = `${baseUrl.replace(/\/$/, "")}/${bioSite.slug}`;
 
       // ─── IDENTIFICAÇÃO DO PARCEIRO DE EXPANSÃO (SE VEIO DE ?ref=...) ───
       let partnerProfile: any = null;

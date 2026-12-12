@@ -596,7 +596,7 @@ export default function CriarMiniSitePage() {
           (config as any)?.redirectToPreviewAfterRegister !== false && res.slug;
 
         if (shouldRedirectToPreview && !shouldRedirectToAdmin) {
-          const previewUrl = `/biosite/${res.slug}?welcome=1`;
+          const previewUrl = `/${res.slug}?welcome=1`;
           setTimeout(() => {
             try {
               if (window.top && window.top !== window.self) {
@@ -1324,7 +1324,7 @@ export default function CriarMiniSitePage() {
                   </button>
                 )}
                 <a
-                  href={`/biosite/${generatedResult.slug}`}
+                  href={`/${generatedResult.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 font-bold text-xs flex items-center gap-1.5 transition-colors"
@@ -1345,7 +1345,7 @@ export default function CriarMiniSitePage() {
 
               {/* Iframe Real do Mini-Site Criado */}
               <iframe
-                src={`/biosite/${generatedResult.slug}?in_frame=1`}
+                src={`/${generatedResult.slug}?in_frame=1`}
                 className="w-full h-full border-0 rounded-[40px] pt-2"
                 title="Prévia do Mini-Site"
               />
@@ -1556,7 +1556,7 @@ export default function CriarMiniSitePage() {
                             /\D/g,
                             ""
                           )}?text=${encodeURIComponent(
-                            `Olá! Meu nome é ${personalName}. Acabei de criar o mini-site da minha empresa (${businessName}) no Bio Flow e gostaria de tirar uma dúvida. (Meu site gerado: /biosite/${generatedResult.slug})`
+                            `Olá! Meu nome é ${personalName}. Acabei de criar o mini-site da minha empresa (${businessName}) no Bio Flow e gostaria de tirar uma dúvida. (Meu site gerado: /${generatedResult.slug})`
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"

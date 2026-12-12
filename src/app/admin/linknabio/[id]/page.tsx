@@ -255,7 +255,7 @@ export default function BioSiteEditorPage() {
     const previewQuery = !site.published ? "?preview=1" : "";
     const url = site.customDomain
       ? `https://${site.customDomain.replace(/^https?:\/\//, "")}${previewQuery}`
-      : `${origin}/biosite/${site.slug}${previewQuery}`;
+      : `${origin}/${site.slug}${previewQuery}`;
     try {
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(url);
@@ -739,7 +739,7 @@ export default function BioSiteEditorPage() {
                   {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
                 <a
-                  href={`/biosite/${site.slug}${!site.published ? "?preview=1" : ""}`}
+                  href={`/${site.slug}${!site.published ? "?preview=1" : ""}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-1 rounded-md text-zinc-400 hover:text-violet-600 hover:bg-violet-50 transition-colors shrink-0"
@@ -855,7 +855,7 @@ export default function BioSiteEditorPage() {
                   <p className="text-zinc-600 text-sm">Compartilhe o link para começar a receber dados.</p>
                   <button
                     onClick={() => {
-                      navigator.clipboard.writeText(`${window.location.origin}/biosite/${site.slug}`);
+                      navigator.clipboard.writeText(`${window.location.origin}/${site.slug}`);
                     }}
                     className="flex items-center gap-2 mx-auto mt-3 text-violet-600 hover:text-violet-700 text-sm font-bold"
                   >
@@ -1896,7 +1896,7 @@ export default function BioSiteEditorPage() {
                         const origin = typeof window !== "undefined" ? window.location.origin : "https://noeflow.com";
                         const base = site.customDomain
                           ? `https://${site.customDomain.replace(/^https?:\/\//, "")}`
-                          : `${origin}/biosite/${site.slug}`;
+                          : `${origin}/${site.slug}`;
                         const url = `${base}?agendar=1`;
                         navigator.clipboard.writeText(url);
                         setCopiedLink(true);
@@ -1913,7 +1913,7 @@ export default function BioSiteEditorPage() {
                     </button>
                     <a
                       href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                        `Olá! Agende seu horário aqui: ${typeof window !== "undefined" ? window.location.origin : ""}/biosite/${site.slug}?agendar=1`
+                        `Olá! Agende seu horário aqui: ${typeof window !== "undefined" ? window.location.origin : ""}/${site.slug}?agendar=1`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -2204,7 +2204,7 @@ export default function BioSiteEditorPage() {
                         <span>{copiedLink ? "Copiado!" : "Copiar"}</span>
                       </button>
                       <a
-                        href={`/biosite/${site.slug}`}
+                        href={`/${site.slug}`}
                         target="_blank"
                         className="p-1.5 text-zinc-400 hover:text-violet-600 hover:bg-zinc-100 rounded-lg transition-colors"
                         title="Abrir em nova aba"
@@ -2226,7 +2226,7 @@ export default function BioSiteEditorPage() {
 
                     <a
                       href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                        `Olá! Acesse meu Link na Bio: ${typeof window !== "undefined" ? window.location.origin : ""}/biosite/${site.slug}`
+                        `Olá! Acesse meu Link na Bio: ${typeof window !== "undefined" ? window.location.origin : ""}/${site.slug}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -2345,7 +2345,7 @@ export default function BioSiteEditorPage() {
               <Monitor className="w-4 h-4" />
             </button>
             <a
-              href={`/biosite/${site.slug}`}
+              href={`/${site.slug}`}
               target="_blank"
               title="Abrir página em nova aba"
               className="p-2 rounded-xl text-zinc-500 hover:text-zinc-800 transition-all hover:bg-zinc-100"
@@ -2523,7 +2523,7 @@ export default function BioSiteEditorPage() {
               </a>
               {site?.slug && (
                 <a
-                  href={`/biosite/${site.slug}`}
+                  href={`/${site.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-2.5 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs transition-colors text-center"

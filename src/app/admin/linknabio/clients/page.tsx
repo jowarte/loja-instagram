@@ -1180,7 +1180,7 @@ export default function BioClientsPage() {
 
                         <div className="flex items-center gap-2 shrink-0">
                           <a
-                            href={`/biosite/${site.slug}`}
+                            href={`/${site.slug}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition-colors flex items-center gap-1.5"
