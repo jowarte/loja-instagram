@@ -412,7 +412,7 @@ export default function LinkNaBioAdminPage() {
       </div>
 
       {/* Banner Instalar App no Celular */}
-      <PWAInstallBanner />
+      {panelVisibility.showPwaBanner !== false && <PWAInstallBanner />}
 
       {/* Action Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
