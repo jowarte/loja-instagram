@@ -367,28 +367,33 @@ export default function LinkNaBioAdminPage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={() => setShowPWAModal(true)}
-              className="flex items-center gap-2 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-bold py-3.5 px-5 rounded-2xl shadow-xl shadow-emerald-600/30 transition-all shrink-0 border border-white/20"
-            >
-              <Smartphone className="w-5 h-5 text-emerald-200" />
-              Baixar App no Celular
-            </motion.button>
+            {panelVisibility.showPwaBanner !== false && (
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setShowPWAModal(true)}
+                className="flex items-center gap-2 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-bold py-3.5 px-5 rounded-2xl shadow-xl shadow-emerald-600/30 transition-all shrink-0 border border-white/20"
+              >
+                <Smartphone className="w-5 h-5 text-emerald-200" />
+                Baixar App no Celular
+              </motion.button>
+            )}
 
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              onClick={() => setShowCreateModal(true)}
-              className="flex items-center gap-2 bg-gradient-to-r from-violet-600 via-indigo-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold py-3.5 px-7 rounded-2xl shadow-xl shadow-violet-600/30 transition-all shrink-0 border border-white/20"
-            >
-              <Plus className="w-5 h-5" />
-              Criar Novo Mini-site
-            </motion.button>
+            {panelVisibility.showCreateButton !== false && (
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setShowCreateModal(true)}
+                className="flex items-center gap-2 bg-gradient-to-r from-violet-600 via-indigo-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold py-3.5 px-7 rounded-2xl shadow-xl shadow-violet-600/30 transition-all shrink-0 border border-white/20"
+              >
+                <Plus className="w-5 h-5" />
+                Criar Novo Mini-site
+              </motion.button>
+            )}
           </div>
         </div>
 
+        {panelVisibility.showStats !== false && (
         <div className="relative z-10 mt-6 flex gap-4 flex-wrap">
           {[
             { icon: Globe, label: "Mini-sites", value: sites.length, color: "text-violet-400" },
