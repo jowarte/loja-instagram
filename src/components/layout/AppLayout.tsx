@@ -98,7 +98,7 @@ export function AppLayout({
     "/mine-app", "/mineapp"
   ];
 
-  const hideSidebar = pathname === "/" || pathname === "/manicure" || hideSidebarRoutes.some(route => pathname?.startsWith(route));
+  const hideSidebar = pathname === "/" || pathname === "/manicure" || (pathname?.split("/").filter(Boolean).length === 1) || hideSidebarRoutes.some(route => pathname?.startsWith(route));
 
   if (hideSidebar) {
     if (isQuizFunnelPage || isWpFakePage) {
