@@ -153,8 +153,8 @@ export function ClientBioSitePopup({
     setCloseWaitRemaining(0); // Se clicou manualmente para ver oferta, já deixa fechar quando quiser
   };
 
-  // Prepara a lista de botões (de 1 a 4 botões)
-  const buttonsToRender =
+  // Prepara a lista de botões (de 1 a 4 botões), filtrando por ?plan=47 (Botão #1) ou ?plan=97 (Botão #2)
+  const rawButtons =
     config.checkoutButtons && config.checkoutButtons.length > 0
       ? config.checkoutButtons.slice(0, 4)
       : [
@@ -168,6 +168,18 @@ export function ClientBioSitePopup({
             styleType: "primary" as const,
           },
         ];
+
+  const planParam =
+    typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("plan")
+      : null;
+
+  const buttonsToRender =
+    planParam === "47" && rawButtons[0]
+      ? [rawButtons[0]]
+      : planParam === "97" && rawButtons[1]
+      ? [rawButtons[1]]
+      : rawButtons;
 
   const buildCheckoutUrl = (rawUrl: string) => {
     const cleanUrl = rawUrl?.trim() || "/biosite/planos";
