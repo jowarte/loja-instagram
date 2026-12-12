@@ -87,6 +87,10 @@ export default function BioSiteEditorPage() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [activeTab, setActiveTab] = useState<EditorTab>("appearance");
+  const [panelVis, setPanelVis] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    fetch("/api/admin/panel-visibility").then((r) => r.json()).then((d) => setPanelVis(d || {})).catch(() => {});
+  }, []);
   const [previewDevice, setPreviewDevice] = useState<"mobile" | "desktop">("mobile");
   const [services, setServices] = useState<any[]>([]);
   const [professionals, setProfessionals] = useState<any[]>([]);
@@ -684,7 +688,7 @@ export default function BioSiteEditorPage() {
             <ArrowLeft className="w-5 h-5" />
           </button>
 
-          {TABS.filter((tab) => !(tab.id === "whatsapp" && (site as any)?.whatsappEnabled === false)).map((tab) => {
+          {TABS.filter((tab) => !(tab.id === "whatsapp" && (site as any)?.whatsappEnabled === false) && !(tab.id === "agenda" && panelVis.showBookingsTab === false) && !(tab.id === "loyalty" && panelVis.showFidelityCard === false) && !(tab.id === "flow_trigger" && panelVis.showFlowTriggerTab === false)).map((tab) => {
             const isLoyalty = tab.id === "loyalty";
             const isWhatsApp = tab.id === "whatsapp";
             const isFlowTrigger = tab.id === "flow_trigger";
