@@ -217,7 +217,7 @@ export default function BioPlansPage() {
               <span>Compartilhar Planos</span>
             </button>
             <a
-              href="/biosite/pg"
+              href="/criar"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700 hover:border-violet-500/50 text-white font-bold py-3.5 px-5 rounded-2xl transition-all shadow-md text-xs sm:text-sm group"
@@ -434,7 +434,7 @@ export default function BioPlansPage() {
                         priceYearly: plan.priceYearly,
                         planSource: "BIOSITE",
                         planCategory: "BIOSITE",
-                        defaultSalesUrl: "/biosite/pg",
+                        defaultSalesUrl: "/criar",
                         defaultCheckoutUrl: plan.paymentUrl || plan.buttonUrl || `/biosite/cadastro?plan=${plan.id}`,
                       })
                     }
