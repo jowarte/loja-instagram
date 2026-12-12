@@ -10,6 +10,7 @@ import { OnboardingFunnelConfigCard } from "./OnboardingFunnelConfigCard";
 import { BioSiteAdsCenterCard } from "./BioSiteAdsCenterCard";
 import { SalesPagesManagerCard } from "./SalesPagesManagerCard";
 import { CriarPageConfigCard } from "./CriarPageConfigCard";
+import { UserPanelVisibilityCard } from "./UserPanelVisibilityCard";
 
 // Error Boundary para evitar que o erro em um card derrube a página inteira
 class SafeCardBoundary extends React.Component<
@@ -183,6 +184,11 @@ export default function ConfigHubPage() {
           {/* Card Nova Página de Vendas (/criar) */}
           <SafeCardBoundary title="Página de Vendas (/criar)">
             <CriarPageConfigCard />
+          </SafeCardBoundary>
+
+          {/* Card Controle de Visibilidade do Painel do Usuário */}
+          <SafeCardBoundary title="Visibilidade do Painel">
+            <UserPanelVisibilityCard />
           </SafeCardBoundary>
         </div>
       </div>
