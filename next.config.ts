@@ -15,15 +15,6 @@ const nextConfig: NextConfig = {
   },
 
   productionBrowserSourceMaps: false,
-
-  async rewrites() {
-    return [
-      {
-        source: '/',
-        destination: '/biosite',
-      },
-    ];
-  },
   
   async headers() {
     return [
@@ -57,6 +48,10 @@ const nextConfig: NextConfig = {
   
   async rewrites() {
     return [
+      {
+        source: '/',
+        destination: '/admin/linknabio',
+      },
       {
         source: '/biosite',
         destination: '/admin/linknabio',

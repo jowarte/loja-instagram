@@ -90,8 +90,7 @@ export function ClientBioSitePopup({
         setIsOpen(true);
         setCloseWaitRemaining(closeWaitConfig);
       }, initialDelay * 1000);
-      return null; // Desabilitado temporariamente conforme solicitado
-  return () => clearTimeout(timer);
+      return () => clearTimeout(timer);
     }
   }, [initialDelay, forceOpen, isWelcome, closeWaitConfig]);
 
@@ -116,8 +115,7 @@ export function ClientBioSitePopup({
     const interval = setInterval(() => {
       setCloseWaitRemaining((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
-    return null; // Desabilitado temporariamente conforme solicitado
-  return () => clearInterval(interval);
+    return () => clearInterval(interval);
   }, [isOpen, allowClose, closeWaitRemaining]);
 
   // Contador de reabertura automática após fechar no "X"
@@ -127,8 +125,7 @@ export function ClientBioSitePopup({
       setIsOpen(true);
       setCloseWaitRemaining(closeWaitConfig);
     }, reopenSeconds * 1000);
-    return null; // Desabilitado temporariamente conforme solicitado
-  return () => clearTimeout(reopenTimer);
+    return () => clearTimeout(reopenTimer);
   }, [isOpen, reopenSeconds, closeWaitConfig]);
 
   // Efeito do Contador de Escassez
@@ -137,8 +134,7 @@ export function ClientBioSitePopup({
     const interval = setInterval(() => {
       setCountdownSeconds((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
-    return null; // Desabilitado temporariamente conforme solicitado
-  return () => clearInterval(interval);
+    return () => clearInterval(interval);
   }, [config.enableCountdown]);
 
   const formatCountdown = (totalSecs: number) => {
@@ -194,7 +190,6 @@ export function ClientBioSitePopup({
     } catch {}
   };
 
-  return null; // Desabilitado temporariamente conforme solicitado
   return (
     <>
       {/* Botão flutuante removido conforme solicitado */}
@@ -312,8 +307,7 @@ export function ClientBioSitePopup({
                     btn.badgeText || (styleType === "annual_gold" ? "MELHOR VALOR" : "MAIS VENDIDO");
 
                   if (styleType === "annual_gold") {
-                    return null; // Desabilitado temporariamente conforme solicitado
-  return (
+                    return (
                       <div key={btn.id || index} className="relative w-full pt-1.5">
                         {showBadge && (
                           <div className="absolute top-0 right-4 z-10 flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-zinc-950 text-amber-300 text-[9px] sm:text-[10px] font-black uppercase tracking-wider shadow-xl border border-amber-400/80">
@@ -346,8 +340,7 @@ export function ClientBioSitePopup({
                   }
 
                   if (styleType === "primary") {
-                    return null; // Desabilitado temporariamente conforme solicitado
-  return (
+                    return (
                       <div key={btn.id || index} className="relative w-full pt-1.5">
                         {showBadge && (
                           <div className="absolute top-0 right-4 z-10 flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-black text-[9px] sm:text-[10px] font-black uppercase tracking-wider shadow-lg shadow-amber-500/30 border border-amber-300">
@@ -377,8 +370,7 @@ export function ClientBioSitePopup({
                   }
 
                   if (styleType === "outline") {
-                    return null; // Desabilitado temporariamente conforme solicitado
-  return (
+                    return (
                       <div key={btn.id || index} className="relative w-full pt-1.5">
                         {showBadge && (
                           <div className="absolute top-0 right-4 z-10 flex items-center gap-1 px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[9px] font-black uppercase tracking-wider border border-zinc-700">
@@ -405,8 +397,7 @@ export function ClientBioSitePopup({
                   }
 
                   // Default: secondary
-                  return null; // Desabilitado temporariamente conforme solicitado
-  return (
+                  return (
                     <div key={btn.id || index} className="relative w-full pt-1.5">
                       {showBadge && (
                         <div className="absolute top-0 right-4 z-10 flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[9px] font-black uppercase tracking-wider border border-zinc-700">
