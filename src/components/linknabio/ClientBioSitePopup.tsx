@@ -192,23 +192,7 @@ export function ClientBioSitePopup({
 
   return (
     <>
-      {/* Botão flutuante para reabrir caso o usuário tenha fechado pelo "X" */}
-      {!isOpen && config.enableFloatingPromoBar !== false && (
-        <button
-          type="button"
-          onClick={handleReopenManual}
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-fuchsia-600 via-pink-600 to-violet-600 text-white text-xs font-black shadow-2xl shadow-fuchsia-500/40 hover:scale-105 active:scale-95 transition-all border border-white/20 animate-bounce"
-          title="Ver oferta de ativação do Mini-Site"
-        >
-          <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
-          <span>{config.floatingPromoButtonText || "🔥 Finalizar Compra / Publicar Site"}</span>
-          {config.enableCountdown && (
-            <span className="px-2 py-0.5 rounded-full bg-black/30 text-amber-300 font-mono text-[11px]">
-              {formatCountdown(countdownSeconds)}
-            </span>
-          )}
-        </button>
-      )}
+      {/* Botão flutuante removido conforme solicitado */}
 
       {/* Modal Pop-up Principal */}
       {isOpen && (
