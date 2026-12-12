@@ -15,6 +15,15 @@ const nextConfig: NextConfig = {
   },
 
   productionBrowserSourceMaps: false,
+
+  async rewrites() {
+    return [
+      {
+        source: '/',
+        destination: '/biosite',
+      },
+    ];
+  },
   
   async headers() {
     return [
