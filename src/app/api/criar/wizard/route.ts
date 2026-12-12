@@ -61,6 +61,13 @@ export async function POST(req: Request) {
         primaryColor: chosenTheme.primaryColor,
         bgColor: chosenTheme.bgColor,
         textColor: chosenTheme.textColor,
+        storeSettings: JSON.stringify({
+          storeEnabled: true,
+          catalogMode: "store",
+          templateId,
+          whatsappNumber: cleanPhone,
+          pixEnabled: true,
+        }),
         published: false,
       },
     });
