@@ -1,7 +1,7 @@
 "use client";
 import "./loja.css";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Check, ChevronDown, ShieldCheck, X, ArrowDown, Play } from "lucide-react";
 const heroLojaUrl = "/loja-assets/ba10789251ba68ae-image_20261210_231810.webp";
 const semiJoiasUrl = "/loja-assets/3dc19247e014da09-image_20261210_224803_1.webp";
@@ -149,6 +149,28 @@ export default function App() {
   const [plano, setPlano] = useState<"basico" | "pro" | null>(null);
   const [faqAberta, setFaqAberta] = useState<number | null>(0);
   const [videoAberto, setVideoAberto] = useState(false);
+  const [pageConfig, setPageConfig] = useState<{
+    checkoutUrl?: string;
+    buttonText?: string;
+    pixelId?: string;
+  }>({});
+
+  useEffect(() => {
+    fetch("/api/criar/config")
+      .then((r) => r.json())
+      .then((d) => {
+        setPageConfig(d || {});
+        if (d?.pixelId && typeof window !== "undefined") {
+          const w = window as unknown as Record<string, unknown>;
+          if (!w.fbq) {
+            const s = document.createElement("script");
+            s.innerHTML = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${d.pixelId}');fbq('track','PageView');`;
+            document.head.appendChild(s);
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div data-safe-area-inset-root className="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--ink)]" style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" }}>
@@ -156,8 +178,17 @@ export default function App() {
       <header data-safe-area-sticky-top className="sticky z-40 border-b border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur" style={{ top: "var(--safe-area-inset-top)" }}>
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <span className="text-base font-black tracking-tight">🛍️ Loja na Bio</span>
-          <button onClick={() => scrollTo("planos")} className="rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-extrabold text-white active:scale-95">
-            Ver planos · R$ 47/ano
+          <button
+            onClick={() => {
+              if (pageConfig.checkoutUrl) {
+                window.open(pageConfig.checkoutUrl, "_blank", "noopener,noreferrer");
+              } else {
+                scrollTo("planos");
+              }
+            }}
+            className="rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-extrabold text-white active:scale-95"
+          >
+            {pageConfig.buttonText || "Ver planos · R$ 47/ano"}
           </button>
         </div>
       </header>

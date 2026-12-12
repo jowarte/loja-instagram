@@ -1,0 +1,189 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { Eye, ExternalLink, Settings, Save, X, Check } from "lucide-react";
+
+export function CriarPageConfigCard() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [checkoutUrl, setCheckoutUrl] = useState("");
+  const [buttonText, setButtonText] = useState("");
+  const [pixelId, setPixelId] = useState("");
+  const [fbToken, setFbToken] = useState("");
+
+  useEffect(() => {
+    fetch("/api/criar/config")
+      .then((r) => r.json())
+      .then((d) => {
+        setCheckoutUrl(d.checkoutUrl || "");
+        setButtonText(d.buttonText || "");
+        setPixelId(d.pixelId || "");
+        setFbToken(d.fbToken || "");
+      })
+      .catch(() => {});
+  }, []);
+
+  async function handleSave() {
+    setLoading(true);
+    setSaved(false);
+    try {
+      const res = await fetch("/api/criar/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken }),
+      });
+      if (res.ok) {
+        setSaved(true);
+        setTimeout(() => {
+          setSaved(false);
+          setIsOpen(false);
+        }, 1200);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <>
+      <div className="bg-zinc-900/50 border border-cyan-500/30 hover:border-cyan-400/50 rounded-3xl p-6 transition-all h-full flex flex-col">
+        <div className="flex items-center justify-between mb-4">
+          <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20">
+            <Eye className="w-6 h-6 text-cyan-400" />
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">
+              /criar
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              className="p-2 rounded-xl bg-zinc-800 hover:bg-cyan-500/20 border border-zinc-700 hover:border-cyan-500/40 text-zinc-300 hover:text-cyan-300 transition-all"
+              title="Configurar botões, link, Pixel e Token"
+            >
+              <Settings className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+        <h2 className="text-xl font-bold text-white mb-2">Página de Vendas (/criar)</h2>
+        <p className="text-sm text-zinc-400 mb-6 flex-1">
+          Configure os botões, link de checkout, Pixel do Facebook e Token da página <code className="text-cyan-300">/criar</code>.
+        </p>
+        <div className="flex items-center gap-2 mt-auto">
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white text-xs font-bold transition-all"
+          >
+            <Settings className="w-3.5 h-3.5 text-cyan-400" />
+            <span>Configurar</span>
+          </button>
+          <a
+            href="/criar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition-all"
+          >
+            <Eye className="w-4 h-4" />
+            <span>Abrir (/criar)</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
+
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="w-full max-w-lg bg-zinc-950 border border-cyan-500/30 rounded-3xl p-6 shadow-2xl">
+            <div className="flex items-center justify-between mb-5">
+              <div className="flex items-center gap-2.5">
+                <Settings className="w-5 h-5 text-cyan-400" />
+                <h3 className="text-lg font-bold text-white">Configurar Página /criar</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                  Texto do Botão Principal
+                </label>
+                <input
+                  type="text"
+                  value={buttonText}
+                  onChange={(e) => setButtonText(e.target.value)}
+                  placeholder="Ex: Quero criar minha loja agora"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-cyan-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                  Link URL dos Botões (Checkout / Cadastro)
+                </label>
+                <input
+                  type="url"
+                  value={checkoutUrl}
+                  onChange={(e) => setCheckoutUrl(e.target.value)}
+                  placeholder="https://pay.cakto.com.br/... ou https://lojanabio.online/linknabio/cadastro"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-cyan-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                  ID do Facebook Pixel
+                </label>
+                <input
+                  type="text"
+                  value={pixelId}
+                  onChange={(e) => setPixelId(e.target.value)}
+                  placeholder="Ex: 1116856228833635"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-cyan-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                  Token da API de Conversões (Facebook)
+                </label>
+                <textarea
+                  rows={3}
+                  value={fbToken}
+                  onChange={(e) => setFbToken(e.target.value)}
+                  placeholder="Cole aqui o Access Token da API de Conversões do Facebook"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs font-mono focus:outline-none focus:border-cyan-500"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-3 mt-6">
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs font-bold"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={loading}
+                onClick={handleSave}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold disabled:opacity-50"
+              >
+                {saved ? <Check className="w-4 h-4" /> : <Save className="w-4 h-4" />}
+                <span>{saved ? "Salvo!" : loading ? "Salvando..." : "Salvar Configurações"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
