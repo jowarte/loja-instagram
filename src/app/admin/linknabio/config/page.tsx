@@ -71,17 +71,31 @@ export default function ConfigHubPage() {
               Gerencie os webhooks, automação do WhatsApp, pixels de rastreamento e o funil da sua máquina de vendas.
             </p>
           </div>
-          <a
-            href="/biosite/pg"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-violet-500/50 text-white text-xs font-bold shadow-lg transition-all group shrink-0"
-            title="Abrir Página de Vendas (/biosite/pg)"
-          >
-            <Eye className="w-4 h-4 text-violet-400 group-hover:scale-110 transition-transform" />
-            <span>Ver Página de Vendas</span>
-            <ExternalLink className="w-3.5 h-3.5 text-zinc-500" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/clients"
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-blue-500/50 text-white text-xs font-bold shadow-lg transition-all"
+            >
+              <span>Clientes</span>
+            </Link>
+            <Link
+              href="/plans"
+              className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-emerald-500/50 text-white text-xs font-bold shadow-lg transition-all"
+            >
+              <span>Planos</span>
+            </Link>
+            <a
+              href="/criar"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-violet-500/50 text-white text-xs font-bold shadow-lg transition-all group"
+              title="Abrir Página de Vendas (/criar)"
+            >
+              <Eye className="w-4 h-4 text-violet-400 group-hover:scale-110 transition-transform" />
+              <span>Ver Página de Vendas</span>
+              <ExternalLink className="w-3.5 h-3.5 text-zinc-500" />
+            </a>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
