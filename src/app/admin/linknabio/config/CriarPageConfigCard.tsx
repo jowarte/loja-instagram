@@ -11,6 +11,7 @@ export function CriarPageConfigCard() {
   const [buttonText, setButtonText] = useState("");
   const [pixelId, setPixelId] = useState("");
   const [fbToken, setFbToken] = useState("");
+  const [showCreatePayLater, setShowCreatePayLater] = useState(true);
 
   useEffect(() => {
     fetch("/api/criar/config")
@@ -20,6 +21,7 @@ export function CriarPageConfigCard() {
         setButtonText(d.buttonText || "");
         setPixelId(d.pixelId || "");
         setFbToken(d.fbToken || "");
+        setShowCreatePayLater(d.showCreatePayLater !== false);
       })
       .catch(() => {});
   }, []);
@@ -31,7 +33,7 @@ export function CriarPageConfigCard() {
       const res = await fetch("/api/criar/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken }),
+        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, showCreatePayLater }),
       });
       if (res.ok) {
         setSaved(true);
@@ -161,6 +163,23 @@ export function CriarPageConfigCard() {
                   className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs font-mono focus:outline-none focus:border-cyan-500"
                 />
               </div>
+
+              <label className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer">
+                <div>
+                  <span className="block text-xs font-bold text-white">
+                    Mostrar botão &quot;Criar e Pagar Depois&quot;
+                  </span>
+                  <span className="block text-[11px] text-zinc-400">
+                    Exibe o botão com passo a passo de criação na página /criar
+                  </span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={showCreatePayLater}
+                  onChange={(e) => setShowCreatePayLater(e.target.checked)}
+                  className="w-4 h-4 accent-cyan-500"
+                />
+              </label>
             </div>
 
             <div className="flex items-center justify-end gap-3 mt-6">

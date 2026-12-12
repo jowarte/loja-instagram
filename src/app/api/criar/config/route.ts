@@ -14,6 +14,7 @@ export async function GET() {
       buttonText: data.buttonText || "",
       pixelId: data.pixelId || "",
       fbToken: data.fbToken || "",
+      showCreatePayLater: data.showCreatePayLater !== false,
     });
   } catch (err) {
     console.error("Erro ao buscar config /criar:", err);
@@ -29,6 +30,7 @@ export async function POST(req: Request) {
       buttonText: String(body.buttonText || "").trim(),
       pixelId: String(body.pixelId || "").trim(),
       fbToken: String(body.fbToken || "").trim(),
+      showCreatePayLater: body.showCreatePayLater !== false,
     });
 
     await prisma.globalSetting.upsert({

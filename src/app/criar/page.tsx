@@ -153,7 +153,41 @@ export default function App() {
     checkoutUrl?: string;
     buttonText?: string;
     pixelId?: string;
-  }>({});
+    showCreatePayLater?: boolean;
+  }>({ showCreatePayLater: true });
+  const [wizardOpen, setWizardOpen] = useState(false);
+  const [wizardStep, setWizardStep] = useState<1 | 2 | 3 | 4>(1);
+  const [ownerName, setOwnerName] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [businessType, setBusinessType] = useState("Moda & Acessórios");
+  const [businessName, setBusinessName] = useState("");
+  const [templateId, setTemplateId] = useState("modern-store");
+  const [wizardLoading, setWizardLoading] = useState(false);
+  const [wizardError, setWizardError] = useState("");
+  const [createdStore, setCreatedStore] = useState<{ bioSiteId: string; slug: string } | null>(null);
+
+  async function handleFinishWizard() {
+    setWizardLoading(true);
+    setWizardError("");
+    try {
+      const res = await fetch("/api/criar/wizard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ownerName, whatsapp, businessType, businessName, templateId }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setWizardError(data.error || "Erro ao criar sua loja.");
+        return;
+      }
+      setCreatedStore({ bioSiteId: data.bioSiteId, slug: data.slug });
+      setWizardStep(4);
+    } catch {
+      setWizardError("Erro de conexão. Tente novamente.");
+    } finally {
+      setWizardLoading(false);
+    }
+  }
 
   useEffect(() => {
     fetch("/api/criar/config")
@@ -178,18 +212,31 @@ export default function App() {
       <header data-safe-area-sticky-top className="sticky z-40 border-b border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur" style={{ top: "var(--safe-area-inset-top)" }}>
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <span className="text-base font-black tracking-tight">🛍️ Loja na Bio</span>
-          <button
-            onClick={() => {
-              if (pageConfig.checkoutUrl) {
-                window.open(pageConfig.checkoutUrl, "_blank", "noopener,noreferrer");
-              } else {
-                scrollTo("planos");
-              }
-            }}
-            className="rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-extrabold text-white active:scale-95"
-          >
-            {pageConfig.buttonText || "Ver planos · R$ 47/ano"}
-          </button>
+          <div className="flex items-center gap-2">
+            {pageConfig.showCreatePayLater !== false && (
+              <button
+                onClick={() => {
+                  setWizardStep(1);
+                  setWizardOpen(true);
+                }}
+                className="rounded-full border-2 border-[var(--primary)] bg-white px-3.5 py-2 text-xs sm:text-sm font-extrabold text-[var(--primary)] active:scale-95"
+              >
+                ✨ Criar e pagar depois
+              </button>
+            )}
+            <button
+              onClick={() => {
+                if (pageConfig.checkoutUrl) {
+                  window.open(pageConfig.checkoutUrl, "_blank", "noopener,noreferrer");
+                } else {
+                  scrollTo("planos");
+                }
+              }}
+              className="rounded-full bg-[var(--primary)] px-4 py-2 text-xs sm:text-sm font-extrabold text-white active:scale-95"
+            >
+              {pageConfig.buttonText || "Ver planos · R$ 47/ano"}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -528,11 +575,199 @@ export default function App() {
       </main>
 
       {/* CTA fixo mobile */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:hidden">
-        <button onClick={() => scrollTo("planos")} className="w-full rounded-full bg-[var(--primary)] py-4 text-base font-black text-white active:scale-[0.98]">
-          Quero minha loja na bio · R$ 47/ano
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:hidden flex gap-2">
+        {pageConfig.showCreatePayLater !== false && (
+          <button
+            onClick={() => {
+              setWizardStep(1);
+              setWizardOpen(true);
+            }}
+            className="flex-1 rounded-full border-2 border-[var(--primary)] bg-white py-3.5 text-sm font-black text-[var(--primary)] active:scale-[0.98]"
+          >
+            Criar e pagar depois
+          </button>
+        )}
+        <button onClick={() => scrollTo("planos")} className="flex-1 rounded-full bg-[var(--primary)] py-3.5 text-sm font-black text-white active:scale-[0.98]">
+          R$ 47/ano
         </button>
       </div>
+
+      {/* Wizard Passo a Passo: Criar e Pagar Depois */}
+      {wizardOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+          <div className="relative w-full max-w-md rounded-3xl bg-white p-6 text-zinc-900 shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setWizardOpen(false)}
+              className="absolute right-4 top-4 rounded-full p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            {wizardStep < 4 && (
+              <div className="mb-5">
+                <div className="flex items-center justify-between text-xs font-bold text-zinc-500 mb-2">
+                  <span>Passo {wizardStep} de 3</span>
+                  <span>{wizardStep === 1 ? "Seus dados" : wizardStep === 2 ? "Seu negócio" : "Escolha o visual"}</span>
+                </div>
+                <div className="h-2 w-full rounded-full bg-zinc-100 overflow-hidden">
+                  <div
+                    className="h-full bg-[var(--primary)] transition-all duration-300"
+                    style={{ width: `${(wizardStep / 3) * 100}%` }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {wizardStep === 1 && (
+              <div className="space-y-4">
+                <h3 className="text-xl font-black">1. Qual é o seu nome e WhatsApp?</h3>
+                <p className="text-sm text-zinc-500">Para criar sua loja e enviar os pedidos direto pro seu WhatsApp.</p>
+                <div>
+                  <label className="block text-xs font-bold text-zinc-700 mb-1">Seu nome</label>
+                  <input
+                    type="text"
+                    value={ownerName}
+                    onChange={(e) => setOwnerName(e.target.value)}
+                    placeholder="Ex: Maria Silva"
+                    className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm focus:border-[var(--primary)] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-zinc-700 mb-1">Seu WhatsApp (com DDD)</label>
+                  <input
+                    type="tel"
+                    value={whatsapp}
+                    onChange={(e) => setWhatsapp(e.target.value)}
+                    placeholder="Ex: (11) 99999-9999"
+                    className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm focus:border-[var(--primary)] focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="button"
+                  disabled={!ownerName.trim() || !whatsapp.trim()}
+                  onClick={() => setWizardStep(2)}
+                  className="w-full rounded-full bg-[var(--primary)] py-3.5 text-sm font-black text-white disabled:opacity-40"
+                >
+                  Continuar →
+                </button>
+              </div>
+            )}
+
+            {wizardStep === 2 && (
+              <div className="space-y-4">
+                <h3 className="text-xl font-black">2. Sobre o seu negócio</h3>
+                <div>
+                  <label className="block text-xs font-bold text-zinc-700 mb-1">Modelo do negócio</label>
+                  <select
+                    value={businessType}
+                    onChange={(e) => setBusinessType(e.target.value)}
+                    className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm focus:border-[var(--primary)] focus:outline-none"
+                  >
+                    <option>Moda & Acessórios</option>
+                    <option>Semi-joias</option>
+                    <option>Confeitaria & Doces</option>
+                    <option>Artesanato</option>
+                    <option>Beleza & Estética</option>
+                    <option>Mercado / Delivery</option>
+                    <option>Outro</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-zinc-700 mb-1">Nome da sua loja</label>
+                  <input
+                    type="text"
+                    value={businessName}
+                    onChange={(e) => setBusinessName(e.target.value)}
+                    placeholder="Ex: Bella Joias"
+                    className="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm focus:border-[var(--primary)] focus:outline-none"
+                  />
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setWizardStep(1)}
+                    className="rounded-full border border-zinc-300 px-5 py-3 text-sm font-bold text-zinc-700"
+                  >
+                    Voltar
+                  </button>
+                  <button
+                    type="button"
+                    disabled={!businessName.trim()}
+                    onClick={() => setWizardStep(3)}
+                    className="flex-1 rounded-full bg-[var(--primary)] py-3 text-sm font-black text-white disabled:opacity-40"
+                  >
+                    Escolher Template →
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {wizardStep === 3 && (
+              <div className="space-y-4">
+                <h3 className="text-xl font-black">3. Escolha o template da sua loja</h3>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { id: "modern-store", name: "Vitrine Clean", desc: "Branco & Verde", color: "bg-emerald-50 border-emerald-400" },
+                    { id: "dark-luxury", name: "Luxo Dark", desc: "Preto & Dourado", color: "bg-zinc-900 text-white border-amber-400" },
+                    { id: "rose-boutique", name: "Boutique Rosé", desc: "Rosa & Suave", color: "bg-pink-50 border-pink-400" },
+                    { id: "vibrant-delivery", name: "Delivery Express", desc: "Laranja & Rápido", color: "bg-orange-50 border-orange-400" },
+                  ].map((tpl) => (
+                    <button
+                      key={tpl.id}
+                      type="button"
+                      onClick={() => setTemplateId(tpl.id)}
+                      className={`rounded-2xl border-2 p-3 text-left transition-all ${tpl.color} ${
+                        templateId === tpl.id ? "ring-2 ring-[var(--primary)] scale-[1.02]" : "opacity-80"
+                      }`}
+                    >
+                      <div className="text-sm font-black">{tpl.name}</div>
+                      <div className="text-xs opacity-75">{tpl.desc}</div>
+                    </button>
+                  ))}
+                </div>
+                {wizardError && <p className="text-xs font-bold text-red-600">{wizardError}</p>}
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setWizardStep(2)}
+                    className="rounded-full border border-zinc-300 px-5 py-3 text-sm font-bold text-zinc-700"
+                  >
+                    Voltar
+                  </button>
+                  <button
+                    type="button"
+                    disabled={wizardLoading}
+                    onClick={handleFinishWizard}
+                    className="flex-1 rounded-full bg-[var(--primary)] py-3 text-sm font-black text-white disabled:opacity-50"
+                  >
+                    {wizardLoading ? "Criando sua loja..." : "Criar Minha Loja Agora ✨"}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {wizardStep === 4 && createdStore && (
+              <div className="space-y-4 text-center py-2">
+                <div className="text-4xl">🎉</div>
+                <h3 className="text-xl font-black">Sua loja foi criada!</h3>
+                <p className="text-sm text-zinc-600">
+                  Agora é só você adicionar suas fotos e configurar sua chave Pix!
+                </p>
+                <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-800">
+                  ⏳ Seu endereço <strong>lojanabio.online/{createdStore.slug}</strong> está reservado por 15 minutos.
+                </div>
+                <a
+                  href={`/admin/linknabio/${createdStore.bioSiteId}`}
+                  className="block w-full rounded-full bg-[var(--primary)] py-3.5 text-sm font-black text-white"
+                >
+                  Acessar Painel da Minha Loja →
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
