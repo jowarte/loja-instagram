@@ -78,7 +78,7 @@ export default function RegisterBioFlowPage() {
 
         const targetUrl = (res as any).siteId
           ? `/admin/linknabio/${(res as any).siteId}?welcome=1`
-          : "/biosite?welcome=1";
+          : "/?welcome=1";
 
         setTimeout(() => {
           try {

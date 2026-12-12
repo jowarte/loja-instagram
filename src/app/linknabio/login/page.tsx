@@ -10,7 +10,7 @@ import { getBioSitePixelAction } from "@/app/admin/linknabio/actions";
 export default function LoginBioFlowPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTo = searchParams.get("redirect") || "/biosite";
+  const redirectTo = searchParams.get("redirect") || "/";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
