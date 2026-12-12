@@ -48,10 +48,9 @@ export async function POST(req: Request) {
         vendorId: vendor.id,
         slug,
         name: businessName,
-        bio: `${businessType} • Atendimento pelo WhatsApp`,
-        theme: templateId,
-        whatsappNumber: cleanPhone,
-        isPublished: false,
+        businessName,
+        description: `${businessType} • WhatsApp: ${cleanPhone}`,
+        published: false,
       },
     });
 
