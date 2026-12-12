@@ -9,6 +9,8 @@ const DEFAULTS = {
   showCreateButton: true,
   showStats: true,
   showDeleteButton: true,
+  showBookingsTab: true,
+  showFlowTriggerTab: true,
 };
 
 export async function GET() {
@@ -33,6 +35,8 @@ export async function POST(req: Request) {
       showCreateButton: body.showCreateButton !== false,
       showStats: body.showStats !== false,
       showDeleteButton: body.showDeleteButton !== false,
+      showBookingsTab: body.showBookingsTab !== false,
+      showFlowTriggerTab: body.showFlowTriggerTab !== false,
     });
 
     await prisma.globalSetting.upsert({

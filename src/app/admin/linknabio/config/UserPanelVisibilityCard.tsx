@@ -12,6 +12,8 @@ export function UserPanelVisibilityCard() {
     showCreateButton: true,
     showStats: true,
     showDeleteButton: true,
+    showBookingsTab: true,
+    showFlowTriggerTab: true,
   });
 
   useEffect(() => {
@@ -45,6 +47,8 @@ export function UserPanelVisibilityCard() {
     { key: "showCreateButton", label: "Botão Criar Novo Mini-site" },
     { key: "showStats", label: "Estatísticas (Visitas / Agenda)" },
     { key: "showDeleteButton", label: "Botão Excluir Mini-site" },
+    { key: "showBookingsTab", label: "Aba Agenda / Agendamentos" },
+    { key: "showFlowTriggerTab", label: "Aba Disparar Fluxo" },
   ];
 
   return (
