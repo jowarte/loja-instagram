@@ -144,6 +144,22 @@ export default function ConfigHubPage() {
             </div>
           </Link>
 
+          {/* Botão Planos & Assinaturas */}
+          <Link href="/admin/linknabio/plans" className="group">
+            <div className="bg-zinc-900/50 border border-zinc-800 hover:border-emerald-500/40 rounded-3xl p-6 transition-all hover:shadow-xl hover:shadow-emerald-500/10 h-full flex flex-col">
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 mb-4 group-hover:bg-emerald-500/20 transition-colors">
+                <Gift className="w-6 h-6 text-emerald-400" />
+              </div>
+              <h2 className="text-xl font-bold text-white mb-2">Planos & Assinaturas</h2>
+              <p className="text-sm text-zinc-400 mb-6 flex-1">
+                Crie, edite e gerencie os planos, valores e limites dos seus clientes.
+              </p>
+              <div className="flex items-center text-emerald-400 text-sm font-bold mt-auto group-hover:translate-x-1 transition-transform">
+                Gerenciar Planos →
+              </div>
+            </div>
+          </Link>
+
           {/* Card Páginas de Vendas (Duplicar Página + Pixel Independente) */}
           <SafeCardBoundary title="Páginas de Vendas">
             <SalesPagesManagerCard />
