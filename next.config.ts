@@ -107,7 +107,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/admin/linknabio',
-        destination: '/biosite',
+        destination: '/',
         permanent: false,
       },
       {
