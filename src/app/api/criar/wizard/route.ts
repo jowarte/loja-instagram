@@ -65,6 +65,36 @@ export async function POST(req: Request) {
       },
     });
 
+    // Cria produtos/serviços iniciais para a loja já abrir pronta no painel
+    await prisma.bioService.createMany({
+      data: [
+        {
+          bioSiteId: bioSite.id,
+          name: `Produto Destaque - ${businessName}`,
+          description: "Edite a foto, preço e descrição deste produto no painel.",
+          price: 49.9,
+          duration: 30,
+          active: true,
+        },
+        {
+          bioSiteId: bioSite.id,
+          name: "Kit Mais Vendido",
+          description: "Pronto para receber pedidos pelo WhatsApp e Pix.",
+          price: 89.9,
+          duration: 30,
+          active: true,
+        },
+        {
+          bioSiteId: bioSite.id,
+          name: "Oferta Especial",
+          description: "Personalize com suas fotos e valores.",
+          price: 29.9,
+          duration: 30,
+          active: true,
+        },
+      ],
+    }).catch(() => {});
+
     // Dispara webhook de onboarding se configurado em GlobalSetting
     try {
       const webhookSetting = await prisma.globalSetting.findUnique({
