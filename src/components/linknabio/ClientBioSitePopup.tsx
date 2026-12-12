@@ -83,7 +83,17 @@ export function ClientBioSitePopup({
     } catch {}
   };
 
-  // Abertura automatica inicial desativada
+  // Delay inicial para abrir o pop-up
+  useEffect(() => {
+    if (initialDelay > 0 && !forceOpen && !isWelcome) {
+      const timer = setTimeout(() => {
+        setIsOpen(true);
+        setCloseWaitRemaining(closeWaitConfig);
+      }, initialDelay * 1000);
+      return null; // Desabilitado temporariamente conforme solicitado
+  return () => clearTimeout(timer);
+    }
+  }, [initialDelay, forceOpen, isWelcome, closeWaitConfig]);
 
   // Dispara confetes quando vem do cadastro (welcome)
   useEffect(() => {
@@ -110,7 +120,16 @@ export function ClientBioSitePopup({
   return () => clearInterval(interval);
   }, [isOpen, allowClose, closeWaitRemaining]);
 
-  // Reabertura automatica desativada
+  // Contador de reabertura automática após fechar no "X"
+  useEffect(() => {
+    if (isOpen || reopenSeconds <= 0) return;
+    const reopenTimer = setTimeout(() => {
+      setIsOpen(true);
+      setCloseWaitRemaining(closeWaitConfig);
+    }, reopenSeconds * 1000);
+    return null; // Desabilitado temporariamente conforme solicitado
+  return () => clearTimeout(reopenTimer);
+  }, [isOpen, reopenSeconds, closeWaitConfig]);
 
   // Efeito do Contador de Escassez
   useEffect(() => {
