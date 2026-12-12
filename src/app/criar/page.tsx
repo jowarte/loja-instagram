@@ -165,6 +165,7 @@ export default function App() {
   const [wizardLoading, setWizardLoading] = useState(false);
   const [wizardError, setWizardError] = useState("");
   const [createdStore, setCreatedStore] = useState<{ bioSiteId: string; slug: string } | null>(null);
+  const [selectedPlan, setSelectedPlan] = useState<"47" | "97">("47");
 
   async function handleFinishWizard() {
     setWizardLoading(true);
@@ -570,25 +571,38 @@ export default function App() {
           <button onClick={() => scrollTo("planos")} className="mt-7 w-full max-w-xl rounded-full bg-[var(--accent)] px-6 py-5 text-lg font-black leading-tight text-white shadow-[0_14px_30px_rgba(255,107,53,0.35)] transition active:scale-[0.98] sm:text-xl">
             QUERO MINHA LOJA NA BIO — R$ 47 POR ANO →
           </button>
+          {pageConfig.showCreatePayLater !== false && (
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              <button
+                onClick={() => {
+                  setSelectedPlan("47");
+                  setWizardStep(1);
+                  setWizardOpen(true);
+                }}
+                className="rounded-full border-2 border-[var(--primary)] bg-white px-5 py-2.5 text-sm font-black text-[var(--primary)] active:scale-[0.98]"
+              >
+                ✨ Criar e pagar depois (R$ 47/ano)
+              </button>
+              <button
+                onClick={() => {
+                  setSelectedPlan("97");
+                  setWizardStep(1);
+                  setWizardOpen(true);
+                }}
+                className="rounded-full border-2 border-zinc-800 bg-white px-5 py-2.5 text-sm font-black text-zinc-900 active:scale-[0.98]"
+              >
+                ✨ Criar e pagar depois (Pro R$ 97/ano)
+              </button>
+            </div>
+          )}
           <p className="mt-4 text-sm font-extrabold text-[var(--muted)]">⚡ Acesso na hora · 🛡️ Garantia 15 dias · 🚫 Sem mensalidade</p>
         </section>
       </main>
 
       {/* CTA fixo mobile */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:hidden flex gap-2">
-        {pageConfig.showCreatePayLater !== false && (
-          <button
-            onClick={() => {
-              setWizardStep(1);
-              setWizardOpen(true);
-            }}
-            className="flex-1 rounded-full border-2 border-[var(--primary)] bg-white py-3.5 text-sm font-black text-[var(--primary)] active:scale-[0.98]"
-          >
-            Criar e pagar depois
-          </button>
-        )}
-        <button onClick={() => scrollTo("planos")} className="flex-1 rounded-full bg-[var(--primary)] py-3.5 text-sm font-black text-white active:scale-[0.98]">
-          R$ 47/ano
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:hidden">
+        <button onClick={() => scrollTo("planos")} className="w-full rounded-full bg-[var(--primary)] py-4 text-base font-black text-white active:scale-[0.98]">
+          Quero minha loja na bio · R$ 47/ano
         </button>
       </div>
 
@@ -758,7 +772,7 @@ export default function App() {
                   ⏳ Seu endereço <strong>lojanabio.online/{createdStore.slug}</strong> está reservado por 15 minutos.
                 </div>
                 <a
-                  href={`/admin/linknabio/${createdStore.bioSiteId}`}
+                  href={`/admin/linknabio/${createdStore.bioSiteId}?plan=${selectedPlan}`}
                   className="block w-full rounded-full bg-[var(--primary)] py-3.5 text-sm font-black text-white"
                 >
                   Acessar Painel da Minha Loja →
