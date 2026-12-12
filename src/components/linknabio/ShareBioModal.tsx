@@ -44,7 +44,7 @@ export function ShareBioModal({
   const previewQuery = !isPublished ? "?preview=1" : "";
   const publicUrl = customDomain
     ? `https://${customDomain.replace(/^https?:\/\//, "")}${previewQuery}`
-    : `${origin}/biosite/${slug}${previewQuery}`;
+    : `${origin}/${slug}${previewQuery}`;
 
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(publicUrl)}`;
 

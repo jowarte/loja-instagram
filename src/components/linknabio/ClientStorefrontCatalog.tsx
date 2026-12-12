@@ -346,7 +346,7 @@ export function ClientStorefrontCatalog({
   };
 
   const shareStoreWhatsApp = () => {
-    const url = typeof window !== "undefined" ? `${window.location.origin}/biosite/${slug}` : `/biosite/${slug}`;
+    const url = typeof window !== "undefined" ? `${window.location.origin}/${slug}` : `/${slug}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(`🛍️ *${siteName}*\nConfira nossa loja:\n${url}`)}`, "_blank");
   };
 
