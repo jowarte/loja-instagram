@@ -104,7 +104,19 @@ export default function LinkNaBioAdminPage() {
     });
   }, []);
 
+  const [panelVisibility, setPanelVisibility] = useState<{
+    showFidelityCard?: boolean;
+    showPwaBanner?: boolean;
+    showCreateButton?: boolean;
+    showStats?: boolean;
+    showDeleteButton?: boolean;
+  }>({});
+
   async function loadPixel() {
+    fetch("/api/admin/panel-visibility")
+      .then((r) => r.json())
+      .then((d) => setPanelVisibility(d || {}))
+      .catch(() => {});
     const res = await getBioSitePixelAction();
     if (res.success && res.pixelId) {
       setPixelId(res.pixelId);
@@ -436,7 +448,7 @@ export default function LinkNaBioAdminPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {(!search || "clube de fidelidade".includes(search.toLowerCase()) || "fidelidade".includes(search.toLowerCase())) && (
+          {panelVisibility.showFidelityCard !== false && (!search || "clube de fidelidade".includes(search.toLowerCase()) || "fidelidade".includes(search.toLowerCase())) && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
