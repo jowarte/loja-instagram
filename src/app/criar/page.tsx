@@ -176,6 +176,19 @@ export default function App() {
   const [wizardError, setWizardError] = useState("");
   const [createdStore, setCreatedStore] = useState<{ bioSiteId: string; slug: string } | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<"47" | "97">("47");
+  const [planUrls, setPlanUrls] = useState<{ p47?: string; p97?: string }>({});
+
+  useEffect(() => {
+    fetch("/api/criar/plans")
+      .then((r) => r.json())
+      .then((d) => {
+        const list = Array.isArray(d?.plans) ? d.plans : [];
+        const p47 = list.find((p: { priceYearly?: number; priceMonthly?: number; buttonUrl?: string }) => p.priceYearly === 47 || p.priceMonthly === 47)?.buttonUrl || list[0]?.buttonUrl;
+        const p97 = list.find((p: { priceYearly?: number; priceMonthly?: number; buttonUrl?: string }) => p.priceYearly === 97 || p.priceMonthly === 97)?.buttonUrl || list[1]?.buttonUrl;
+        setPlanUrls({ p47, p97 });
+      })
+      .catch(() => {});
+  }, []);
 
   async function handleFinishWizard() {
     setWizardLoading(true);
@@ -483,7 +496,7 @@ export default function App() {
               <p className="mx-auto mt-8 w-fit max-w-full rounded-full bg-[#fce7f3] px-4 py-2 text-center text-sm font-black leading-snug text-[#9d174d]">
                 1 venda já paga o plano inteiro
               </p>
-              <button onClick={() => { trackFbButtonEvent(); setPlano("basico"); }} className="mx-auto mt-3 block w-full max-w-md rounded-full bg-[#db2777] px-5 py-5 text-center text-[clamp(1rem,4.6vw,1.3rem)] font-black leading-tight tracking-tight text-white shadow-[0_14px_30px_rgba(219,39,119,0.38)] transition hover:bg-[#be185d] active:scale-[0.98]">
+              <button onClick={() => { trackFbButtonEvent(); setPlano("basico"); const url = planUrls.p47 || pageConfig.checkoutUrl; if (url) window.open(url, "_blank", "noopener,noreferrer"); }} className="mx-auto mt-3 block w-full max-w-md rounded-full bg-[#db2777] px-5 py-5 text-center text-[clamp(1rem,4.6vw,1.3rem)] font-black leading-tight tracking-tight text-white shadow-[0_14px_30px_rgba(219,39,119,0.38)] transition hover:bg-[#be185d] active:scale-[0.98]">
                 QUERO MINHA LOJA NA BIO — R$ 47 POR ANO
               </button>
               {pageConfig.showCreatePayLater !== false && (
@@ -530,7 +543,7 @@ export default function App() {
               <p className="mx-auto mt-8 w-fit max-w-full rounded-full bg-[#9d174d] px-4 py-2 text-center text-sm font-black leading-snug text-white">
                 1 venda já paga os 12 meses inteiros
               </p>
-              <button onClick={() => { trackFbButtonEvent(); setPlano("pro"); }} className="mx-auto mt-3 block w-full max-w-md rounded-full bg-[#16a34a] px-5 py-5 text-center text-[clamp(1rem,4.6vw,1.3rem)] font-black leading-tight tracking-tight text-white shadow-[0_14px_30px_rgba(22,163,74,0.42)] transition hover:bg-[#15803d] active:scale-[0.98]">
+              <button onClick={() => { trackFbButtonEvent(); setPlano("pro"); const url = planUrls.p97 || pageConfig.checkoutUrl; if (url) window.open(url, "_blank", "noopener,noreferrer"); }} className="mx-auto mt-3 block w-full max-w-md rounded-full bg-[#16a34a] px-5 py-5 text-center text-[clamp(1rem,4.6vw,1.3rem)] font-black leading-tight tracking-tight text-white shadow-[0_14px_30px_rgba(22,163,74,0.42)] transition hover:bg-[#15803d] active:scale-[0.98]">
                 QUERO MINHA LOJA NA BIO PRO — R$ 97 POR ANO
               </button>
               {pageConfig.showCreatePayLater !== false && (
