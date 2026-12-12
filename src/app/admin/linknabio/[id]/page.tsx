@@ -435,6 +435,9 @@ export default function BioSiteEditorPage() {
     if (!site.published) {
       const perm = await checkBioSitePublishPermissionAction(id);
       if (perm && !perm.canPublish) {
+        if (typeof window !== "undefined") {
+          window.open(`/${site.slug}?preview=1`, "_blank", "noopener,noreferrer");
+        }
         setTrialBlockModal({
           open: true,
           data: {
