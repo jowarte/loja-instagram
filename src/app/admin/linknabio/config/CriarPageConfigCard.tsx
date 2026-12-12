@@ -11,6 +11,7 @@ export function CriarPageConfigCard() {
   const [buttonText, setButtonText] = useState("");
   const [pixelId, setPixelId] = useState("");
   const [fbToken, setFbToken] = useState("");
+  const [fbEvent, setFbEvent] = useState("InitiateCheckout");
   const [showCreatePayLater, setShowCreatePayLater] = useState(true);
 
   useEffect(() => {
@@ -21,6 +22,7 @@ export function CriarPageConfigCard() {
         setButtonText(d.buttonText || "");
         setPixelId(d.pixelId || "");
         setFbToken(d.fbToken || "");
+        setFbEvent(d.fbEvent || "InitiateCheckout");
         setShowCreatePayLater(d.showCreatePayLater !== false);
       })
       .catch(() => {});
@@ -33,7 +35,7 @@ export function CriarPageConfigCard() {
       const res = await fetch("/api/criar/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, showCreatePayLater }),
+        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, fbEvent, showCreatePayLater }),
       });
       if (res.ok) {
         setSaved(true);
@@ -162,6 +164,23 @@ export function CriarPageConfigCard() {
                   placeholder="Cole aqui o Access Token da API de Conversões do Facebook"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs font-mono focus:outline-none focus:border-cyan-500"
                 />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                  Evento do Facebook Pixel nos Botões
+                </label>
+                <select
+                  value={fbEvent}
+                  onChange={(e) => setFbEvent(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-cyan-500"
+                >
+                  <option value="InitiateCheckout">Início de Finalização de Compra (InitiateCheckout) — Padrão</option>
+                  <option value="Lead">Cadastro / Lead (Lead)</option>
+                  <option value="CompleteRegistration">Registro Concluído (CompleteRegistration)</option>
+                  <option value="AddToCart">Adicionar ao Carrinho (AddToCart)</option>
+                  <option value="Purchase">Compra (Purchase)</option>
+                </select>
               </div>
 
               <label className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer">

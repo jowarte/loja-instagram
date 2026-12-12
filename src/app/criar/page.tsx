@@ -153,8 +153,18 @@ export default function App() {
     checkoutUrl?: string;
     buttonText?: string;
     pixelId?: string;
+    fbEvent?: string;
     showCreatePayLater?: boolean;
-  }>({ showCreatePayLater: true });
+  }>({ showCreatePayLater: true, fbEvent: "InitiateCheckout" });
+
+  function trackFbButtonEvent() {
+    if (typeof window !== "undefined") {
+      const w = window as unknown as { fbq?: (...args: unknown[]) => void };
+      if (typeof w.fbq === "function") {
+        w.fbq("track", pageConfig.fbEvent || "InitiateCheckout");
+      }
+    }
+  }
   const [wizardOpen, setWizardOpen] = useState(false);
   const [wizardStep, setWizardStep] = useState<1 | 2 | 3 | 4>(1);
   const [ownerName, setOwnerName] = useState("");
@@ -227,6 +237,7 @@ export default function App() {
             )}
             <button
               onClick={() => {
+                trackFbButtonEvent();
                 if (pageConfig.checkoutUrl) {
                   window.open(pageConfig.checkoutUrl, "_blank", "noopener,noreferrer");
                 } else {
@@ -575,6 +586,7 @@ export default function App() {
             <div className="mt-3 flex flex-wrap justify-center gap-2">
               <button
                 onClick={() => {
+                  trackFbButtonEvent();
                   setSelectedPlan("47");
                   setWizardStep(1);
                   setWizardOpen(true);
@@ -585,6 +597,7 @@ export default function App() {
               </button>
               <button
                 onClick={() => {
+                  trackFbButtonEvent();
                   setSelectedPlan("97");
                   setWizardStep(1);
                   setWizardOpen(true);
