@@ -47,7 +47,7 @@ function SlugInput({ value, onChange }: { value: string; onChange: (v: string) =
   return (
     <div className="flex items-center bg-zinc-900 border border-zinc-700 rounded-xl overflow-hidden focus-within:border-violet-500 transition-colors">
       <span className="px-3 text-zinc-500 text-sm whitespace-nowrap border-r border-zinc-700 py-3">
-        seuapp.com/biosite/
+        lojanabio.online/
       </span>
       <input
         value={value}
@@ -188,7 +188,7 @@ export default function LinkNaBioAdminPage() {
   }
 
   function copyLink(slug: string, id: string) {
-    navigator.clipboard.writeText(`${window.location.origin}/biosite/${slug}`);
+    navigator.clipboard.writeText(`${window.location.origin}/${slug}`);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
   }
@@ -483,7 +483,7 @@ export default function LinkNaBioAdminPage() {
 
           {filtered.map((site) => {
             const gradient = getGradient(site.name);
-            const siteUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/biosite/${site.slug}`;
+            const siteUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/${site.slug}`;
             const editUrl = `/admin/linknabio/${site.id}`;
 
             return (
