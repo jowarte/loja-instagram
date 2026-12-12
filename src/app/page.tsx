@@ -1,3 +1,5 @@
-import LinkNaBioDashboardPage from "@/app/admin/linknabio/page";
+import { redirect } from "next/navigation";
 
-export default LinkNaBioDashboardPage;
+export default function HomePage() {
+  redirect("/biosite");
+}
