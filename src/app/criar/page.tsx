@@ -347,7 +347,7 @@ export default function App() {
           </div>
           )}
           <p className="mx-auto mt-4 max-w-2xl text-sm font-bold leading-relaxed text-[var(--muted)] sm:text-base">
-            Vídeo de explicação — sua loja na bio em 3 passos: você monta, ela compra sozinha, você recebe o pedido.
+            Você cria sua loja primeiro e vê como ela fica. Gostou, você paga R$47 por ano para liberar e publicar. Não gostou, você não paga nada. O risco é zero.
           </p>
         </section>
 
