@@ -103,7 +103,7 @@ export function CriarPageConfigCard() {
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-zinc-950 border border-cyan-500/30 rounded-3xl p-6 shadow-2xl">
+          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-zinc-950 border border-cyan-500/30 rounded-3xl p-6 shadow-2xl">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2.5">
                 <Settings className="w-5 h-5 text-cyan-400" />
