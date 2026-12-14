@@ -213,7 +213,7 @@ export function CriarPageConfigCard() {
                         try {
                           const fd = new FormData();
                           fd.append("file", file);
-                          const res = await fetch("/api/upload", { method: "POST", body: fd });
+                          const res = await fetch("/api/criar/upload-video", { method: "POST", body: fd });
                           const data = await res.json();
                           if (data?.url) setVideoUrl(data.url);
                         } finally {
