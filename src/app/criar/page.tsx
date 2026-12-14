@@ -289,10 +289,21 @@ export default function App() {
               <video
                 src={pageConfig.videoUrl}
                 controls={!pageConfig.hideVideoControls}
-                autoPlay={Boolean(pageConfig.hideVideoControls)}
-                loop={Boolean(pageConfig.hideVideoControls)}
+                autoPlay
+                muted
+                loop
                 playsInline
-                className="aspect-[9/16] w-full object-cover"
+                onClick={(e) => {
+                  const v = e.currentTarget;
+                  if (v.muted) {
+                    v.muted = false;
+                  } else if (v.paused) {
+                    v.play();
+                  } else {
+                    v.pause();
+                  }
+                }}
+                className="aspect-[9/16] w-full object-cover cursor-pointer"
               />
             </div>
           ) : (
