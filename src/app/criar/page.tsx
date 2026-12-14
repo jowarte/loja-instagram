@@ -154,6 +154,8 @@ export default function App() {
     buttonText?: string;
     pixelId?: string;
     fbEvent?: string;
+    videoUrl?: string;
+    hideVideoControls?: boolean;
     showCreatePayLater?: boolean;
   }>({ showCreatePayLater: true, fbEvent: "InitiateCheckout" });
 
@@ -282,6 +284,18 @@ export default function App() {
         {/* VÍDEO DE EXPLICAÇÃO */}
         <section className="pt-14 text-center sm:pt-16">
           <h2 className="font-display text-[clamp(1.9rem,7vw,3rem)] font-black leading-tight">Assista como funciona em 1 minuto</h2>
+          {pageConfig.videoUrl ? (
+            <div className="relative mx-auto mt-7 w-full max-w-[320px] overflow-hidden rounded-[2.2rem] border-[6px] border-zinc-900 bg-black shadow-[0_24px_60px_rgba(29,43,35,0.28)]">
+              <video
+                src={pageConfig.videoUrl}
+                controls={!pageConfig.hideVideoControls}
+                autoPlay={Boolean(pageConfig.hideVideoControls)}
+                loop={Boolean(pageConfig.hideVideoControls)}
+                playsInline
+                className="aspect-[9/16] w-full object-cover"
+              />
+            </div>
+          ) : (
           <div className="relative mx-auto mt-7 w-full max-w-4xl overflow-hidden rounded-[2rem] border-4 border-white bg-[var(--ink)] shadow-[0_24px_60px_rgba(29,43,35,0.18)]">
             <img src={videoCapaUrl} alt="Capa do vídeo de explicação da Loja na Bio" className="aspect-video w-full object-cover" />
             {!videoAberto ? (
@@ -320,6 +334,7 @@ export default function App() {
               </div>
             )}
           </div>
+          )}
           <p className="mx-auto mt-4 max-w-2xl text-sm font-bold leading-relaxed text-[var(--muted)] sm:text-base">
             Vídeo de explicação — sua loja na bio em 3 passos: você monta, ela compra sozinha, você recebe o pedido.
           </p>
