@@ -15,6 +15,8 @@ export async function GET() {
       pixelId: data.pixelId || "",
       fbToken: data.fbToken || "",
       fbEvent: data.fbEvent || "InitiateCheckout",
+      videoUrl: data.videoUrl || "",
+      hideVideoControls: data.hideVideoControls === true,
       showCreatePayLater: data.showCreatePayLater !== false,
     });
   } catch (err) {
@@ -32,6 +34,8 @@ export async function POST(req: Request) {
       pixelId: String(body.pixelId || "").trim(),
       fbToken: String(body.fbToken || "").trim(),
       fbEvent: String(body.fbEvent || "InitiateCheckout").trim(),
+      videoUrl: String(body.videoUrl || "").trim(),
+      hideVideoControls: body.hideVideoControls === true,
       showCreatePayLater: body.showCreatePayLater !== false,
     });
 

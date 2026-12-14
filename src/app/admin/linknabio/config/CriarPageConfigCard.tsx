@@ -12,6 +12,9 @@ export function CriarPageConfigCard() {
   const [pixelId, setPixelId] = useState("");
   const [fbToken, setFbToken] = useState("");
   const [fbEvent, setFbEvent] = useState("InitiateCheckout");
+  const [videoUrl, setVideoUrl] = useState("");
+  const [hideVideoControls, setHideVideoControls] = useState(false);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
   const [showCreatePayLater, setShowCreatePayLater] = useState(true);
 
   useEffect(() => {
@@ -23,6 +26,8 @@ export function CriarPageConfigCard() {
         setPixelId(d.pixelId || "");
         setFbToken(d.fbToken || "");
         setFbEvent(d.fbEvent || "InitiateCheckout");
+        setVideoUrl(d.videoUrl || "");
+        setHideVideoControls(d.hideVideoControls === true);
         setShowCreatePayLater(d.showCreatePayLater !== false);
       })
       .catch(() => {});
@@ -35,7 +40,7 @@ export function CriarPageConfigCard() {
       const res = await fetch("/api/criar/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, fbEvent, showCreatePayLater }),
+        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, fbEvent, videoUrl, hideVideoControls, showCreatePayLater }),
       });
       if (res.ok) {
         setSaved(true);
@@ -182,6 +187,60 @@ export function CriarPageConfigCard() {
                   <option value="Purchase">Compra (Purchase)</option>
                 </select>
               </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                  Vídeo da Página /criar (Formato Celular 9:16)
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={videoUrl}
+                    onChange={(e) => setVideoUrl(e.target.value)}
+                    placeholder="Cole a URL do vídeo ou suba do PC →"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs focus:outline-none focus:border-cyan-500"
+                  />
+                  <label className="px-3.5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer shrink-0">
+                    {uploadingVideo ? "Enviando..." : "Subir Vídeo"}
+                    <input
+                      type="file"
+                      accept="video/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploadingVideo(true);
+                        try {
+                          const fd = new FormData();
+                          fd.append("file", file);
+                          const res = await fetch("/api/upload", { method: "POST", body: fd });
+                          const data = await res.json();
+                          if (data?.url) setVideoUrl(data.url);
+                        } finally {
+                          setUploadingVideo(false);
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <label className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer">
+                <div>
+                  <span className="block text-xs font-bold text-white">
+                    Ocultar barra de progresso do vídeo
+                  </span>
+                  <span className="block text-[11px] text-zinc-400">
+                    Remove os controles/barra de tempo do player de vídeo
+                  </span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={hideVideoControls}
+                  onChange={(e) => setHideVideoControls(e.target.checked)}
+                  className="w-4 h-4 accent-cyan-500"
+                />
+              </label>
 
               <label className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer">
                 <div>
