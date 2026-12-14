@@ -223,6 +223,17 @@ export function CriarPageConfigCard() {
                     />
                   </label>
                 </div>
+                {videoUrl && (
+                  <div className="mt-2.5 flex justify-center">
+                    <video
+                      src={videoUrl}
+                      controls
+                      muted
+                      playsInline
+                      className="w-28 aspect-[9/16] rounded-xl border border-zinc-700 bg-black object-cover"
+                    />
+                  </div>
+                )}
               </div>
 
               <label className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer">
