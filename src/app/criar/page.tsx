@@ -235,37 +235,7 @@ export default function App() {
   return (
     <div data-safe-area-inset-root className="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--ink)]" style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" }}>
       {/* topo fixo */}
-      <header data-safe-area-sticky-top className="sticky z-40 border-b border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur" style={{ top: "var(--safe-area-inset-top)" }}>
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-          <span className="text-base font-black tracking-tight">🛍️ Loja na Bio</span>
-          <div className="flex items-center gap-2">
-            {pageConfig.showCreatePayLater !== false && (
-              <button
-                onClick={() => {
-                  setWizardStep(1);
-                  setWizardOpen(true);
-                }}
-                className="rounded-full border-2 border-[var(--primary)] bg-white px-3.5 py-2 text-xs sm:text-sm font-extrabold text-[var(--primary)] active:scale-95"
-              >
-                ✨ Criar e pagar depois
-              </button>
-            )}
-            <button
-              onClick={() => {
-                trackFbButtonEvent();
-                if (pageConfig.checkoutUrl) {
-                  window.open(pageConfig.checkoutUrl, "_blank", "noopener,noreferrer");
-                } else {
-                  scrollTo("planos");
-                }
-              }}
-              className="rounded-full bg-[var(--primary)] px-4 py-2 text-xs sm:text-sm font-extrabold text-white active:scale-95"
-            >
-              {pageConfig.buttonText || "Ver planos · R$ 47/ano"}
-            </button>
-          </div>
-        </div>
-      </header>
+      <header data-safe-area-sticky-top className="sticky z-40 border-b border-[var(--line)] bg-[var(--bg)]/95 backdrop-blur" style={{ top: "var(--safe-area-inset-top)" }}><div className="mx-auto flex max-w-5xl items-center justify-center px-4 py-3"><span className="text-base font-black tracking-tight">🛍️ Loja na Bio</span></div></header>
 
       <main className="mx-auto max-w-5xl px-4 pb-28">
         {/* 1 TOPO */}
