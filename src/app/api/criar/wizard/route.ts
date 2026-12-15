@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { STORE_TEMPLATES } from "@/lib/bioflow/bio-templates";
 
 function slugify(text: string): string {
   return text
@@ -43,13 +44,22 @@ export async function POST(req: Request) {
       },
     });
 
-    const templateThemes: Record<string, { primaryColor: string; bgColor: string; textColor: string }> = {
-      "modern-store": { primaryColor: "#16a34a", bgColor: "#f8fafc", textColor: "#0f172a" },
-      "dark-luxury": { primaryColor: "#d97706", bgColor: "#09090b", textColor: "#fafafa" },
-      "rose-boutique": { primaryColor: "#db2777", bgColor: "#fdf2f8", textColor: "#1f2937" },
-      "vibrant-delivery": { primaryColor: "#ea580c", bgColor: "#fff7ed", textColor: "#18181b" },
+    const chosenTemplate =
+      STORE_TEMPLATES.find((t) => t.id === templateId) || STORE_TEMPLATES[0];
+
+    const rawStoreSettings = chosenTemplate.storeSettings
+      ? typeof chosenTemplate.storeSettings === "string"
+        ? JSON.parse(chosenTemplate.storeSettings)
+        : chosenTemplate.storeSettings
+      : {};
+
+    const mergedStoreSettings = {
+      ...rawStoreSettings,
+      storeEnabled: true,
+      catalogMode: "store",
+      whatsappNumber: cleanPhone,
+      pixEnabled: true,
     };
-    const chosenTheme = templateThemes[templateId] || templateThemes["modern-store"];
 
     const bioSite = await prisma.bioSite.create({
       data: {
@@ -57,50 +67,30 @@ export async function POST(req: Request) {
         slug,
         name: businessName,
         businessName,
-        description: `${businessType} • WhatsApp: ${cleanPhone}`,
-        primaryColor: chosenTheme.primaryColor,
-        bgColor: chosenTheme.bgColor,
-        textColor: chosenTheme.textColor,
-        storeSettings: JSON.stringify({
-          storeEnabled: true,
-          catalogMode: "store",
-          templateId,
-          whatsappNumber: cleanPhone,
-          pixEnabled: true,
-        }),
+        description: chosenTemplate.description || `${businessType} • WhatsApp: ${cleanPhone}`,
+        primaryColor: chosenTemplate.primaryColor || "#16a34a",
+        bgColor: chosenTemplate.bgColor || "#f8fafc",
+        textColor: chosenTemplate.textColor || "#0f172a",
+        storeSettings: JSON.stringify(mergedStoreSettings),
         published: false,
       },
     });
 
-    // Cria produtos/serviços iniciais para a loja já abrir pronta no painel
-    await prisma.bioService.createMany({
-      data: [
-        {
-          bioSiteId: bioSite.id,
-          name: `Produto Destaque - ${businessName}`,
-          description: "Edite a foto, preço e descrição deste produto no painel.",
-          price: 49.9,
-          duration: 30,
-          active: true,
-        },
-        {
-          bioSiteId: bioSite.id,
-          name: "Kit Mais Vendido",
-          description: "Pronto para receber pedidos pelo WhatsApp e Pix.",
-          price: 89.9,
-          duration: 30,
-          active: true,
-        },
-        {
-          bioSiteId: bioSite.id,
-          name: "Oferta Especial",
-          description: "Personalize com suas fotos e valores.",
-          price: 29.9,
-          duration: 30,
-          active: true,
-        },
-      ],
-    }).catch(() => {});
+    // Cria todos os produtos reais do template escolhido
+    const servicesToCreate = (chosenTemplate.defaultServices || []).map((svc: { name: string; description?: string; price?: number; duration?: number; imageUrl?: string; category?: string }) => ({
+      bioSiteId: bioSite.id,
+      name: svc.name,
+      description: svc.description || "",
+      price: Number(svc.price ?? 49.9),
+      duration: Number(svc.duration ?? 30),
+      imageUrl: svc.imageUrl || null,
+      category: svc.category || "Geral",
+      active: true,
+    }));
+
+    if (servicesToCreate.length > 0) {
+      await prisma.bioService.createMany({ data: servicesToCreate }).catch(() => {});
+    }
 
     // Dispara webhook de onboarding se configurado em GlobalSetting
     try {
