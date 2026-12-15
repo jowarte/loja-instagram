@@ -150,6 +150,7 @@ export default function App() {
   const [plano, setPlano] = useState<"basico" | "pro" | null>(null);
   const [faqAberta, setFaqAberta] = useState<number | null>(0);
   const [videoAberto, setVideoAberto] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const [pageConfig, setPageConfig] = useState<{
     checkoutUrl?: string;
     buttonText?: string;
@@ -259,17 +260,16 @@ export default function App() {
           {pageConfig.videoUrl ? (
             <div className="relative mx-auto mt-7 w-full max-w-[320px] overflow-hidden rounded-[2.2rem] border-[6px] border-zinc-900 bg-black shadow-[0_24px_60px_rgba(29,43,35,0.28)]">
               <video
+                id="criar-sales-video"
                 src={pageConfig.videoUrl}
                 controls={!pageConfig.hideVideoControls}
-                autoPlay
-                muted
-                loop
                 playsInline
+                onPlay={() => setVideoPlaying(true)}
+                onPause={() => setVideoPlaying(false)}
+                onEnded={() => setVideoPlaying(false)}
                 onClick={(e) => {
                   const v = e.currentTarget;
-                  if (v.muted) {
-                    v.muted = false;
-                  } else if (v.paused) {
+                  if (v.paused) {
                     v.play();
                   } else {
                     v.pause();
@@ -277,6 +277,21 @@ export default function App() {
                 }}
                 className="aspect-[9/16] w-full object-cover cursor-pointer"
               />
+              {!videoPlaying && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const el = document.getElementById("criar-sales-video") as HTMLVideoElement | null;
+                    el?.play();
+                  }}
+                  aria-label="Assistir ao vídeo"
+                  className="absolute inset-0 flex items-center justify-center bg-black/25 transition hover:bg-black/35"
+                >
+                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white shadow-[0_16px_40px_rgba(0,0,0,0.4)]">
+                    <Play className="ml-1 h-9 w-9 fill-[var(--primary)] text-[var(--primary)]" />
+                  </span>
+                </button>
+              )}
             </div>
           ) : (
           <div className="relative mx-auto mt-7 w-full max-w-4xl overflow-hidden rounded-[2rem] border-4 border-white bg-[var(--ink)] shadow-[0_24px_60px_rgba(29,43,35,0.18)]">
