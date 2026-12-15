@@ -72,6 +72,7 @@ export async function POST(req: Request) {
         bgColor: chosenTemplate.bgColor || "#f8fafc",
         textColor: chosenTemplate.textColor || "#0f172a",
         storeSettings: JSON.stringify(mergedStoreSettings),
+        whatsappEnabled: false,
         published: false,
       },
     });
