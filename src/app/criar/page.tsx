@@ -261,7 +261,8 @@ export default function App() {
             <div className="relative mx-auto mt-7 w-full max-w-[320px] overflow-hidden rounded-[2.2rem] border-[6px] border-zinc-900 bg-black shadow-[0_24px_60px_rgba(29,43,35,0.28)]">
               <video
                 id="criar-sales-video"
-                src={pageConfig.videoUrl}
+                src={`${pageConfig.videoUrl}#t=0.5`}
+                preload="auto"
                 controls={!pageConfig.hideVideoControls}
                 playsInline
                 onPlay={() => setVideoPlaying(true)}
