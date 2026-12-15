@@ -61,17 +61,27 @@ export async function POST(req: Request) {
       pixEnabled: true,
     };
 
+    const nextCatalogGroups = (chosenTemplate.catalogGroups || []).map((g) => ({
+      ...g,
+      id: crypto.randomUUID(),
+      items: (g.items || []).map((it) => ({ ...it, id: crypto.randomUUID() })),
+    }));
+
     const bioSite = await prisma.bioSite.create({
       data: {
         vendorId: vendor.id,
         slug,
         name: businessName,
         businessName,
-        description: chosenTemplate.description || `${businessType} • WhatsApp: ${cleanPhone}`,
+        description: chosenTemplate.slogan || chosenTemplate.description || `${businessType} • WhatsApp: ${cleanPhone}`,
         primaryColor: chosenTemplate.primaryColor || "#16a34a",
         bgColor: chosenTemplate.bgColor || "#f8fafc",
         textColor: chosenTemplate.textColor || "#0f172a",
+        font: chosenTemplate.font || "Inter",
+        logoShape: chosenTemplate.logoShape || "square",
+        catalogGroups: JSON.stringify(nextCatalogGroups),
         storeSettings: JSON.stringify(mergedStoreSettings),
+        agendaVisible: false,
         whatsappEnabled: false,
         published: false,
       },
