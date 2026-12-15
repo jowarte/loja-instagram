@@ -437,24 +437,7 @@ export function ClientBioSitePopup({
                   );
                 })}
 
-                {/* Botão 2: Falar no WhatsApp com o Suporte */}
-                {config.enableWhatsappSupport !== false &&
-                  Boolean(config.whatsappSupportNumber?.trim()) && (
-                    <a
-                      href={`https://wa.me/${(config.whatsappSupportNumber || "").replace(
-                        /\D/g,
-                        ""
-                      )}?text=${encodeURIComponent(
-                        `Olá! Estou no painel do meu mini-site (${siteName}) no Bio Flow e gostaria de tirar uma dúvida para finalizar minha assinatura. (Link: /biosite/${slug})`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-2.5 px-4 sm:py-3 sm:px-5 rounded-xl sm:rounded-2xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition-all"
-                    >
-                      <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>{config.whatsappSupportText || "Tirar dúvidas no WhatsApp"}</span>
-                    </a>
-                  )}
+                {/* Botão 2 (WhatsApp) removido conforme solicitado */}
 
                 {/* Botão 3: Fechar e Explorar o Painel / Mini-Site */}
                 {allowClose && (
