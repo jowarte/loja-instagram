@@ -84,7 +84,7 @@ export function SupportFloatingButton() {
     }
   }, [messages, isLoading]);
 
-  if (!mounted) return null;
+  if (!mounted || pathname === "/criar") return null;
 
   // Don't render on public user biosite links, end-user domain pages, or biosite visual editor
   if (
