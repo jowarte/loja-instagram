@@ -181,6 +181,7 @@ export function CriarPageConfigCard() {
                   className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-sm focus:outline-none focus:border-cyan-500"
                 >
                   <option value="InitiateCheckout">Início de Finalização de Compra (InitiateCheckout) — Padrão</option>
+                  <option value="ViewContent">Visualização de Conteúdo (ViewContent)</option>
                   <option value="Lead">Cadastro / Lead (Lead)</option>
                   <option value="CompleteRegistration">Registro Concluído (CompleteRegistration)</option>
                   <option value="AddToCart">Adicionar ao Carrinho (AddToCart)</option>
