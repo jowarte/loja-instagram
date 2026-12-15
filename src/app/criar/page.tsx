@@ -769,26 +769,33 @@ export default function App() {
             {wizardStep === 3 && (
               <div className="space-y-4">
                 <h3 className="text-xl font-black">3. Escolha o template da sua loja</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto pr-1">
+                <div className="grid grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1">
                   {STORE_TEMPLATES.map((tpl) => (
                     <button
                       key={tpl.id}
                       type="button"
                       onClick={() => setTemplateId(tpl.id)}
-                      className={`rounded-2xl border-2 p-3 text-left transition-all ${
+                      className={`rounded-2xl border-2 p-2 text-left transition-all overflow-hidden ${
                         templateId === tpl.id
                           ? "border-[var(--primary)] bg-emerald-50 ring-2 ring-[var(--primary)]"
                           : "border-zinc-200 bg-white hover:border-zinc-300"
                       }`}
                     >
-                      <div className="flex items-center gap-2">
+                      {tpl.thumbnailUrl && (
+                        <img
+                          src={tpl.thumbnailUrl}
+                          alt={tpl.name}
+                          className="w-full h-20 object-cover rounded-xl mb-2"
+                        />
+                      )}
+                      <div className="flex items-center gap-1.5">
                         <span
-                          className="h-3.5 w-3.5 rounded-full shrink-0 border border-black/10"
+                          className="h-3 w-3 rounded-full shrink-0 border border-black/10"
                           style={{ backgroundColor: tpl.primaryColor || "#16a34a" }}
                         />
-                        <span className="text-xs font-black text-zinc-900 truncate">{tpl.name}</span>
+                        <span className="text-[11px] font-black text-zinc-900 truncate">{tpl.name}</span>
                       </div>
-                      <div className="mt-1 text-[11px] text-zinc-500 line-clamp-1">{tpl.category || "Loja Completa"}</div>
+                      <div className="mt-0.5 text-[10px] text-zinc-500 line-clamp-1">{tpl.category || "Loja Completa"}</div>
                     </button>
                   ))}
                 </div>
