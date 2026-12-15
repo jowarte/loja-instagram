@@ -3,6 +3,7 @@ import "./loja.css";
 
 import { useState, useEffect } from "react";
 import { Check, ChevronDown, ShieldCheck, X, ArrowDown, Play } from "lucide-react";
+import { STORE_TEMPLATES } from "@/lib/bioflow/bio-templates";
 const heroLojaUrl = "/loja-assets/ba10789251ba68ae-image_20261210_231810.webp";
 const semiJoiasUrl = "/loja-assets/3dc19247e014da09-image_20261210_224803_1.webp";
 const confeitariaUrl = "/loja-assets/46f2b8501e4a5203-image_20261210_224805.webp";
@@ -173,7 +174,7 @@ export default function App() {
   const [whatsapp, setWhatsapp] = useState("");
   const [businessType, setBusinessType] = useState("Moda & Acessórios");
   const [businessName, setBusinessName] = useState("");
-  const [templateId, setTemplateId] = useState("modern-store");
+  const [templateId, setTemplateId] = useState(STORE_TEMPLATES[0]?.id || "store-minha-loja");
   const [wizardLoading, setWizardLoading] = useState(false);
   const [wizardError, setWizardError] = useState("");
   const [createdStore, setCreatedStore] = useState<{ bioSiteId: string; slug: string } | null>(null);
@@ -768,23 +769,26 @@ export default function App() {
             {wizardStep === 3 && (
               <div className="space-y-4">
                 <h3 className="text-xl font-black">3. Escolha o template da sua loja</h3>
-                <div className="grid grid-cols-2 gap-3">
-                  {[
-                    { id: "modern-store", name: "Vitrine Clean", desc: "Branco & Verde", color: "bg-emerald-50 border-emerald-400" },
-                    { id: "dark-luxury", name: "Luxo Dark", desc: "Preto & Dourado", color: "bg-zinc-900 text-white border-amber-400" },
-                    { id: "rose-boutique", name: "Boutique Rosé", desc: "Rosa & Suave", color: "bg-pink-50 border-pink-400" },
-                    { id: "vibrant-delivery", name: "Delivery Express", desc: "Laranja & Rápido", color: "bg-orange-50 border-orange-400" },
-                  ].map((tpl) => (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto pr-1">
+                  {STORE_TEMPLATES.map((tpl) => (
                     <button
                       key={tpl.id}
                       type="button"
                       onClick={() => setTemplateId(tpl.id)}
-                      className={`rounded-2xl border-2 p-3 text-left transition-all ${tpl.color} ${
-                        templateId === tpl.id ? "ring-2 ring-[var(--primary)] scale-[1.02]" : "opacity-80"
+                      className={`rounded-2xl border-2 p-3 text-left transition-all ${
+                        templateId === tpl.id
+                          ? "border-[var(--primary)] bg-emerald-50 ring-2 ring-[var(--primary)]"
+                          : "border-zinc-200 bg-white hover:border-zinc-300"
                       }`}
                     >
-                      <div className="text-sm font-black">{tpl.name}</div>
-                      <div className="text-xs opacity-75">{tpl.desc}</div>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="h-3.5 w-3.5 rounded-full shrink-0 border border-black/10"
+                          style={{ backgroundColor: tpl.primaryColor || "#16a34a" }}
+                        />
+                        <span className="text-xs font-black text-zinc-900 truncate">{tpl.name}</span>
+                      </div>
+                      <div className="mt-1 text-[11px] text-zinc-500 line-clamp-1">{tpl.category || "Loja Completa"}</div>
                     </button>
                   ))}
                 </div>
