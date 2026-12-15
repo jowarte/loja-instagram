@@ -13,6 +13,7 @@ export function CriarPageConfigCard() {
   const [fbToken, setFbToken] = useState("");
   const [fbEvent, setFbEvent] = useState("InitiateCheckout");
   const [videoUrl, setVideoUrl] = useState("");
+  const [videoCaption, setVideoCaption] = useState("");
   const [hideVideoControls, setHideVideoControls] = useState(false);
   const [uploadingVideo, setUploadingVideo] = useState(false);
   const [showCreatePayLater, setShowCreatePayLater] = useState(true);
@@ -27,6 +28,7 @@ export function CriarPageConfigCard() {
         setFbToken(d.fbToken || "");
         setFbEvent(d.fbEvent || "InitiateCheckout");
         setVideoUrl(d.videoUrl || "");
+        setVideoCaption(d.videoCaption || "");
         setHideVideoControls(d.hideVideoControls === true);
         setShowCreatePayLater(d.showCreatePayLater !== false);
       })
@@ -40,7 +42,7 @@ export function CriarPageConfigCard() {
       const res = await fetch("/api/criar/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, fbEvent, videoUrl, hideVideoControls, showCreatePayLater }),
+        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, fbEvent, videoUrl, videoCaption, hideVideoControls, showCreatePayLater }),
       });
       if (res.ok) {
         setSaved(true);
@@ -235,6 +237,19 @@ export function CriarPageConfigCard() {
                     />
                   </div>
                 )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                  Texto abaixo do vídeo
+                </label>
+                <textarea
+                  rows={2}
+                  value={videoCaption}
+                  onChange={(e) => setVideoCaption(e.target.value)}
+                  placeholder="Você cria sua loja primeiro e vê como ela fica. Gostou, você paga R$47 por ano para liberar e publicar. Não gostou, você não paga nada. O risco é zero."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs focus:outline-none focus:border-cyan-500"
+                />
               </div>
 
               <label className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 cursor-pointer">
