@@ -2,6 +2,7 @@
 import "./loja.css";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { Check, ChevronDown, ShieldCheck, X, ArrowDown, Play } from "lucide-react";
 import { STORE_TEMPLATES } from "@/lib/bioflow/bio-templates";
 const heroLojaUrl = "/loja-assets/ba10789251ba68ae-image_20261210_231810.webp";
@@ -158,6 +159,7 @@ export default function App() {
     fbEvent?: string;
     videoUrl?: string;
     videoCaption?: string;
+    heroSubtitle?: string;
     hideVideoControls?: boolean;
     showCreatePayLater?: boolean;
   }>({ showCreatePayLater: true, fbEvent: "InitiateCheckout" });
@@ -248,9 +250,18 @@ export default function App() {
             Sua loja na bio por <span className="text-[var(--primary)]">R$ 47</span> por ano 💚
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg font-semibold leading-relaxed text-[var(--muted)] sm:text-xl">
-            Sua loja no link da bio, pronta em 10 minutos. Ela vê, escolhe e paga sozinha.
+            {pageConfig.heroSubtitle || "Sua loja no link da bio, pronta em 5 minutos. Ela vê, escolhe e paga sozinha."}
           </p>
-          <img src={heroLojaUrl} alt="Loja na Bio com logo e coroa dourada no topo: laptop com o painel da loja e três celulares mostrando lojas de bebê e joias" className="mx-auto mt-7 w-full max-w-4xl rounded-[2rem] border-4 border-white object-cover shadow-[0_24px_60px_rgba(29,43,35,0.18)]" />
+          <Image
+            src={heroLojaUrl}
+            alt="Loja na Bio com logo e coroa dourada no topo: laptop com o painel da loja e três celulares mostrando lojas de bebê e joias"
+            width={1200}
+            height={800}
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 768px) 100vw, 896px"
+            className="mx-auto mt-7 w-full max-w-4xl h-auto rounded-[2rem] border-4 border-white object-cover shadow-[0_24px_60px_rgba(29,43,35,0.18)]"
+          />
           <p className="mt-4 text-sm font-extrabold text-[var(--muted)]">⚡ Acesso na hora · 🛡️ Garantia 15 dias · 🚫 Sem mensalidade</p>
         </section>
 
@@ -296,7 +307,7 @@ export default function App() {
             </div>
           ) : (
           <div className="relative mx-auto mt-7 w-full max-w-4xl overflow-hidden rounded-[2rem] border-4 border-white bg-[var(--ink)] shadow-[0_24px_60px_rgba(29,43,35,0.18)]">
-            <img src={videoCapaUrl} alt="Capa do vídeo de explicação da Loja na Bio" className="aspect-video w-full object-cover" />
+            <Image src={videoCapaUrl} alt="Capa do vídeo de explicação da Loja na Bio" width={1280} height={720} sizes="(max-width: 768px) 100vw, 896px" className="aspect-video w-full h-auto object-cover" />
             {!videoAberto ? (
               <button
                 type="button"
@@ -368,11 +379,11 @@ export default function App() {
             ))}
           </div>
           <figure className="mx-auto mt-8 max-w-3xl">
-            <img src={monteSuaLojaUrl} alt="Notebook com o catálogo de produtos ao lado de um celular com a loja aberta" className="w-full rounded-[2rem] border-4 border-white object-cover shadow-[0_24px_60px_rgba(29,43,35,0.18)]" />
+            <Image src={monteSuaLojaUrl} alt="Notebook com o catálogo de produtos ao lado de um celular com a loja aberta" width={800} height={600} sizes="(max-width: 768px) 100vw, 448px" className="w-full h-auto rounded-[2rem] border-4 border-white object-cover shadow-[0_24px_60px_rgba(29,43,35,0.18)]" />
             <figcaption className="mt-4 text-center text-lg font-extrabold">📸 Passo 1: monte sua loja na bio em minutos, do computador ou do celular</figcaption>
           </figure>
           <figure className="mx-auto mt-8 max-w-3xl">
-            <img src={catalogoPagamentoFreteUrl} alt="Três celulares mostrando o catálogo da loja, o pagamento e o cálculo do frete" className="w-full rounded-[2rem] border-4 border-white object-cover shadow-[0_24px_60px_rgba(29,43,35,0.18)]" />
+            <Image src={catalogoPagamentoFreteUrl} alt="Três celulares mostrando o catálogo da loja, o pagamento e o cálculo do frete" width={800} height={600} sizes="(max-width: 768px) 100vw, 448px" className="w-full h-auto rounded-[2rem] border-4 border-white object-cover shadow-[0_24px_60px_rgba(29,43,35,0.18)]" />
             <figcaption className="mt-4 text-center text-lg font-extrabold">💚 Sua cliente escolhe, paga e você recebe organizado</figcaption>
           </figure>
         </section>
@@ -387,7 +398,7 @@ export default function App() {
               { src: artesanatoUrl, titulo: "🧶 Artesanato e crochê", alt: "Exemplo de loja de artesanato e crochê na Loja na Bio" },
             ].map((exemplo) => (
               <figure key={exemplo.titulo} className="overflow-hidden rounded-[2rem] bg-[var(--surface)] shadow-sm">
-                <img src={exemplo.src} alt={exemplo.alt} className="aspect-[4/5] w-full object-cover" />
+                <Image src={exemplo.src} alt={exemplo.alt} width={600} height={750} sizes="(max-width: 640px) 100vw, 33vw" className="aspect-[4/5] w-full h-auto object-cover" />
                 <figcaption className="p-5 text-center">
                   <h3 className="text-xl font-black leading-tight">{exemplo.titulo}</h3>
                   <p className="mt-1.5 font-bold text-[var(--muted)]">Sua loja na bio pode ficar assim ✨</p>
@@ -799,9 +810,12 @@ export default function App() {
                       }`}
                     >
                       {tpl.thumbnailUrl && (
-                        <img
+                        <Image
                           src={tpl.thumbnailUrl}
                           alt={tpl.name}
+                          width={240}
+                          height={80}
+                          sizes="160px"
                           className="w-full h-20 object-cover rounded-xl mb-2"
                         />
                       )}

@@ -14,9 +14,26 @@ export function CriarPageConfigCard() {
   const [fbEvent, setFbEvent] = useState("InitiateCheckout");
   const [videoUrl, setVideoUrl] = useState("");
   const [videoCaption, setVideoCaption] = useState("");
+  const [heroSubtitle, setHeroSubtitle] = useState("");
   const [hideVideoControls, setHideVideoControls] = useState(false);
   const [uploadingVideo, setUploadingVideo] = useState(false);
+  const [showServerVideos, setShowServerVideos] = useState(false);
+  const [loadingServerVideos, setLoadingServerVideos] = useState(false);
+  const [serverVideos, setServerVideos] = useState<{ filename: string; url: string; size: number }[]>([]);
   const [showCreatePayLater, setShowCreatePayLater] = useState(true);
+
+  async function loadServerVideos() {
+    setLoadingServerVideos(true);
+    try {
+      const res = await fetch("/api/criar/upload-video");
+      const data = await res.json();
+      setServerVideos(Array.isArray(data?.videos) ? data.videos : []);
+    } catch {
+      setServerVideos([]);
+    } finally {
+      setLoadingServerVideos(false);
+    }
+  }
 
   useEffect(() => {
     fetch("/api/criar/config")
@@ -29,6 +46,7 @@ export function CriarPageConfigCard() {
         setFbEvent(d.fbEvent || "InitiateCheckout");
         setVideoUrl(d.videoUrl || "");
         setVideoCaption(d.videoCaption || "");
+        setHeroSubtitle(d.heroSubtitle || "");
         setHideVideoControls(d.hideVideoControls === true);
         setShowCreatePayLater(d.showCreatePayLater !== false);
       })
@@ -42,7 +60,7 @@ export function CriarPageConfigCard() {
       const res = await fetch("/api/criar/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, fbEvent, videoUrl, videoCaption, hideVideoControls, showCreatePayLater }),
+        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, fbEvent, videoUrl, videoCaption, heroSubtitle, hideVideoControls, showCreatePayLater }),
       });
       if (res.ok) {
         setSaved(true);
@@ -203,6 +221,17 @@ export function CriarPageConfigCard() {
                     placeholder="Cole a URL do vídeo ou suba do PC →"
                     className="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs focus:outline-none focus:border-cyan-500"
                   />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = !showServerVideos;
+                      setShowServerVideos(next);
+                      if (next) loadServerVideos();
+                    }}
+                    className="px-3 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold shrink-0"
+                  >
+                    {showServerVideos ? "Fechar" : "Ver Servidor"}
+                  </button>
                   <label className="px-3.5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold cursor-pointer shrink-0">
                     {uploadingVideo ? "Enviando..." : "Subir Vídeo"}
                     <input
@@ -226,6 +255,48 @@ export function CriarPageConfigCard() {
                     />
                   </label>
                 </div>
+                {showServerVideos && (
+                  <div className="mt-2.5 rounded-xl border border-zinc-800 bg-zinc-900/90 p-3 space-y-2 max-h-60 overflow-y-auto">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-zinc-400">
+                      <span>Vídeos salvos no servidor ({serverVideos.length})</span>
+                      {loadingServerVideos && <span className="text-cyan-400">Carregando...</span>}
+                    </div>
+                    {!loadingServerVideos && serverVideos.length === 0 && (
+                      <p className="text-xs text-zinc-500">Nenhum vídeo encontrado em public/uploads.</p>
+                    )}
+                    {serverVideos.map((v) => (
+                      <div key={v.filename} className="flex items-center justify-between gap-2 rounded-lg bg-zinc-950/70 p-2 border border-zinc-800/80">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-semibold text-white truncate">{v.filename}</p>
+                          <p className="text-[10px] text-zinc-400">{(v.size / (1024 * 1024)).toFixed(1)} MB</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVideoUrl(v.url);
+                            setShowServerVideos(false);
+                          }}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ${
+                            videoUrl === v.url ? "bg-emerald-600 text-white" : "bg-cyan-600 hover:bg-cyan-500 text-white"
+                          }`}
+                        >
+                          {videoUrl === v.url ? "Selecionado" : "Selecionar"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await fetch(`/api/criar/upload-video?filename=${encodeURIComponent(v.filename)}`, { method: "DELETE" });
+                            setServerVideos((prev) => prev.filter((item) => item.filename !== v.filename));
+                            if (videoUrl === v.url) setVideoUrl("");
+                          }}
+                          className="px-2 py-1 rounded-lg bg-red-950/60 hover:bg-red-900 text-red-300 text-[11px] font-bold shrink-0"
+                        >
+                          Excluir
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {videoUrl && (
                   <div className="mt-2.5 flex justify-center">
                     <video
@@ -237,6 +308,19 @@ export function CriarPageConfigCard() {
                     />
                   </div>
                 )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                  Subtítulo principal (abaixo do título)
+                </label>
+                <textarea
+                  value={heroSubtitle}
+                  onChange={(e) => setHeroSubtitle(e.target.value)}
+                  rows={2}
+                  placeholder="Sua loja no link da bio, pronta em 5 minutos. Ela vê, escolhe e paga sozinha."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs focus:outline-none focus:border-cyan-500"
+                />
               </div>
 
               <div>
