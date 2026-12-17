@@ -37,8 +37,8 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
-# Instalar openssl necessário pro Prisma no Alpine
-RUN apk add --no-cache openssl
+# Instalar openssl necessário pro Prisma no Alpine e su-exec para ajustar permissão do volume no boot
+RUN apk add --no-cache openssl su-exec
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
@@ -63,8 +63,6 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/docker-start.sh ./
 
 RUN chmod +x docker-start.sh
-
-USER nextjs
 
 EXPOSE 3001
 
