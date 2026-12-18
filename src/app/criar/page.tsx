@@ -369,35 +369,35 @@ export default function App() {
             </h2>
           </div>
 
-          {/* Celular com o ícone do App Loja na Bio na tela */}
-          <div className="mx-auto mt-7 max-w-[230px] rounded-[2.2rem] border-[5px] border-[#1D2B23] bg-gradient-to-b from-[#1A2E23] via-[#13221A] to-[#0D1812] p-3.5 text-white shadow-[0_20px_50px_rgba(29,43,35,0.25)]">
-            <div className="flex items-center justify-between px-1 text-[9px] font-bold text-white/70">
+          {/* Celular verde com o ícone do App Loja na Bio na tela */}
+          <div className="mx-auto mt-7 max-w-[230px] rounded-[2.2rem] border-[5px] border-[#0B532D] bg-gradient-to-b from-[#1FB568] via-[#179453] to-[#0F6E3D] p-3.5 text-white shadow-[0_20px_50px_rgba(27,156,90,0.35)]">
+            <div className="flex items-center justify-between px-1 text-[9px] font-bold text-white/90">
               <span>9:41</span>
-              <span className="h-2.5 w-14 rounded-full bg-black" />
+              <span className="h-2.5 w-14 rounded-full bg-[#094224]" />
               <span>5G 🔋</span>
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-2.5 px-1 opacity-45">
-              <div className="mx-auto h-9 w-9 rounded-xl bg-white/15" />
-              <div className="mx-auto h-9 w-9 rounded-xl bg-white/15" />
-              <div className="mx-auto h-9 w-9 rounded-xl bg-white/15" />
+            <div className="mt-4 grid grid-cols-3 gap-2.5 px-1 opacity-55">
+              <div className="mx-auto h-9 w-9 rounded-xl bg-white/25" />
+              <div className="mx-auto h-9 w-9 rounded-xl bg-white/25" />
+              <div className="mx-auto h-9 w-9 rounded-xl bg-white/25" />
             </div>
             <div className="my-3 flex flex-col items-center">
-              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1B9C5A] to-[#0F6E3D] text-3xl shadow-[0_10px_25px_rgba(27,156,90,0.45)] ring-2 ring-white/40">
+              <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-3xl shadow-[0_10px_25px_rgba(0,0,0,0.2)] ring-2 ring-white/70">
                 🛍️
                 <span className="absolute -right-1.5 -top-1.5 rounded-full bg-amber-400 px-1.5 py-0.5 text-[8px] font-black text-[#1D2B23] shadow">
                   APP
                 </span>
               </div>
               <span className="mt-1.5 text-xs font-black tracking-tight text-white">Loja na Bio</span>
-              <span className="text-[9px] font-semibold text-emerald-300">Toque para abrir</span>
+              <span className="text-[9px] font-bold text-emerald-100">Toque para abrir</span>
             </div>
-            <div className="mt-2 grid grid-cols-4 gap-2 rounded-2xl bg-white/10 p-2 backdrop-blur-sm">
-              <div className="mx-auto h-7 w-7 rounded-lg bg-white/20" />
-              <div className="mx-auto h-7 w-7 rounded-lg bg-emerald-500/80 flex items-center justify-center text-xs">🛍️</div>
-              <div className="mx-auto h-7 w-7 rounded-lg bg-white/20" />
-              <div className="mx-auto h-7 w-7 rounded-lg bg-white/20" />
+            <div className="mt-2 grid grid-cols-4 gap-2 rounded-2xl bg-black/15 p-2 backdrop-blur-sm">
+              <div className="mx-auto h-7 w-7 rounded-lg bg-white/25" />
+              <div className="mx-auto h-7 w-7 rounded-lg bg-white flex items-center justify-center text-xs shadow">🛍️</div>
+              <div className="mx-auto h-7 w-7 rounded-lg bg-white/25" />
+              <div className="mx-auto h-7 w-7 rounded-lg bg-white/25" />
             </div>
-            <div className="mx-auto mt-2.5 h-1 w-14 rounded-full bg-white/40" />
+            <div className="mx-auto mt-2.5 h-1 w-14 rounded-full bg-white/60" />
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
