@@ -254,9 +254,9 @@ export default function App() {
           </p>
           <Image
             src={heroLojaUrl}
-            alt="Loja na Bio com logo e coroa dourada no topo: laptop com o painel da loja e três celulares mostrando lojas de bebê e joias"
-            width={1200}
-            height={800}
+            alt="Sua loja na bio em 5 Minutos + 2 Aplicativos: Seu App e App da sua cliente"
+            width={1000}
+            height={562}
             priority
             fetchPriority="high"
             sizes="(max-width: 768px) 100vw, 896px"
