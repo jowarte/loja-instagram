@@ -73,6 +73,7 @@ export default async function RootLayout({
   let simulatedPlanName = null;
 
   if (session && (session.user as any)?.vendorId) {
+    try {
     const isSuperAdmin = (session.user as any).role === "superadmin" || ((session.user as any).role === "admin" && (session.user as any).vendorUid === "vendor_main_01");
     let userPerms: string[] = [];
     try {
@@ -196,6 +197,7 @@ export default async function RootLayout({
         (subscription as any).plan = planData;
       }
     }
+    } catch (e) {}
   }
 
   let metaPixelId = "";

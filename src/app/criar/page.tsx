@@ -358,6 +358,100 @@ export default function App() {
           </p>
         </section>
 
+        {/* COMO FUNCIONA - 2 APLICATIVOS */}
+        <section className="pt-16 sm:pt-20">
+          <div className="text-center">
+            <span className="inline-block rounded-full bg-[var(--mint)] px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--primary-dark)]">
+              2 aplicativos incluídos
+            </span>
+            <h2 className="font-display mt-3 text-[clamp(1.9rem,7vw,3rem)] font-black leading-tight">
+              Como Funciona?
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {/* 1 - SEU APP */}
+            <div className="flex flex-col justify-between rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--primary)] text-lg font-black text-white">
+                    1
+                  </span>
+                  <h3 className="font-display text-xl font-black leading-snug">
+                    Seu App no celular (em 5 minutos)
+                  </h3>
+                </div>
+                <p className="mt-3 text-base font-semibold leading-relaxed text-[var(--muted)]">
+                  Você cria sua loja em 5 minutos, baixa o seu aplicativo no celular, acessa quando quiser e compartilha com outras pessoas a sua loja.
+                </p>
+              </div>
+
+              {/* Ilustração mini celular - Seu App */}
+              <div className="mt-6 rounded-2xl bg-[var(--bg)] p-4 border border-[var(--line)]">
+                <div className="mx-auto max-w-[240px] rounded-[1.5rem] border-[3px] border-[var(--ink)] bg-white p-3 shadow-md">
+                  <div className="flex items-center justify-between border-b border-zinc-100 pb-2">
+                    <span className="text-[11px] font-black text-[var(--ink)]">📱 Meu App Loja</span>
+                    <span className="rounded-full bg-[var(--mint)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--primary-dark)]">Online</span>
+                  </div>
+                  <div className="mt-2.5 grid grid-cols-2 gap-2">
+                    <div className="rounded-xl bg-emerald-50 p-2">
+                      <p className="text-[9px] font-bold text-zinc-500">Vendas hoje</p>
+                      <p className="text-xs font-black text-[var(--primary-dark)]">R$ 480,00</p>
+                    </div>
+                    <div className="rounded-xl bg-amber-50 p-2">
+                      <p className="text-[9px] font-bold text-zinc-500">Pedidos</p>
+                      <p className="text-xs font-black text-amber-700">6 novos</p>
+                    </div>
+                  </div>
+                  <div className="mt-2.5 rounded-xl bg-[var(--primary)] py-1.5 text-center text-[10px] font-extrabold text-white">
+                    🔗 Compartilhar minha loja
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* 2 - APP DA SUA CLIENTE */}
+            <div className="flex flex-col justify-between rounded-[2rem] border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--ink)] text-lg font-black text-white">
+                    2
+                  </span>
+                  <h3 className="font-display text-xl font-black leading-snug">
+                    App da sua cliente (compra 24h)
+                  </h3>
+                </div>
+                <p className="mt-3 text-base font-semibold leading-relaxed text-[var(--muted)]">
+                  Sua cliente baixa o aplicativo no celular dela e pode escolher os produtos e comprar quando quiser e na hora que quiser.
+                </p>
+              </div>
+
+              {/* Ilustração mini celular - App da Cliente */}
+              <div className="mt-6 rounded-2xl bg-[var(--bg)] p-4 border border-[var(--line)]">
+                <div className="mx-auto max-w-[240px] rounded-[1.5rem] border-[3px] border-[var(--ink)] bg-white p-3 shadow-md">
+                  <div className="flex items-center justify-between border-b border-zinc-100 pb-2">
+                    <span className="text-[11px] font-black text-[var(--ink)]">🛍️ Sua Vitrine</span>
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800">24h aberta</span>
+                  </div>
+                  <div className="mt-2.5 space-y-1.5">
+                    <div className="flex items-center justify-between rounded-xl bg-zinc-50 px-2.5 py-1.5">
+                      <span className="text-[10px] font-bold text-zinc-700">✨ Produto 1</span>
+                      <span className="text-[10px] font-black text-[var(--primary-dark)]">R$ 89,90</span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-xl bg-zinc-50 px-2.5 py-1.5">
+                      <span className="text-[10px] font-bold text-zinc-700">🎁 Produto 2</span>
+                      <span className="text-[10px] font-black text-[var(--primary-dark)]">R$ 119,90</span>
+                    </div>
+                  </div>
+                  <div className="mt-2.5 rounded-xl bg-[var(--ink)] py-1.5 text-center text-[10px] font-extrabold text-white">
+                    ⚡ Comprar agora (PIX / Cartão)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 2 DOR */}
         <section className="pt-20">
           <h2 className="font-display text-center text-[clamp(1.9rem,7vw,3rem)] font-black leading-tight">Você vende, mas vive apagando incêndio no chat 🔥</h2>
