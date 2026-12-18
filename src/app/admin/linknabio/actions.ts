@@ -125,7 +125,16 @@ export async function getBioSiteAction(id: string) {
       getBioOnboardingConfig(),
       prisma.globalSetting.findUnique({ where: { key: "global_whatsapp_enabled" } }).catch(() => null),
     ]);
-    const globalWhatsappEnabled = globalWaSetting ? globalWaSetting.value !== "false" : true;
+    let globalWhatsappEnabled = globalWaSetting ? globalWaSetting.value !== "false" : true;
+    if (!globalWaSetting) {
+      const mainSite = await prisma.bioSite.findFirst({
+        where: { vendor: { uid: "vendor_main_01" } },
+        select: { whatsappEnabled: true },
+      }).catch(() => null);
+      if (mainSite && mainSite.whatsappEnabled === false) {
+        globalWhatsappEnabled = false;
+      }
+    }
     let isEditingBlocked = false;
 
     // Se a opção blockEditingUntilPaid estiver ativa e não for superadmin/master:
@@ -266,7 +275,16 @@ export async function updateBioSiteAction(
       getBioOnboardingConfig(),
       prisma.globalSetting.findUnique({ where: { key: "global_whatsapp_enabled" } }).catch(() => null),
     ]);
-    const globalWhatsappEnabled = globalWaSetting ? globalWaSetting.value !== "false" : true;
+    let globalWhatsappEnabled = globalWaSetting ? globalWaSetting.value !== "false" : true;
+    if (!globalWaSetting) {
+      const mainSite = await prisma.bioSite.findFirst({
+        where: { vendor: { uid: "vendor_main_01" } },
+        select: { whatsappEnabled: true },
+      }).catch(() => null);
+      if (mainSite && mainSite.whatsappEnabled === false) {
+        globalWhatsappEnabled = false;
+      }
+    }
 
     if (onboardingConfig.blockEditingUntilPaid !== false) {
       const targetSite = await prisma.bioSite.findUnique({
