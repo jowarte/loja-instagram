@@ -132,11 +132,17 @@ export async function getBioSiteAction(id: string) {
       });
       const isMasterVendor = vendor?.uid === "vendor_main_01";
       if (!isMasterVendor) {
-        const sub = await prisma.subscription.findUnique({
-          where: { vendorId: site.vendorId },
-          select: { status: true },
-        });
-        const isPaidSub = sub?.status === "active";
+        const [sub, paymentSetting] = await Promise.all([
+          prisma.subscription.findUnique({
+            where: { vendorId: site.vendorId },
+            select: { status: true },
+          }),
+          prisma.vendorSetting.findUnique({
+            where: { vendorId_key: { vendorId: site.vendorId, key: "onboarding_payment_status" } },
+          }).catch(() => null),
+        ]);
+        const isPaidSub = sub?.status === "active" || sub?.status === "active_subscriber";
+        const isPaidByWebhook = paymentSetting?.value === "paid";
         let isPaidPlan = false;
         if (vendor?.bioPlanId) {
           const bp = await prisma.bioPlan.findUnique({
@@ -146,7 +152,7 @@ export async function getBioSiteAction(id: string) {
           if (bp && !bp.hasTrial && bp.priceMonthly > 0) isPaidPlan = true;
         }
 
-        if (!isPaidSub && !isPaidPlan) {
+        if (!isPaidSub && !isPaidByWebhook && !isPaidPlan) {
           isEditingBlocked = true;
         }
       }

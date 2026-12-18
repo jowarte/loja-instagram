@@ -2493,8 +2493,8 @@ export default function BioSiteEditorPage() {
 
       {/* ─── Central de Anúncios & Pop-up de Conversão / Checkout no Admin do BioSite ─── */}
       {adPopupState?.config &&
-        ((adPopupState.eligibleByAudience && adPopupState.config.showInSiteEditor !== false) ||
-          isWelcomeArrival) && (
+        adPopupState.eligibleByAudience &&
+        (adPopupState.config.showInSiteEditor !== false || (isWelcomeArrival && adPopupState.isUnpaidOrTrial)) && (
           <ClientBioSitePopup
             slug={site?.slug || adPopupState.slug || ""}
             siteName={site?.businessName || site?.name || adPopupState.siteName || "Meu Mini-Site"}

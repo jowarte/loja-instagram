@@ -58,12 +58,17 @@ export default async function PublicBioSitePage(props: {
   // Se o plano do vendedor proíbe publicação pública (canPublish === false) ou mensalidade está vencida
   if (site.vendor) {
     const vendor = site.vendor as any;
-    const sub = await prisma.subscription.findUnique({ where: { vendorId: site.vendorId } });
+    const [sub, paymentSetting] = await Promise.all([
+      prisma.subscription.findUnique({ where: { vendorId: site.vendorId } }),
+      prisma.vendorSetting.findUnique({
+        where: { vendorId_key: { vendorId: site.vendorId, key: "onboarding_payment_status" } },
+      }).catch(() => null),
+    ]);
     const isMainVendor = vendor.uid === "vendor_main_01";
     const now = new Date();
 
     const trialValid = vendor.trialExpiresAt ? new Date(vendor.trialExpiresAt).getTime() > now.getTime() : false;
-    const subActive = sub?.status === "active" || sub?.status === "trial";
+    const subActive = sub?.status === "active" || sub?.status === "active_subscriber" || sub?.status === "trial";
     const hasActiveSub = vendor.status === 1 && (subActive || trialValid || !sub);
     const isExpired = vendor.status === 0 || (!subActive && !trialValid && !!sub);
 
@@ -74,7 +79,8 @@ export default async function PublicBioSitePage(props: {
 
     const isPaidPlan = Boolean(
       isMainVendor ||
-      (sub?.status === "active") ||
+      paymentSetting?.value === "paid" ||
+      (sub?.status === "active" || sub?.status === "active_subscriber") ||
       (bioPlan && !bioPlan.hasTrial && bioPlan.priceMonthly > 0)
     );
 
