@@ -286,7 +286,17 @@ export async function updateBioSiteAction(
       }
     }
 
-    if (onboardingConfig.blockEditingUntilPaid !== false) {
+    let isSupportAdmin = false;
+    try {
+      const session = await getServerSession(authOptions);
+      const role = (session?.user as any)?.role;
+      const vendorUid = (session?.user as any)?.vendorUid;
+      if (role === "superadmin" || (role === "admin" && vendorUid === "vendor_main_01")) {
+        isSupportAdmin = true;
+      }
+    } catch {}
+
+    if (onboardingConfig.blockEditingUntilPaid !== false && !isSupportAdmin) {
       const targetSite = await prisma.bioSite.findUnique({
         where: { id },
         select: { vendorId: true },
@@ -297,11 +307,17 @@ export async function updateBioSiteAction(
           select: { uid: true, bioPlanId: true },
         });
         if (vendor && vendor.uid !== "vendor_main_01") {
-          const sub = await prisma.subscription.findUnique({
-            where: { vendorId: targetSite.vendorId },
-            select: { status: true },
-          });
-          const isPaidSub = sub?.status === "active";
+          const [sub, paymentSetting] = await Promise.all([
+            prisma.subscription.findUnique({
+              where: { vendorId: targetSite.vendorId },
+              select: { status: true },
+            }),
+            prisma.vendorSetting.findUnique({
+              where: { vendorId_key: { vendorId: targetSite.vendorId, key: "onboarding_payment_status" } },
+            }).catch(() => null),
+          ]);
+          const isPaidSub = sub?.status === "active" || sub?.status === "active_subscriber";
+          const isPaidByWebhook = paymentSetting?.value === "paid";
           let isPaidPlan = false;
           if (vendor.bioPlanId) {
             const bp = await prisma.bioPlan.findUnique({
@@ -310,7 +326,7 @@ export async function updateBioSiteAction(
             });
             if (bp && !bp.hasTrial && bp.priceMonthly > 0) isPaidPlan = true;
           }
-          if (!isPaidSub && !isPaidPlan) {
+          if (!isPaidSub && !isPaidByWebhook && !isPaidPlan) {
             return {
               success: false,
               error: "Modo de edição bloqueado. Finalize a assinatura do plano para salvar alterações.",
