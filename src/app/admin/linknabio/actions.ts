@@ -162,7 +162,7 @@ export async function getBioSiteAction(id: string) {
             where: { id: vendor.bioPlanId },
             select: { priceMonthly: true, hasTrial: true },
           });
-          if (bp && !bp.hasTrial && bp.priceMonthly > 0) isPaidPlan = true;
+          if (bp && !bp.hasTrial) isPaidPlan = true;
         }
 
         if (!isPaidSub && !isPaidByWebhook && !isPaidPlan) {
@@ -291,7 +291,7 @@ export async function updateBioSiteAction(
       const session = await getServerSession(authOptions);
       const role = (session?.user as any)?.role;
       const vendorUid = (session?.user as any)?.vendorUid;
-      if (role === "superadmin" || (role === "admin" && vendorUid === "vendor_main_01")) {
+      if (role === "superadmin" || role === "admin" || vendorUid === "vendor_main_01") {
         isSupportAdmin = true;
       }
     } catch {}
@@ -324,7 +324,7 @@ export async function updateBioSiteAction(
               where: { id: vendor.bioPlanId },
               select: { priceMonthly: true, hasTrial: true },
             });
-            if (bp && !bp.hasTrial && bp.priceMonthly > 0) isPaidPlan = true;
+            if (bp && !bp.hasTrial) isPaidPlan = true;
           }
           if (!isPaidSub && !isPaidByWebhook && !isPaidPlan) {
             return {
@@ -1383,7 +1383,7 @@ export async function getBioSiteAdPopupStateAction(bioSiteId?: string) {
     let isUnpaidOrTrial = true;
 
     if (targetVendorId) {
-      const [vendor, paymentSetting] = await Promise.all([
+      const [vendor, paymentSetting, sub] = await Promise.all([
         prisma.vendor.findUnique({
           where: { id: targetVendorId },
           select: { id: true, uid: true, status: true, bioPlanId: true },
@@ -1391,13 +1391,27 @@ export async function getBioSiteAdPopupStateAction(bioSiteId?: string) {
         prisma.vendorSetting.findUnique({
           where: { vendorId_key: { vendorId: targetVendorId, key: "onboarding_payment_status" } },
         }).catch(() => null),
+        prisma.subscription.findUnique({
+          where: { vendorId: targetVendorId },
+          select: { status: true },
+        }).catch(() => null),
       ]);
 
       if (vendor?.uid === "vendor_main_01") {
         isSuperadmin = true;
       }
 
-      if (paymentSetting?.value === "paid") {
+      const hasPaidSub = sub?.status === "active" || sub?.status === "active_subscriber";
+      let hasNonTrialPlan = false;
+      if (vendor?.bioPlanId) {
+        const bp = await prisma.bioPlan.findUnique({
+          where: { id: vendor.bioPlanId },
+          select: { hasTrial: true },
+        }).catch(() => null);
+        if (bp && !bp.hasTrial) hasNonTrialPlan = true;
+      }
+
+      if (paymentSetting?.value === "paid" || hasPaidSub || hasNonTrialPlan) {
         isUnpaidOrTrial = false;
       } else if (paymentSetting?.value === "pending_checkout") {
         isUnpaidOrTrial = true;
