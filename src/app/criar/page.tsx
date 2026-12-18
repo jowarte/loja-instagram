@@ -668,6 +668,44 @@ export default function App() {
           </div>
         </section>
 
+        {/* DEPOIMENTOS E COMENTÁRIOS */}
+        <section className="pt-20">
+          <div className="text-center">
+            <span className="inline-block rounded-full bg-[var(--mint)] px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-[var(--primary-dark)]">
+              Prova real
+            </span>
+            <h2 className="font-display mt-3 text-[clamp(1.9rem,7vw,3rem)] font-black leading-tight">
+              Quem já usa aprova 💬
+            </h2>
+            <p className="mt-2 text-base font-bold text-[var(--muted)]">
+              Comentários reais de lojistas no Instagram e WhatsApp
+            </p>
+          </div>
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {[
+              { src: "/loja-assets/depoimento-1.webp", w: 520, h: 1156, alt: "Comentários reais de clientes no Instagram" },
+              { src: "/loja-assets/depoimento-2.webp", w: 520, h: 1156, alt: "Depoimento de lojista usando o catálogo" },
+              { src: "/loja-assets/depoimento-3.webp", w: 520, h: 1156, alt: "Elogios ao suporte e facilidade de uso" },
+              { src: "/loja-assets/depoimento-4.webp", w: 520, h: 1156, alt: "Clientes recomendando a loja na bio" },
+              { src: "/loja-assets/depoimento-5.webp", w: 520, h: 1074, alt: "Agradecimento de cliente pelo WhatsApp" },
+              { src: "/loja-assets/depoimento-6.webp", w: 520, h: 1121, alt: "Feedback positivo sobre o aplicativo no celular" },
+              { src: "/loja-assets/depoimento-7.webp", w: 520, h: 880, alt: "Depoimentos sobre domínio próprio e InfinitePay" },
+              { src: "/loja-assets/depoimento-8.webp", w: 520, h: 1156, alt: "Mais comentários de lojistas recomendando" },
+            ].map((item) => (
+              <div key={item.src} className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-sm">
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  width={item.w}
+                  height={item.h}
+                  sizes="(max-width: 640px) 50vw, 240px"
+                  className="w-full h-auto object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* 9 PLANOS */}
         <section id="planos" className="pt-20">
           <h2 className="font-display text-center text-[clamp(1.9rem,7vw,3rem)] font-black leading-tight">Escolha seu plano 👇</h2>
