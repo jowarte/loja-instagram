@@ -86,7 +86,37 @@ export default function BioSiteEditorPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [activeTab, setActiveTab] = useState<EditorTab>("appearance");
+  const [activeTab, setActiveTabState] = useState<EditorTab>("appearance");
+  const [tabHistory, setTabHistory] = useState<EditorTab[]>(["appearance"]);
+
+  const setActiveTab = (nextTab: EditorTab) => {
+    if (nextTab === activeTab) return;
+    setActiveTabState(nextTab);
+    setTabHistory((prev) => [...prev, nextTab]);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("tab", nextTab);
+      window.history.pushState({ editorTab: nextTab }, "", url.toString());
+    }
+  };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const initialTab = params.get("tab") as EditorTab | null;
+    if (initialTab) {
+      setActiveTabState(initialTab);
+      setTabHistory([initialTab]);
+    }
+    const onPopState = () => {
+      const p = new URLSearchParams(window.location.search);
+      const t = (p.get("tab") as EditorTab | null) || "appearance";
+      setActiveTabState(t);
+      setTabHistory((prev) => (prev.length > 1 ? prev.slice(0, -1) : [t]));
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
   const [panelVis, setPanelVis] = useState<Record<string, boolean>>({});
   useEffect(() => {
     fetch("/api/admin/panel-visibility").then((r) => r.json()).then((d) => setPanelVis(d || {})).catch(() => {});
@@ -684,9 +714,15 @@ export default function BioSiteEditorPage() {
         <div className="w-full lg:w-20 bg-zinc-50 border-b lg:border-b-0 lg:border-r border-zinc-200 flex flex-row lg:flex-col items-center py-2 lg:py-4 px-4 lg:px-0 gap-2 lg:gap-1 overflow-x-auto lg:overflow-x-hidden lg:overflow-y-auto flex-shrink-0">
           {/* Back */}
           <button
-            onClick={() => { window.location.href = "/biosite"; }}
+            onClick={() => {
+              if (tabHistory.length > 1) {
+                window.history.back();
+              } else {
+                window.location.href = "/biosite";
+              }
+            }}
             className="p-2.5 rounded-xl text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition-colors mb-0 lg:mb-4 flex-shrink-0"
-            title="Voltar"
+            title={tabHistory.length > 1 ? "Voltar para aba anterior" : "Voltar para Meus Sites"}
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
