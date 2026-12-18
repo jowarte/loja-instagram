@@ -890,13 +890,6 @@ export default function App() {
         </section>
       </main>
 
-      {/* CTA fixo mobile */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[var(--bg)]/95 px-4 py-3 backdrop-blur sm:hidden">
-        <button onClick={() => scrollTo("planos")} className="w-full rounded-full bg-[var(--primary)] py-4 text-base font-black text-white active:scale-[0.98]">
-          Quero minha loja na bio · R$ 47/ano
-        </button>
-      </div>
-
       {/* Wizard Passo a Passo: Criar e Pagar Depois */}
       {wizardOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
