@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { stat, open } from "fs/promises";
+import { mkdir, stat, open, writeFile } from "fs/promises";
 import path from "path";
+import prisma from "@/lib/prisma";
 
 export async function GET(
   req: Request,
@@ -10,7 +11,21 @@ export async function GET(
     const { filename } = await context.params;
     const safeName = path.basename(filename);
     const filePath = path.join(process.cwd(), "public", "uploads", safeName);
-    const fileStat = await stat(filePath);
+    let fileStat;
+    try {
+      fileStat = await stat(filePath);
+    } catch {
+      const backup = await prisma.globalSetting.findUnique({
+        where: { key: `criar_video_file:${safeName}` },
+      });
+      if (!backup?.value) {
+        return NextResponse.json({ error: "Vídeo não encontrado" }, { status: 404 });
+      }
+      const restored = Buffer.from(backup.value, "base64");
+      await mkdir(path.dirname(filePath), { recursive: true });
+      await writeFile(filePath, restored);
+      fileStat = await stat(filePath);
+    }
     const fileSize = fileStat.size;
 
     const ext = path.extname(safeName).toLowerCase();

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { mkdir, readdir, stat, unlink, writeFile } from "fs/promises";
 import path from "path";
+import prisma from "@/lib/prisma";
 
 export async function POST(req: Request) {
   try {
@@ -20,6 +21,17 @@ export async function POST(req: Request) {
     await mkdir(uploadDir, { recursive: true });
     await writeFile(path.join(uploadDir, filename), buffer);
 
+    // Backup persistente no PostgreSQL para nunca perder em redeploys
+    try {
+      await prisma.globalSetting.upsert({
+        where: { key: `criar_video_file:${filename}` },
+        update: { value: buffer.toString("base64") },
+        create: { key: `criar_video_file:${filename}`, value: buffer.toString("base64") },
+      });
+    } catch (dbErr) {
+      console.error("Aviso ao salvar backup do vídeo no banco:", dbErr);
+    }
+
     return NextResponse.json({ url: `/api/criar/video/${filename}` });
   } catch (err) {
     console.error("Erro no upload-video:", err);
@@ -34,7 +46,7 @@ export async function GET() {
     const uploadDir = path.join(process.cwd(), "public", "uploads");
     await mkdir(uploadDir, { recursive: true });
     const files = await readdir(uploadDir);
-    const videos = await Promise.all(
+    const diskVideos = await Promise.all(
       files
         .filter((f) => VIDEO_EXTS.has(path.extname(f).toLowerCase()))
         .map(async (filename) => {
@@ -47,7 +59,29 @@ export async function GET() {
           };
         })
     );
-    videos.sort((a, b) => b.createdAt - a.createdAt);
+
+    const map = new Map<string, { filename: string; url: string; size: number; createdAt: number }>();
+    for (const v of diskVideos) map.set(v.filename, v);
+
+    try {
+      const dbRecords = await prisma.globalSetting.findMany({
+        where: { key: { startsWith: "criar_video_file:" } },
+        select: { key: true, updatedAt: true },
+      });
+      for (const rec of dbRecords) {
+        const filename = rec.key.replace("criar_video_file:", "");
+        if (!map.has(filename)) {
+          map.set(filename, {
+            filename,
+            url: `/api/criar/video/${filename}`,
+            size: 0,
+            createdAt: rec.updatedAt.getTime(),
+          });
+        }
+      }
+    } catch {}
+
+    const videos = Array.from(map.values()).sort((a, b) => b.createdAt - a.createdAt);
     return NextResponse.json({ videos });
   } catch (err) {
     console.error("Erro ao listar vídeos:", err);
@@ -64,7 +98,8 @@ export async function DELETE(req: Request) {
     }
     const filename = path.basename(raw);
     const filePath = path.join(process.cwd(), "public", "uploads", filename);
-    await unlink(filePath);
+    await unlink(filePath).catch(() => {});
+    await prisma.globalSetting.deleteMany({ where: { key: `criar_video_file:${filename}` } });
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Erro ao excluir vídeo:", err);
