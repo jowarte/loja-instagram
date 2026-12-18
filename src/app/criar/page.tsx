@@ -387,15 +387,38 @@ export default function App() {
               </div>
 
               {/* Ilustração Seu App */}
-              <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--line)]">
-                <Image
-                  src="/loja-assets/como-funciona-seu-app.webp"
-                  alt="Aplicativo de gestão da sua loja no celular"
-                  width={800}
-                  height={600}
-                  sizes="(max-width: 768px) 100vw, 480px"
-                  className="aspect-[4/3] w-full h-auto object-cover"
-                />
+              <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#F7F3E6] via-[#EFE7D2] to-[#E6DEC5] p-5 border border-[var(--line)]">
+                <div className="mx-auto max-w-[250px] rounded-[2rem] border-[4px] border-[#1D2B23] bg-white p-3.5 shadow-[0_18px_40px_rgba(29,43,35,0.18)]">
+                  <div className="mx-auto mb-2.5 h-1.5 w-14 rounded-full bg-zinc-200" />
+                  <div className="flex items-center justify-between border-b border-zinc-100 pb-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--mint)] text-xs">👑</span>
+                      <div>
+                        <p className="text-[11px] font-black leading-none text-[var(--ink)]">Olá, Ana!</p>
+                        <p className="text-[9px] font-semibold text-zinc-400">Painel do lojista</p>
+                      </div>
+                    </div>
+                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[9px] font-extrabold text-[var(--primary-dark)]">● Online</span>
+                  </div>
+                  <div className="mt-2.5 grid grid-cols-2 gap-2">
+                    <div className="rounded-xl bg-emerald-50/90 p-2 border border-emerald-100">
+                      <p className="text-[9px] font-bold text-zinc-500">Vendas hoje</p>
+                      <p className="text-xs font-black text-[var(--primary-dark)]">R$ 1.240</p>
+                    </div>
+                    <div className="rounded-xl bg-amber-50/90 p-2 border border-amber-100">
+                      <p className="text-[9px] font-bold text-zinc-500">Pedidos</p>
+                      <p className="text-xs font-black text-amber-700">12 novos</p>
+                    </div>
+                  </div>
+                  <div className="mt-2.5 flex items-end justify-between gap-1 rounded-xl bg-zinc-50 px-3 py-2 border border-zinc-100">
+                    {[35, 55, 45, 70, 62, 90].map((h, i) => (
+                      <div key={i} className="w-4 rounded-t bg-gradient-to-t from-[var(--primary)] to-emerald-400" style={{ height: `${Math.round(h * 0.28)}px` }} />
+                    ))}
+                  </div>
+                  <div className="mt-2.5 rounded-xl bg-[var(--primary)] py-2 text-center text-[10px] font-extrabold text-white shadow-sm">
+                    🔗 Compartilhar minha loja
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -416,15 +439,37 @@ export default function App() {
               </div>
 
               {/* Ilustração App da Cliente */}
-              <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--line)]">
-                <Image
-                  src="/loja-assets/como-funciona-app-cliente.webp"
-                  alt="Aplicativo da sua cliente para comprar 24h no celular"
-                  width={800}
-                  height={600}
-                  sizes="(max-width: 768px) 100vw, 480px"
-                  className="aspect-[4/3] w-full h-auto object-cover"
-                />
+              <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#F7F3E6] via-[#EFE7D2] to-[#E6DEC5] p-5 border border-[var(--line)]">
+                <div className="mx-auto max-w-[250px] rounded-[2rem] border-[4px] border-[#1D2B23] bg-white p-3.5 shadow-[0_18px_40px_rgba(29,43,35,0.18)]">
+                  <div className="mx-auto mb-2.5 h-1.5 w-14 rounded-full bg-zinc-200" />
+                  <div className="flex items-center justify-between border-b border-zinc-100 pb-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-100 text-xs">🛍️</span>
+                      <div>
+                        <p className="text-[11px] font-black leading-none text-[var(--ink)]">Sua Vitrine</p>
+                        <p className="text-[9px] font-semibold text-zinc-400">App da cliente</p>
+                      </div>
+                    </div>
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-extrabold text-amber-800">24h aberta</span>
+                  </div>
+                  <div className="mt-2.5 grid grid-cols-2 gap-2">
+                    <div className="rounded-xl border border-zinc-100 bg-zinc-50 p-2 text-center">
+                      <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-base">💍</div>
+                      <p className="mt-1 text-[9px] font-bold text-zinc-700 truncate">Anel Crystal</p>
+                      <p className="text-[10px] font-black text-[var(--primary-dark)]">R$ 89,90</p>
+                      <span className="mt-1 block rounded-md bg-amber-500 py-0.5 text-[8px] font-extrabold text-white">COMPRAR</span>
+                    </div>
+                    <div className="rounded-xl border border-zinc-100 bg-zinc-50 p-2 text-center">
+                      <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-lg bg-rose-50 text-base">🕯️</div>
+                      <p className="mt-1 text-[9px] font-bold text-zinc-700 truncate">Vela Lavanda</p>
+                      <p className="text-[10px] font-black text-[var(--primary-dark)]">R$ 69,90</p>
+                      <span className="mt-1 block rounded-md bg-amber-500 py-0.5 text-[8px] font-extrabold text-white">COMPRAR</span>
+                    </div>
+                  </div>
+                  <div className="mt-2.5 rounded-xl bg-[var(--ink)] py-2 text-center text-[10px] font-extrabold text-white shadow-sm">
+                    ⚡ Pagar com PIX ou Cartão
+                  </div>
+                </div>
               </div>
             </div>
           </div>
