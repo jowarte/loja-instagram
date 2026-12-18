@@ -121,7 +121,11 @@ export async function getBioSiteAction(id: string) {
     if (!site) return { success: false, error: "Site não encontrado" };
 
     const { getBioOnboardingConfig } = await import("@/lib/bioflow/onboardingConfig");
-    const onboardingConfig = await getBioOnboardingConfig();
+    const [onboardingConfig, globalWaSetting] = await Promise.all([
+      getBioOnboardingConfig(),
+      prisma.globalSetting.findUnique({ where: { key: "global_whatsapp_enabled" } }).catch(() => null),
+    ]);
+    const globalWhatsappEnabled = globalWaSetting ? globalWaSetting.value !== "false" : true;
     let isEditingBlocked = false;
 
     // Se a opção blockEditingUntilPaid estiver ativa e não for superadmin/master:
@@ -165,6 +169,7 @@ export async function getBioSiteAction(id: string) {
       checkoutUrl: onboardingConfig.checkoutUrl || "/biosite/planos",
       site: {
         ...site,
+        whatsappEnabled: globalWhatsappEnabled ? (site as any).whatsappEnabled : false,
         buttons: JSON.parse(site.buttons || "[]") as BioButton[],
         catalogGroups: JSON.parse(site.catalogGroups || "[]") as CatalogGroup[],
         storeSettings: (() => {
@@ -257,7 +262,11 @@ export async function updateBioSiteAction(
 
     // Se o bloqueio de edição para clientes não pagantes estiver ativo:
     const { getBioOnboardingConfig } = await import("@/lib/bioflow/onboardingConfig");
-    const onboardingConfig = await getBioOnboardingConfig();
+    const [onboardingConfig, globalWaSetting] = await Promise.all([
+      getBioOnboardingConfig(),
+      prisma.globalSetting.findUnique({ where: { key: "global_whatsapp_enabled" } }).catch(() => null),
+    ]);
+    const globalWhatsappEnabled = globalWaSetting ? globalWaSetting.value !== "false" : true;
 
     if (onboardingConfig.blockEditingUntilPaid !== false) {
       const targetSite = await prisma.bioSite.findUnique({

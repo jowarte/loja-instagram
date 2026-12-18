@@ -20,12 +20,17 @@ async function getVendorId(): Promise<string> {
 
 export async function getGlobalWhatsAppConfigAction() {
   try {
+    const globalSetting = await prisma.globalSetting.findUnique({
+      where: { key: "global_whatsapp_enabled" },
+    });
+    if (globalSetting) {
+      return { success: true, enabled: globalSetting.value !== "false" };
+    }
     const vendorId = await getVendorId();
     const site = await prisma.bioSite.findFirst({
       where: { vendorId },
       select: { whatsappEnabled: true },
     });
-    // Default to true if not specified
     const enabled = site ? site.whatsappEnabled !== false : true;
     return { success: true, enabled };
   } catch (e: any) {
@@ -35,9 +40,12 @@ export async function getGlobalWhatsAppConfigAction() {
 
 export async function toggleGlobalWhatsAppConfigAction(enabled: boolean) {
   try {
-    const vendorId = await getVendorId();
+    await prisma.globalSetting.upsert({
+      where: { key: "global_whatsapp_enabled" },
+      update: { value: String(enabled) },
+      create: { key: "global_whatsapp_enabled", value: String(enabled) },
+    });
     await prisma.bioSite.updateMany({
-      where: { vendorId },
       data: { whatsappEnabled: enabled },
     });
     revalidatePath("/admin/linknabio");
