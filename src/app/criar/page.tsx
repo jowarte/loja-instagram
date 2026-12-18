@@ -159,6 +159,7 @@ export default function App() {
     fbEvent?: string;
     videoUrl?: string;
     videoCaption?: string;
+    heroTitle?: string;
     heroSubtitle?: string;
     hideVideoControls?: boolean;
     showCreatePayLater?: boolean;
@@ -247,7 +248,13 @@ export default function App() {
         <section className="pt-8 text-center sm:pt-12">
           <p className="mx-auto inline-block rounded-full bg-[var(--mint)] px-4 py-1.5 text-sm font-extrabold text-[var(--primary-dark)]">✨ Pra quem vende pelo WhatsApp</p>
           <h1 className="font-display mx-auto mt-5 max-w-3xl text-[clamp(2.4rem,9vw,4.5rem)] font-black leading-[1.02]">
-            Sua loja na bio por <span className="text-[var(--primary)]">R$ 47</span> por ano 💚
+            {pageConfig.heroTitle ? (
+              pageConfig.heroTitle
+            ) : (
+              <>
+                Sua loja na bio por <span className="text-[var(--primary)]">R$ 47</span> por ano 💚
+              </>
+            )}
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg font-semibold leading-relaxed text-[var(--muted)] sm:text-xl">
             {pageConfig.heroSubtitle || "Sua loja no link da bio, pronta em 5 minutos. Ela vê, escolhe e paga sozinha."}

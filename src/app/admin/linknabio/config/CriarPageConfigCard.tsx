@@ -14,6 +14,7 @@ export function CriarPageConfigCard() {
   const [fbEvent, setFbEvent] = useState("InitiateCheckout");
   const [videoUrl, setVideoUrl] = useState("");
   const [videoCaption, setVideoCaption] = useState("");
+  const [heroTitle, setHeroTitle] = useState("");
   const [heroSubtitle, setHeroSubtitle] = useState("");
   const [hideVideoControls, setHideVideoControls] = useState(false);
   const [uploadingVideo, setUploadingVideo] = useState(false);
@@ -46,6 +47,7 @@ export function CriarPageConfigCard() {
         setFbEvent(d.fbEvent || "InitiateCheckout");
         setVideoUrl(d.videoUrl || "");
         setVideoCaption(d.videoCaption || "");
+        setHeroTitle(d.heroTitle || "");
         setHeroSubtitle(d.heroSubtitle || "");
         setHideVideoControls(d.hideVideoControls === true);
         setShowCreatePayLater(d.showCreatePayLater !== false);
@@ -60,7 +62,7 @@ export function CriarPageConfigCard() {
       const res = await fetch("/api/criar/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, fbEvent, videoUrl, videoCaption, heroSubtitle, hideVideoControls, showCreatePayLater }),
+        body: JSON.stringify({ checkoutUrl, buttonText, pixelId, fbToken, fbEvent, videoUrl, videoCaption, heroTitle, heroSubtitle, hideVideoControls, showCreatePayLater }),
       });
       if (res.ok) {
         setSaved(true);
@@ -308,6 +310,19 @@ export function CriarPageConfigCard() {
                     />
                   </div>
                 )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-zinc-300 mb-1.5">
+                  Título principal (topo da página)
+                </label>
+                <input
+                  type="text"
+                  value={heroTitle}
+                  onChange={(e) => setHeroTitle(e.target.value)}
+                  placeholder="Sua loja na bio por R$ 47 por ano 💚"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs focus:outline-none focus:border-cyan-500"
+                />
               </div>
 
               <div>
