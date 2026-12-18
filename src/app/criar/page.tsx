@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Check, ChevronDown, ShieldCheck, X, ArrowDown, Play } from "lucide-react";
 import { STORE_TEMPLATES } from "@/lib/bioflow/bio-templates";
-const heroLojaUrl = "/loja-assets/ba10789251ba68ae-image_20261210_231810.webp";
+const heroLojaUrl = "/loja-assets/hero-2-apps.webp";
 const semiJoiasUrl = "/loja-assets/3dc19247e014da09-image_20261210_224803_1.webp";
 const confeitariaUrl = "/loja-assets/46f2b8501e4a5203-image_20261210_224805.webp";
 const artesanatoUrl = "/loja-assets/2665adfd7a83150d-image_20261210_224803.webp";
