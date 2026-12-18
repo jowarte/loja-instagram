@@ -389,7 +389,15 @@ export default function App() {
               {/* Ilustração Seu App */}
               <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#F7F3E6] via-[#EFE7D2] to-[#E6DEC5] p-5 border border-[var(--line)]">
                 <div className="mx-auto max-w-[250px] rounded-[2rem] border-[4px] border-[#1D2B23] bg-white p-3.5 shadow-[0_18px_40px_rgba(29,43,35,0.18)]">
-                  <div className="mx-auto mb-2.5 h-1.5 w-14 rounded-full bg-zinc-200" />
+                  <div className="mx-auto mb-2 flex items-center justify-between px-1 text-[9px] font-bold text-zinc-400">
+                    <span>9:41</span>
+                    <span className="h-2.5 w-14 rounded-full bg-[#1D2B23]" />
+                    <span>5G 🔋</span>
+                  </div>
+                  <div className="mb-2 flex items-center justify-center gap-1.5 rounded-lg bg-[#FAF7EE] py-1 px-2 border border-[var(--line)]">
+                    <span className="flex h-4 w-4 items-center justify-center rounded bg-[var(--primary)] text-[9px] text-white">🛍️</span>
+                    <span className="text-[10px] font-black tracking-tight text-[var(--ink)]">App Loja na Bio</span>
+                  </div>
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-2">
                     <div className="flex items-center gap-1.5">
                       <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--mint)] text-xs">👑</span>
@@ -418,6 +426,7 @@ export default function App() {
                   <div className="mt-2.5 rounded-xl bg-[var(--primary)] py-2 text-center text-[10px] font-extrabold text-white shadow-sm">
                     🔗 Compartilhar minha loja
                   </div>
+                  <div className="mx-auto mt-2.5 h-1 w-16 rounded-full bg-zinc-300" />
                 </div>
               </div>
             </div>
@@ -441,7 +450,15 @@ export default function App() {
               {/* Ilustração App da Cliente */}
               <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#F7F3E6] via-[#EFE7D2] to-[#E6DEC5] p-5 border border-[var(--line)]">
                 <div className="mx-auto max-w-[250px] rounded-[2rem] border-[4px] border-[#1D2B23] bg-white p-3.5 shadow-[0_18px_40px_rgba(29,43,35,0.18)]">
-                  <div className="mx-auto mb-2.5 h-1.5 w-14 rounded-full bg-zinc-200" />
+                  <div className="mx-auto mb-2 flex items-center justify-between px-1 text-[9px] font-bold text-zinc-400">
+                    <span>9:41</span>
+                    <span className="h-2.5 w-14 rounded-full bg-[#1D2B23]" />
+                    <span>5G 🔋</span>
+                  </div>
+                  <div className="mb-2 flex items-center justify-center gap-1.5 rounded-lg bg-[#FAF7EE] py-1 px-2 border border-[var(--line)]">
+                    <span className="flex h-4 w-4 items-center justify-center rounded bg-[var(--primary)] text-[9px] text-white">🛍️</span>
+                    <span className="text-[10px] font-black tracking-tight text-[var(--ink)]">App Loja na Bio</span>
+                  </div>
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-2">
                     <div className="flex items-center gap-1.5">
                       <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-100 text-xs">🛍️</span>
@@ -469,6 +486,7 @@ export default function App() {
                   <div className="mt-2.5 rounded-xl bg-[var(--ink)] py-2 text-center text-[10px] font-extrabold text-white shadow-sm">
                     ⚡ Pagar com PIX ou Cartão
                   </div>
+                  <div className="mx-auto mt-2.5 h-1 w-16 rounded-full bg-zinc-300" />
                 </div>
               </div>
             </div>
