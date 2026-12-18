@@ -252,7 +252,8 @@ export default function App() {
               pageConfig.heroTitle
             ) : (
               <>
-                Sua loja na bio por <span className="text-[var(--primary)]">R$ 47</span> por ano 💚
+                Sua loja na bio + 2 Aplicativos: um para você e um para a sua cliente por{" "}
+                <span className="text-[var(--primary)]">45</span> por ano
               </>
             )}
           </h1>

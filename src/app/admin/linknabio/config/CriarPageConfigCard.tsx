@@ -320,7 +320,7 @@ export function CriarPageConfigCard() {
                   type="text"
                   value={heroTitle}
                   onChange={(e) => setHeroTitle(e.target.value)}
-                  placeholder="Sua loja na bio por R$ 47 por ano 💚"
+                  placeholder="Sua loja na bio + 2 Aplicativos: um para você e um para a sua cliente por 45 por ano"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white text-xs focus:outline-none focus:border-cyan-500"
                 />
               </div>
