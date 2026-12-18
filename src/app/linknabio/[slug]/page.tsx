@@ -81,11 +81,11 @@ export default async function PublicBioSitePage(props: {
       isMainVendor ||
       paymentSetting?.value === "paid" ||
       (sub?.status === "active" || sub?.status === "active_subscriber") ||
-      (bioPlan && !bioPlan.hasTrial && bioPlan.priceMonthly > 0)
+      (bioPlan && !bioPlan.hasTrial)
     );
 
     isSitePaid = isPaidPlan || site.published;
-    isFreeOrTrial = !isPaidPlan && (Boolean(bioPlan?.hasTrial) || !bioPlan || bioPlan.priceMonthly === 0 || !sub);
+    isFreeOrTrial = !isPaidPlan && (Boolean(bioPlan?.hasTrial) || !bioPlan);
 
     if (!isMainVendor) {
       if (!bioPlan && (!hasActiveSub || isExpired)) {
