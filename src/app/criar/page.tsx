@@ -386,27 +386,16 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Ilustração mini celular - Seu App */}
-              <div className="mt-6 rounded-2xl bg-[var(--bg)] p-4 border border-[var(--line)]">
-                <div className="mx-auto max-w-[240px] rounded-[1.5rem] border-[3px] border-[var(--ink)] bg-white p-3 shadow-md">
-                  <div className="flex items-center justify-between border-b border-zinc-100 pb-2">
-                    <span className="text-[11px] font-black text-[var(--ink)]">📱 Meu App Loja</span>
-                    <span className="rounded-full bg-[var(--mint)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--primary-dark)]">Online</span>
-                  </div>
-                  <div className="mt-2.5 grid grid-cols-2 gap-2">
-                    <div className="rounded-xl bg-emerald-50 p-2">
-                      <p className="text-[9px] font-bold text-zinc-500">Vendas hoje</p>
-                      <p className="text-xs font-black text-[var(--primary-dark)]">R$ 480,00</p>
-                    </div>
-                    <div className="rounded-xl bg-amber-50 p-2">
-                      <p className="text-[9px] font-bold text-zinc-500">Pedidos</p>
-                      <p className="text-xs font-black text-amber-700">6 novos</p>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 rounded-xl bg-[var(--primary)] py-1.5 text-center text-[10px] font-extrabold text-white">
-                    🔗 Compartilhar minha loja
-                  </div>
-                </div>
+              {/* Ilustração Seu App */}
+              <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--line)]">
+                <Image
+                  src="/loja-assets/como-funciona-seu-app.webp"
+                  alt="Aplicativo de gestão da sua loja no celular"
+                  width={800}
+                  height={600}
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  className="aspect-[4/3] w-full h-auto object-cover"
+                />
               </div>
             </div>
 
@@ -426,27 +415,16 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Ilustração mini celular - App da Cliente */}
-              <div className="mt-6 rounded-2xl bg-[var(--bg)] p-4 border border-[var(--line)]">
-                <div className="mx-auto max-w-[240px] rounded-[1.5rem] border-[3px] border-[var(--ink)] bg-white p-3 shadow-md">
-                  <div className="flex items-center justify-between border-b border-zinc-100 pb-2">
-                    <span className="text-[11px] font-black text-[var(--ink)]">🛍️ Sua Vitrine</span>
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-800">24h aberta</span>
-                  </div>
-                  <div className="mt-2.5 space-y-1.5">
-                    <div className="flex items-center justify-between rounded-xl bg-zinc-50 px-2.5 py-1.5">
-                      <span className="text-[10px] font-bold text-zinc-700">✨ Produto 1</span>
-                      <span className="text-[10px] font-black text-[var(--primary-dark)]">R$ 89,90</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-xl bg-zinc-50 px-2.5 py-1.5">
-                      <span className="text-[10px] font-bold text-zinc-700">🎁 Produto 2</span>
-                      <span className="text-[10px] font-black text-[var(--primary-dark)]">R$ 119,90</span>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 rounded-xl bg-[var(--ink)] py-1.5 text-center text-[10px] font-extrabold text-white">
-                    ⚡ Comprar agora (PIX / Cartão)
-                  </div>
-                </div>
+              {/* Ilustração App da Cliente */}
+              <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--line)]">
+                <Image
+                  src="/loja-assets/como-funciona-app-cliente.webp"
+                  alt="Aplicativo da sua cliente para comprar 24h no celular"
+                  width={800}
+                  height={600}
+                  sizes="(max-width: 768px) 100vw, 480px"
+                  className="aspect-[4/3] w-full h-auto object-cover"
+                />
               </div>
             </div>
           </div>
