@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, ShoppingBag, Heart, Smartphone, CheckCircle2, QrCode, CreditCard, Truck, X, Plus, Minus, Sparkles } from "lucide-react";
+import { Search, ShoppingBag, Heart, Smartphone, CheckCircle2, QrCode, CreditCard, Truck, X, Plus, Minus, Sparkles, MessageCircle } from "lucide-react";
 
 interface DemoProduct {
   id: string;
@@ -36,6 +36,7 @@ export function DemoSemijoiasStore() {
     { product: DEMO_PRODUCTS[0], qty: 1 },
   ]);
   const [appNotice, setAppNotice] = useState(false);
+  const [waNotice, setWaNotice] = useState<string | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [cep, setCep] = useState("01310-100");
   const [shippingOption, setShippingOption] = useState<"pac" | "sedex" | "retirar">("pac");
@@ -121,6 +122,13 @@ export function DemoSemijoiasStore() {
           </div>
         )}
 
+        {waNotice && (
+          <div className="bg-emerald-50 border-b border-emerald-200 px-3 py-2 text-[11px] font-semibold text-emerald-950 flex items-center justify-between gap-2">
+            <span>WhatsApp (Teste): &ldquo;Olá! Quero saber mais sobre {waNotice}&rdquo;</span>
+            <button type="button" onClick={() => setWaNotice(null)} className="shrink-0 font-black">✕</button>
+          </div>
+        )}
+
         {/* Área rolável da loja */}
         <div className="h-[520px] overflow-y-auto px-3.5 pb-20 pt-3">
           {/* Cabeçalho da Loja */}
@@ -199,12 +207,12 @@ export function DemoSemijoiasStore() {
               return (
                 <div key={p.id} className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-2 shadow-sm">
                   <div>
-                    <div className="relative overflow-hidden rounded-xl bg-stone-100 aspect-square">
+                    <div className="group relative overflow-hidden rounded-xl bg-stone-100 aspect-square">
                       <img
                         src={p.image}
                         alt={p.title}
                         loading="lazy"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                       />
                       <button
                         type="button"
@@ -230,7 +238,18 @@ export function DemoSemijoiasStore() {
                     {p.oldPrice && (
                       <p className="text-[9px] text-stone-400 line-through">{brl(p.oldPrice)}</p>
                     )}
-                    <p className="text-xs font-black text-[#a16207]">{brl(p.price)}</p>
+                    <div className="flex items-center justify-between gap-1">
+                      <p className="text-xs font-black text-[#a16207]">{brl(p.price)}</p>
+                      <button
+                        type="button"
+                        onClick={() => setWaNotice(p.title)}
+                        title="Tirar dúvida no WhatsApp"
+                        aria-label={`Chamar no WhatsApp sobre ${p.title}`}
+                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm hover:bg-emerald-600 active:scale-95 transition"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                     <button
                       type="button"
                       onClick={() => addToCart(p)}

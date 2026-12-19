@@ -673,12 +673,12 @@ export function ClientStorefrontCatalog({
                 >
                   <div
                     onClick={() => openProductDetail(item)}
-                    className={`relative bg-zinc-50 rounded-xl overflow-hidden cursor-pointer ${
+                    className={`group relative bg-zinc-50 rounded-xl overflow-hidden cursor-pointer ${
                       layout === "list" ? "w-20 h-20 shrink-0" : "w-full aspect-square"
                     }`}
                   >
                     {item.mediaUrl ? (
-                      <img src={item.mediaUrl} alt={item.title} className="w-full h-full object-cover" />
+                      <img src={item.mediaUrl} alt={item.title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-zinc-300"><ShoppingBag className="w-6 h-6" /></div>
                     )}
@@ -721,9 +721,26 @@ export function ClientStorefrontCatalog({
                         {item.oldPrice && (
                           <span className="text-[9px] line-through text-zinc-400 block leading-none">{item.oldPrice}</span>
                         )}
-                        <span className="text-xs sm:text-sm font-black block leading-tight" style={{ color: accent }}>
-                          {item.price || "Consulte"}
-                        </span>
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-xs sm:text-sm font-black block leading-tight" style={{ color: accent }}>
+                            {item.price || "Consulte"}
+                          </span>
+                          <a
+                            href={
+                              waNumber
+                                ? `https://wa.me/${waNumber}?text=${encodeURIComponent(`Olá! Tenho interesse no produto: ${item.title}${item.price ? ` (${item.price})` : ""}`)}`
+                                : `https://api.whatsapp.com/send?text=${encodeURIComponent(`Olá! Tenho interesse no produto: ${item.title}${item.price ? ` (${item.price})` : ""}`)}`
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            title="Falar no WhatsApp sobre este produto"
+                            aria-label={`WhatsApp ${item.title}`}
+                            className="w-6 h-6 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs transition active:scale-95"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
                         {pixVal > 0 && (
                           <p className="text-[9px] text-emerald-600 font-bold">{formatBRL(pixVal)} PIX</p>
                         )}
