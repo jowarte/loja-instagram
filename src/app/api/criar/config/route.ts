@@ -17,6 +17,8 @@ export async function GET() {
       fbEvent: data.fbEvent || "InitiateCheckout",
       videoUrl: data.videoUrl || "",
       videoCaption: data.videoCaption || "",
+      heroTitle: data.heroTitle || "",
+      heroSubtitle: data.heroSubtitle || "",
       hideVideoControls: data.hideVideoControls === true,
       showCreatePayLater: data.showCreatePayLater !== false,
     });
@@ -37,6 +39,8 @@ export async function POST(req: Request) {
       fbEvent: String(body.fbEvent || "InitiateCheckout").trim(),
       videoUrl: String(body.videoUrl || "").trim(),
       videoCaption: String(body.videoCaption || "").trim(),
+      heroTitle: String(body.heroTitle || "").trim(),
+      heroSubtitle: String(body.heroSubtitle || "").trim(),
       hideVideoControls: body.hideVideoControls === true,
       showCreatePayLater: body.showCreatePayLater !== false,
     });
