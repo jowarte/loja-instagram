@@ -12,9 +12,9 @@ const DemoSemijoiasStore = dynamic(
 );
 import { STORE_TEMPLATES } from "@/lib/bioflow/bio-templates";
 const heroLojaUrl = "/loja-assets/hero-2-apps.webp";
-const semiJoiasUrl = "/loja-assets/3dc19247e014da09-image_20261210_224803_1.webp";
-const confeitariaUrl = "/loja-assets/46f2b8501e4a5203-image_20261210_224805.webp";
-const artesanatoUrl = "/loja-assets/2665adfd7a83150d-image_20261210_224803.webp";
+const semiJoiasUrl = "/loja-assets/exemplo-clara-prata.webp";
+const confeitariaUrl = "/loja-assets/exemplo-lumiere-douradas.webp";
+const artesanatoUrl = "/loja-assets/exemplo-cor-brilho.webp";
 const catalogoPagamentoFreteUrl = "/loja-assets/226f85171259c4c8-image_20261210_225353.webp";
 const monteSuaLojaUrl = "/loja-assets/50fdd39ca43a3db5-image_20261210_225353_1.webp";
 const videoCapaUrl = "/loja-assets/52bdc6ea169ec471-image_20261210_232149.webp";
@@ -545,9 +545,9 @@ export default function App() {
           <h2 className="font-display text-center text-[clamp(1.9rem,7vw,3rem)] font-black leading-tight">Veja como sua loja na bio pode ficar 👀</h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {[
-              { src: semiJoiasUrl, titulo: "💍 Semi-joias e acessórios", alt: "Exemplo de loja de semi-joias e acessórios na Loja na Bio" },
-              { src: confeitariaUrl, titulo: "🎂 Confeitaria e doces", alt: "Exemplo de loja de confeitaria e doces na Loja na Bio" },
-              { src: artesanatoUrl, titulo: "🧶 Artesanato e crochê", alt: "Exemplo de loja de artesanato e crochê na Loja na Bio" },
+              { src: semiJoiasUrl, titulo: "💎 Prata 925 · Clara Prata", alt: "Exemplo de loja de semi-joias em Prata 925 na Loja na Bio" },
+              { src: confeitariaUrl, titulo: "✨ Semi-joias Douradas · Lumière", alt: "Exemplo de loja de semi-joias douradas na Loja na Bio" },
+              { src: artesanatoUrl, titulo: "💚 Pedras Coloridas · Cor e Brilho", alt: "Exemplo de loja de semi-joias com pedras coloridas na Loja na Bio" },
             ].map((exemplo) => (
               <figure key={exemplo.titulo} className="overflow-hidden rounded-[2rem] bg-[var(--surface)] shadow-sm">
                 <Image src={exemplo.src} alt={exemplo.alt} width={600} height={750} sizes="(max-width: 640px) 100vw, 33vw" className="aspect-[4/5] w-full h-auto object-cover" />
