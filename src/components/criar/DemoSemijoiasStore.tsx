@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, ShoppingBag, Heart, Smartphone, CheckCircle2, QrCode, CreditCard, Truck, X, Plus, Minus, Sparkles, MessageCircle } from "lucide-react";
+import { Search, ShoppingBag, Heart, CheckCircle2, QrCode, CreditCard, Truck, X, Plus, Minus, Sparkles, MessageCircle } from "lucide-react";
 
 interface DemoProduct {
   id: string;
@@ -35,7 +35,6 @@ export function DemoSemijoiasStore() {
   const [cart, setCart] = useState<{ product: DemoProduct; qty: number }[]>([
     { product: DEMO_PRODUCTS[0], qty: 1 },
   ]);
-  const [appNotice, setAppNotice] = useState(false);
   const [waNotice, setWaNotice] = useState<string | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [cep, setCep] = useState("01310-100");
@@ -99,28 +98,6 @@ export function DemoSemijoiasStore() {
           <span className="h-3 w-20 rounded-full bg-black/70" />
           <span>5G 🔋</span>
         </div>
-
-        {/* Aviso Baixar App no topo (modo teste) */}
-        <div className="bg-amber-950 px-3 py-2 text-white flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <Smartphone className="h-4 w-4 shrink-0 text-amber-300" />
-            <span className="truncate text-[11px] font-bold">Baixe o App Lumière Semijoias</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setAppNotice((v) => !v)}
-            className="shrink-0 rounded-lg bg-amber-400 px-2.5 py-1 text-[10px] font-black text-amber-950 hover:bg-amber-300"
-          >
-            Baixar App
-          </button>
-        </div>
-
-        {appNotice && (
-          <div className="bg-amber-100 border-b border-amber-300 px-3 py-2 text-[11px] font-semibold text-amber-950 flex items-center justify-between gap-2">
-            <span>Modo teste: na sua loja oficial, sua cliente instala o app direto na tela inicial!</span>
-            <button type="button" onClick={() => setAppNotice(false)} className="shrink-0 font-black">✕</button>
-          </div>
-        )}
 
         {waNotice && (
           <div className="bg-emerald-50 border-b border-emerald-200 px-3 py-2 text-[11px] font-semibold text-emerald-950 flex items-center justify-between gap-2">

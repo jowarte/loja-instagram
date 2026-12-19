@@ -537,21 +537,35 @@ export function ClientStorefrontCatalog({
         )}
 
         {/* Pílulas de Categorias (Todas em destaque verde + demais em cinza suave) */}
-        <div ref={categoriesRef} className="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar">
+        <div ref={categoriesRef} className="flex items-start gap-3 overflow-x-auto pb-1 no-scrollbar">
           <button
             type="button"
             onClick={() => { setSelectedCategory("ALL"); setActiveNav("home"); }}
-            className="px-4 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition cursor-pointer shadow-xs"
-            style={{
-              backgroundColor: selectedCategory === "ALL" && activeNav !== "favorites" ? accent : "#f2f4f5",
-              color: selectedCategory === "ALL" && activeNav !== "favorites" ? "#ffffff" : "#1f2937",
-            }}
+            className="flex flex-col items-center gap-1 shrink-0 cursor-pointer group"
           >
-            Todas
+            <span
+              className="w-12 h-12 rounded-full overflow-hidden border-2 p-0.5 bg-white transition"
+              style={{
+                borderColor: selectedCategory === "ALL" && activeNav !== "favorites" ? accent : "#e5e7eb",
+              }}
+            >
+              {group.items[0]?.mediaUrl ? (
+                <img src={group.items[0].mediaUrl} alt="Todos" className="w-full h-full rounded-full object-cover" />
+              ) : (
+                <span className="w-full h-full rounded-full bg-zinc-100 flex items-center justify-center text-xs font-black">✨</span>
+              )}
+            </span>
+            <span
+              className="text-[10px] font-extrabold"
+              style={{ color: selectedCategory === "ALL" && activeNav !== "favorites" ? accent : "#4b5563" }}
+            >
+              Todos
+            </span>
           </button>
           {(categories.length > 0 ? categories : ["Destaques", "Ofertas", "Novidades"]).map((cat) => {
             const isReal = categories.includes(cat);
             const isSelected = selectedCategory === cat;
+            const thumb = group.items.find((it) => it.category === cat)?.mediaUrl || group.items[0]?.mediaUrl;
             return (
               <button
                 key={cat}
@@ -560,13 +574,24 @@ export function ClientStorefrontCatalog({
                   if (isReal) { setSelectedCategory(cat); setActiveNav("categories"); }
                   else { setSelectedCategory("ALL"); setActiveNav("home"); }
                 }}
-                className="px-4 py-1.5 rounded-full text-xs font-bold shrink-0 transition cursor-pointer"
-                style={{
-                  backgroundColor: isSelected ? accent : "#f2f4f5",
-                  color: isSelected ? "#ffffff" : "#1f2937",
-                }}
+                className="flex flex-col items-center gap-1 shrink-0 cursor-pointer group"
               >
-                {cat}
+                <span
+                  className="w-12 h-12 rounded-full overflow-hidden border-2 p-0.5 bg-white transition"
+                  style={{ borderColor: isSelected ? accent : "#e5e7eb" }}
+                >
+                  {thumb ? (
+                    <img src={thumb} alt={cat} className="w-full h-full rounded-full object-cover" />
+                  ) : (
+                    <span className="w-full h-full rounded-full bg-zinc-100 flex items-center justify-center text-[10px] font-black">{cat.slice(0, 2)}</span>
+                  )}
+                </span>
+                <span
+                  className="text-[10px] font-bold max-w-[60px] truncate"
+                  style={{ color: isSelected ? accent : "#4b5563" }}
+                >
+                  {cat}
+                </span>
               </button>
             );
           })}
@@ -742,7 +767,12 @@ export function ClientStorefrontCatalog({
                           </a>
                         </div>
                         {pixVal > 0 && (
-                          <p className="text-[9px] text-emerald-600 font-bold">{formatBRL(pixVal)} PIX</p>
+                          <div className="mt-1 space-y-0.5">
+                            <span className="inline-block rounded-md bg-emerald-100 px-1.5 py-0.5 text-[9px] text-emerald-800 font-extrabold">
+                              ❖ {formatBRL(pixVal)} no Pix
+                            </span>
+                            <p className="text-[9px] text-zinc-500 font-semibold">-{storeSettings.pixDiscountPercent}% no Pix</p>
+                          </div>
                         )}
                         {maxInst >= 2 && pNum > 0 && (
                           <p className="text-[9px] text-zinc-400">{maxInst}x {formatBRL(pNum / maxInst)}</p>
