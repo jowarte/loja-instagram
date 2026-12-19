@@ -253,7 +253,7 @@ export default function App() {
         {/* 1 TOPO */}
         <section className="pt-8 text-center sm:pt-12">
           <p className="mx-auto inline-block rounded-full bg-[var(--mint)] px-4 py-1.5 text-sm font-extrabold text-[var(--primary-dark)]">✨ Pra quem vende pelo WhatsApp</p>
-          <h1 className="font-display mx-auto mt-5 max-w-3xl text-[clamp(2.4rem,9vw,4.5rem)] font-black leading-[1.02]">
+          <h1 className="font-display mx-auto mt-5 max-w-3xl text-[clamp(1.7rem,6.3vw,3.15rem)] font-black leading-[1.08]">
             {pageConfig.heroTitle ? (
               pageConfig.heroTitle
             ) : (
