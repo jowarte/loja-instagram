@@ -500,39 +500,6 @@ export default function App() {
               </div>
             </div>
           </div>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            <div className="overflow-hidden rounded-[1.75rem] border border-[var(--line)] bg-[var(--surface)] shadow-sm">
-              <Image
-                src="/loja-assets/passo-1.webp"
-                alt="1. Mulher montando loja no celular"
-                width={600}
-                height={1067}
-                sizes="(max-width: 640px) 100vw, 320px"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            <div className="overflow-hidden rounded-[1.75rem] border border-[var(--line)] bg-[var(--surface)] shadow-sm">
-              <Image
-                src="/loja-assets/passo-2.webp"
-                alt="2. Cliente compra na sua loja"
-                width={600}
-                height={800}
-                sizes="(max-width: 640px) 100vw, 320px"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            <div className="overflow-hidden rounded-[1.75rem] border border-[var(--line)] bg-[var(--surface)] shadow-sm">
-              <Image
-                src="/loja-assets/passo-3.webp"
-                alt="3. Notificação de pedido e pagamento aprovado"
-                width={600}
-                height={1067}
-                sizes="(max-width: 640px) 100vw, 320px"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-          </div>
         </section>
 
         {/* 2 DOR */}
