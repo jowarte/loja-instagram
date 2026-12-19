@@ -3,7 +3,13 @@ import "./loja.css";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { Check, ChevronDown, ShieldCheck, X, ArrowDown, Play } from "lucide-react";
+
+const DemoSemijoiasStore = dynamic(
+  () => import("@/components/criar/DemoSemijoiasStore").then((m) => m.DemoSemijoiasStore),
+  { ssr: false }
+);
 import { STORE_TEMPLATES } from "@/lib/bioflow/bio-templates";
 const heroLojaUrl = "/loja-assets/hero-2-apps.webp";
 const semiJoiasUrl = "/loja-assets/3dc19247e014da09-image_20261210_224803_1.webp";
@@ -357,6 +363,9 @@ export default function App() {
             {pageConfig.videoCaption || "Você cria sua loja primeiro e vê como ela fica. Gostou, você paga R$47 por ano para liberar e publicar. Não gostou, você não paga nada. O risco é zero."}
           </p>
         </section>
+
+        {/* LOJA INTERATIVA DE TESTE (SEMIJOIAS) */}
+        <DemoSemijoiasStore />
 
         {/* COMO FUNCIONA - 2 APLICATIVOS */}
         <section className="pt-16 sm:pt-20">
