@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, ShoppingBag, Heart, CheckCircle2, QrCode, CreditCard, Truck, X, Plus, Minus, Sparkles, MessageCircle } from "lucide-react";
+import { Search, ShoppingBag, Heart, CheckCircle2, QrCode, CreditCard, Truck, X, Plus, Minus, Sparkles, MessageCircle, Home, LayoutGrid } from "lucide-react";
 
 interface DemoProduct {
   id: string;
@@ -35,6 +35,7 @@ export function DemoSemijoiasStore() {
   const [cart, setCart] = useState<{ product: DemoProduct; qty: number }[]>([
     { product: DEMO_PRODUCTS[0], qty: 1 },
   ]);
+  const [appTab, setAppTab] = useState<"home" | "products" | "favorites">("home");
   const [waNotice, setWaNotice] = useState<string | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [cep, setCep] = useState("01310-100");
@@ -46,11 +47,12 @@ export function DemoSemijoiasStore() {
 
   const filtered = useMemo(() => {
     return DEMO_PRODUCTS.filter((p) => {
+      if (appTab === "favorites" && !favorites.includes(p.id)) return false;
       const matchCat = category === "Todas" || p.category === category;
       const matchSearch = !search.trim() || p.title.toLowerCase().includes(search.toLowerCase());
       return matchCat && matchSearch;
     });
-  }, [category, search]);
+  }, [appTab, category, favorites, search]);
 
   const subtotal = cart.reduce((acc, item) => acc + item.product.price * item.qty, 0);
   const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
@@ -285,22 +287,79 @@ export function DemoSemijoiasStore() {
           </div>
         </div>
 
-        {/* Barra da Sacola no rodapé do celular */}
+        {/* Barra da Sacola flutuante acima da navegação */}
         {totalItems > 0 && !checkoutOpen && (
-          <div className="absolute inset-x-3 bottom-3">
+          <div className="absolute inset-x-3 bottom-16">
             <button
               type="button"
               onClick={() => {
                 setOrderDone(false);
                 setCheckoutOpen(true);
               }}
-              className="flex w-full items-center justify-between rounded-2xl bg-[#1D2B23] px-4 py-3 text-white shadow-xl"
+              className="flex w-full items-center justify-between rounded-2xl bg-[#115E3C] px-4 py-2.5 text-white shadow-xl"
             >
               <span className="flex items-center gap-2 text-xs font-extrabold">
-                <ShoppingBag className="h-4 w-4 text-amber-400" />
+                <ShoppingBag className="h-4 w-4 text-emerald-200" />
                 Ver sacola ({totalItems})
               </span>
-              <span className="text-xs font-black text-amber-300">{brl(subtotal)} →</span>
+              <span className="text-xs font-black text-emerald-100">{brl(subtotal)} →</span>
+            </button>
+          </div>
+        )}
+
+        {/* Navegação inferior do App (Início, Produtos, Sacola, Favoritos) */}
+        {!checkoutOpen && (
+          <div className="grid grid-cols-4 border-t border-stone-200 bg-white px-2 py-2 text-center">
+            <button
+              type="button"
+              onClick={() => {
+                setAppTab("home");
+                setCategory("Todas");
+              }}
+              className={`flex flex-col items-center gap-0.5 text-[10px] font-bold ${
+                appTab === "home" ? "text-[#115E3C]" : "text-stone-500"
+              }`}
+            >
+              <Home className="h-4 w-4" />
+              <span>Início</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAppTab("products")}
+              className={`flex flex-col items-center gap-0.5 text-[10px] font-bold ${
+                appTab === "products" ? "text-[#115E3C]" : "text-stone-500"
+              }`}
+            >
+              <LayoutGrid className="h-4 w-4" />
+              <span>Produtos</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setOrderDone(false);
+                setCheckoutOpen(true);
+              }}
+              className="relative flex flex-col items-center gap-0.5 text-[10px] font-bold text-stone-500 hover:text-[#115E3C]"
+            >
+              <div className="relative">
+                <ShoppingBag className="h-4 w-4" />
+                {totalItems > 0 && (
+                  <span className="absolute -right-2 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#115E3C] text-[8px] font-black text-white">
+                    {totalItems}
+                  </span>
+                )}
+              </div>
+              <span>Sacola</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAppTab("favorites")}
+              className={`flex flex-col items-center gap-0.5 text-[10px] font-bold ${
+                appTab === "favorites" ? "text-[#115E3C]" : "text-stone-500"
+              }`}
+            >
+              <Heart className={`h-4 w-4 ${appTab === "favorites" ? "fill-[#115E3C]" : ""}`} />
+              <span>Favoritos</span>
             </button>
           </div>
         )}
