@@ -93,6 +93,7 @@ export function ClientStorefrontCatalog({
 
   // Modal de produto
   const [detailItem, setDetailItem] = useState<CatalogItem | null>(null);
+  const [hoverZoomItem, setHoverZoomItem] = useState<CatalogItem | null>(null);
   const [detailImgIdx, setDetailImgIdx] = useState(0);
   const [showDetailVideo, setShowDetailVideo] = useState(false);
   const [selectedVars, setSelectedVars] = useState<Record<string, number>>({});
@@ -697,13 +698,15 @@ export function ClientStorefrontCatalog({
                   } ${layout === "carousel" ? "w-[132px] shrink-0 snap-start" : ""}`}
                 >
                   <div
+                    onMouseEnter={() => { if (item.mediaUrl) setHoverZoomItem(item); }}
+                    onMouseLeave={() => setHoverZoomItem(null)}
                     onClick={() => openProductDetail(item)}
-                    className={`group relative bg-zinc-50 rounded-xl overflow-hidden cursor-pointer ${
+                    className={`group relative bg-zinc-50 rounded-xl overflow-hidden cursor-zoom-in ${
                       layout === "list" ? "w-20 h-20 shrink-0" : "w-full aspect-square"
                     }`}
                   >
                     {item.mediaUrl ? (
-                      <img src={item.mediaUrl} alt={item.title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                      <img src={item.mediaUrl} alt={item.title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-125" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-zinc-300"><ShoppingBag className="w-6 h-6" /></div>
                     )}
@@ -907,6 +910,23 @@ export function ClientStorefrontCatalog({
                 ))}
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Preview ampliado ao passar o mouse na imagem do produto */}
+      {hoverZoomItem && hoverZoomItem.mediaUrl && !detailItem && !cartOpen && (
+        <div className="pointer-events-none fixed inset-0 z-40 hidden sm:flex items-center justify-center p-4">
+          <div className="w-80 sm:w-96 rounded-2xl border-2 border-zinc-200 bg-white p-3 shadow-2xl">
+            <img
+              src={hoverZoomItem.mediaUrl}
+              alt={hoverZoomItem.title}
+              className="aspect-square w-full rounded-xl object-cover"
+            />
+            <div className="mt-2 flex items-center justify-between gap-2 px-1">
+              <p className="truncate text-sm font-black text-zinc-900">{hoverZoomItem.title}</p>
+              <span className="shrink-0 text-sm font-black" style={{ color: accent }}>{hoverZoomItem.price || ""}</span>
+            </div>
           </div>
         </div>
       )}

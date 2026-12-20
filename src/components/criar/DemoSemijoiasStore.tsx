@@ -37,6 +37,7 @@ export function DemoSemijoiasStore() {
   ]);
   const [appTab, setAppTab] = useState<"home" | "products" | "favorites">("home");
   const [waNotice, setWaNotice] = useState<string | null>(null);
+  const [zoomProduct, setZoomProduct] = useState<DemoProduct | null>(null);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [cep, setCep] = useState("01310-100");
   const [shippingOption, setShippingOption] = useState<"pac" | "sedex" | "retirar">("pac");
@@ -227,12 +228,17 @@ export function DemoSemijoiasStore() {
               return (
                 <div key={p.id} className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-2 shadow-sm">
                   <div>
-                    <div className="group relative overflow-hidden rounded-xl bg-stone-100 aspect-square">
+                    <div
+                      onMouseEnter={() => setZoomProduct(p)}
+                      onMouseLeave={() => setZoomProduct(null)}
+                      onClick={() => setZoomProduct((cur) => (cur?.id === p.id ? null : p))}
+                      className="group relative overflow-hidden rounded-xl bg-stone-100 aspect-square cursor-zoom-in"
+                    >
                       <img
                         src={p.image}
                         alt={p.title}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-125"
                       />
                       <button
                         type="button"
@@ -286,6 +292,21 @@ export function DemoSemijoiasStore() {
             })}
           </div>
         </div>
+
+        {/* Preview ampliado ao passar o mouse na imagem */}
+        {zoomProduct && !checkoutOpen && (
+          <div className="pointer-events-none absolute inset-x-4 top-20 z-30 rounded-2xl border-2 border-[#115E3C]/30 bg-white p-2.5 shadow-2xl">
+            <img
+              src={zoomProduct.image}
+              alt={zoomProduct.title}
+              className="aspect-square w-full rounded-xl object-cover"
+            />
+            <div className="mt-2 flex items-center justify-between gap-2 px-1">
+              <p className="truncate text-xs font-black text-[#14261C]">{zoomProduct.title}</p>
+              <span className="shrink-0 text-xs font-black text-[#115E3C]">{brl(zoomProduct.price)}</span>
+            </div>
+          </div>
+        )}
 
         {/* Barra da Sacola flutuante acima da navegação */}
         {totalItems > 0 && !checkoutOpen && (
