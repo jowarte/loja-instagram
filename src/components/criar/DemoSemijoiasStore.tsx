@@ -91,7 +91,7 @@ export function DemoSemijoiasStore() {
       </div>
 
       {/* Moldura do Celular */}
-      <div className="relative mx-auto mt-8 w-full max-w-[360px] rounded-[2.6rem] border-[7px] border-[#1D2B23] bg-[#fefce8] shadow-[0_28px_70px_rgba(29,43,35,0.28)] overflow-hidden">
+      <div className="relative mx-auto mt-8 w-full max-w-[360px] rounded-[2.6rem] border-[7px] border-[#1D2B23] bg-[#FAF8F2] shadow-[0_28px_70px_rgba(29,43,35,0.28)] overflow-hidden">
         {/* Barra superior do celular */}
         <div className="flex items-center justify-between bg-[#1D2B23] px-5 py-1.5 text-[10px] font-bold text-white/80">
           <span>9:41</span>
@@ -109,14 +109,18 @@ export function DemoSemijoiasStore() {
         {/* Área rolável da loja */}
         <div className="h-[520px] overflow-y-auto px-3.5 pb-20 pt-3">
           {/* Cabeçalho da Loja */}
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ca8a04] text-lg text-white shadow">
-                💎
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#115E3C]/20 bg-white text-xl shadow-xs">
+                💐
               </div>
               <div className="min-w-0">
-                <h3 className="truncate text-sm font-black text-stone-900">Lumière Semijoias</h3>
-                <p className="truncate text-[10px] font-semibold text-stone-500">Banho Ouro 18k · Garantia 1 ano</p>
+                <div className="flex items-center gap-1">
+                  <h3 className="truncate text-sm font-black text-[#14261C]">Cor e Brilho Semijoias</h3>
+                  <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-sky-500 text-[8px] font-black text-white">✓</span>
+                </div>
+                <p className="truncate text-[10px] font-semibold text-stone-600">Semi-joias com pedras coloridas ✨</p>
+                <p className="truncate text-[9px] text-stone-500">Folheado a ouro 18k · Enviamos para todo o Brasil</p>
               </div>
             </div>
             <button
@@ -130,51 +134,88 @@ export function DemoSemijoiasStore() {
             >
               <ShoppingBag className="h-4 w-4" />
               {totalItems > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#ca8a04] text-[9px] font-black text-white">
+                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#115E3C] text-[9px] font-black text-white">
                   {totalItems}
                 </span>
               )}
             </button>
           </div>
 
+          {/* Botões WhatsApp e Compartilhar */}
+          <div className="mt-2.5 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setWaNotice("Catálogo Cor e Brilho Semijoias")}
+              className="flex items-center justify-center gap-1.5 rounded-xl bg-[#115E3C] py-2 text-[11px] font-extrabold text-white shadow-xs hover:bg-[#0d4a2f]"
+            >
+              <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+            </button>
+            <button
+              type="button"
+              onClick={() => setWaNotice("Link da loja copiado (modo teste)")}
+              className="flex items-center justify-center gap-1.5 rounded-xl border border-[#115E3C]/30 bg-white py-2 text-[11px] font-extrabold text-[#115E3C]"
+            >
+              🔗 Compartilhar
+            </button>
+          </div>
+
           {/* Busca */}
-          <div className="relative mt-3">
+          <div className="relative mt-2.5">
             <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone-400" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar semijoia..."
-              className="w-full rounded-xl border border-stone-200 bg-white py-2 pl-8 pr-3 text-xs text-stone-800 placeholder:text-stone-400 focus:border-[#ca8a04] focus:outline-none"
+              placeholder="Buscar na loja..."
+              className="w-full rounded-xl border border-stone-200 bg-white py-2 pl-8 pr-3 text-xs text-stone-800 placeholder:text-stone-400 focus:border-[#115E3C] focus:outline-none"
             />
           </div>
 
-          {/* Categorias */}
-          <div className="mt-2.5 flex gap-1.5 overflow-x-auto pb-1">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                  category === cat
-                    ? "bg-[#ca8a04] text-white"
-                    : "bg-white text-stone-600 border border-stone-200"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Categorias Circulares */}
+          <div className="mt-3 flex items-start gap-2.5 overflow-x-auto pb-1">
+            {CATEGORIES.map((cat) => {
+              const thumb =
+                cat === "Todas"
+                  ? DEMO_PRODUCTS[0].image
+                  : DEMO_PRODUCTS.find((p) => p.category === cat)?.image || DEMO_PRODUCTS[0].image;
+              const active = category === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setCategory(cat)}
+                  className="flex shrink-0 flex-col items-center gap-1"
+                >
+                  <span
+                    className={`h-11 w-11 rounded-full overflow-hidden border-2 p-0.5 bg-white ${
+                      active ? "border-[#115E3C]" : "border-stone-200"
+                    }`}
+                  >
+                    <img src={thumb} alt={cat} className="h-full w-full rounded-full object-cover" />
+                  </span>
+                  <span className={`text-[10px] font-bold ${active ? "text-[#115E3C]" : "text-stone-600"}`}>
+                    {cat === "Todas" ? "Todos" : cat}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Banner da Loja */}
-          <div className="mt-3 flex items-center justify-between rounded-2xl bg-gradient-to-r from-[#ca8a04] to-[#eab308] p-3.5 text-white shadow-sm">
+          <div
+            className="mt-2.5 flex items-center justify-between rounded-2xl p-3.5 border border-[#115E3C]/15 shadow-xs"
+            style={{ background: "linear-gradient(135deg, #F3F6EF 0%, #E3ECE2 55%, #D2E1D4 100%)" }}
+          >
             <div>
-              <span className="rounded bg-black/20 px-1.5 py-0.5 text-[9px] font-black uppercase">SEMIJOIAS</span>
-              <p className="mt-1 text-sm font-black leading-tight">BRILHO &amp; OURO</p>
-              <p className="text-[10px] font-semibold text-amber-50">10% de desconto no PIX</p>
+              <p className="text-lg font-black leading-none text-[#115E3C]">10% OFF</p>
+              <p className="mt-0.5 text-[11px] font-extrabold text-[#14261C]">no pagamento no Pix</p>
+              <p className="text-[10px] font-semibold text-stone-600">Brilhe mais por menos</p>
             </div>
-            <span className="text-3xl" aria-hidden>👑</span>
+            <img
+              src={DEMO_PRODUCTS[2].image}
+              alt="Colar 10% OFF"
+              className="h-16 w-16 rounded-xl object-cover shadow-sm"
+            />
           </div>
 
           {/* Grade de 10 Produtos */}
@@ -216,7 +257,7 @@ export function DemoSemijoiasStore() {
                       <p className="text-[9px] text-stone-400 line-through">{brl(p.oldPrice)}</p>
                     )}
                     <div className="flex items-center justify-between gap-1">
-                      <p className="text-xs font-black text-[#a16207]">{brl(p.price)}</p>
+                      <p className="text-xs font-black text-[#115E3C]">{brl(p.price)}</p>
                       <button
                         type="button"
                         onClick={() => setWaNotice(p.title)}
@@ -227,10 +268,13 @@ export function DemoSemijoiasStore() {
                         <MessageCircle className="h-3.5 w-3.5" />
                       </button>
                     </div>
+                    <span className="mt-0.5 inline-block rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-800">
+                      ❖ {brl(p.price * 0.9)} no Pix
+                    </span>
                     <button
                       type="button"
                       onClick={() => addToCart(p)}
-                      className="mt-1.5 w-full rounded-xl bg-[#ca8a04] py-1.5 text-[10px] font-extrabold text-white hover:bg-[#a16207] active:scale-95 transition"
+                      className="mt-1.5 w-full rounded-xl bg-[#115E3C] py-1.5 text-[10px] font-extrabold text-white hover:bg-[#0d4a2f] active:scale-95 transition"
                     >
                       + Adicionar
                     </button>

@@ -601,9 +601,9 @@ export function ClientStorefrontCatalog({
         {showBanner && (
           <div className="space-y-2">
             <div
-              className="relative rounded-3xl overflow-hidden p-4 flex items-center justify-between gap-2 min-h-[148px] shadow-xs"
+              className="relative rounded-3xl overflow-hidden p-4 flex items-center justify-between gap-2 min-h-[148px] shadow-xs border border-emerald-900/10"
               style={{
-                background: "linear-gradient(135deg, #e5f9b8 0%, #c8f27c 55%, #b5ea5c 100%)",
+                background: "linear-gradient(135deg, #F3F6EF 0%, #E3ECE2 55%, #D2E1D4 100%)",
               }}
             >
               <div className="z-10 max-w-[58%] space-y-1">
