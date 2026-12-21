@@ -17,7 +17,6 @@ import { ClientCatalogCarousel } from "@/components/linknabio/ClientCatalogCarou
 import { ClientStorefrontCatalog } from "@/components/linknabio/ClientStorefrontCatalog";
 import { parseStoreSettings } from "@/lib/bioflow/storeUtils";
 import { ClientShareButton } from "@/components/linknabio/ClientShareButton";
-import { ClientInstallAppButton } from "@/components/linknabio/ClientInstallAppButton";
 import { ClientBioSitePopup } from "@/components/linknabio/ClientBioSitePopup";
 import { BioSiteLeadOverlays } from "@/components/linknabio/BioSiteLeadOverlays";
 import { getBioOnboardingConfig } from "@/lib/bioflow/onboardingConfig";
@@ -755,14 +754,6 @@ export default async function PublicBioSitePage(props: {
             <span style={{ fontSize: "0.875em", fontWeight: 700, color: textColor }}>{site.businessName || site.name}</span>
             <span style={{ fontSize: "0.75em", color: textColor }}>© {new Date().getFullYear()} Todos os direitos reservados.</span>
           </div>
-
-        {/* Botão Baixar App da Loja */}
-        <ClientInstallAppButton
-          siteName={site.businessName || site.name}
-          primaryColor={primaryColor}
-          textColor={textColor}
-          logoUrl={site.logoUrl}
-        />
 
         {/* Agency Footer */}
         {site.agencyName && (
